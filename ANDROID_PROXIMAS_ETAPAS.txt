@@ -1,0 +1,7 @@
+BIMBO TV — PREPARAÇÃO ANDROID
+
+O player real usa o elemento HTML #bimboVideo. O script incluído em web/index.html solicita Screen Wake Lock enquanto esse vídeo está reproduzindo e libera o bloqueio em pause, ended, emptied ou saída da página. Ao voltar ao primeiro plano, tenta readquirir o bloqueio. Também solicita orientação landscape quando a WebView permitir.
+
+IMPORTANTE: o ZIP original não contém a pasta android/, AndroidManifest.xml, Gradle wrapper ou chave de assinatura. Portanto ainda não existe projeto Android nativo para compilar. Para a garantia nativa, depois de gerar android/ com Capacitor, configurar a Activity para landscape e aplicar FLAG_KEEP_SCREEN_ON durante playing, removendo a flag quando pausar/sair.
+
+O Screen Wake Lock web depende do suporte da WebView e não substitui o FLAG_KEEP_SCREEN_ON nativo. Não foi possível gerar ou testar APK neste ambiente porque Android SDK/Gradle não estão instalados.

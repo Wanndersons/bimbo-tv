@@ -1,0 +1,9 @@
+BIMBO TV — ACESSO PRIVADO DO PROPRIETÁRIO
+
+O acesso à lista M3U privada agora usa a sessão autenticada do Supabase.
+Entre uma vez com a conta de administrador autorizada. O Supabase JS mantém a sessão no navegador conforme as configurações de autenticação.
+Depois, toque no mascote para abrir a área privada.
+
+A Edge Function listas-admin deve ser republicada para exigir JWT válido e conferir administradores.ativo=true.
+Nunca coloque SUPABASE_SERVICE_ROLE_KEY nem segredos administrativos no HTML.
+A área administrativa não aparece para clientes; a proteção real é feita no servidor.

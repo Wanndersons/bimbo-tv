@@ -1,0 +1,10 @@
+BIMBO TV — ATUALIZAÇÃO DA INTERFACE EXATA
+
+A tela inicial foi atualizada usando a imagem fornecida pelo usuário em 28/11/2026, sem recortar, redesenhar ou alterar a arte.
+
+A versão Web exibe a imagem original em proporção 16:9 e inclui áreas transparentes de clique sobre os botões principais. Os módulos originais de login, administração, cliente, canais e integração Supabase foram preservados no projeto.
+
+A versão Android recebe a mesma imagem original como asset de interface. O projeto Android continua sendo uma embalagem visual; a integração funcional com autenticação, player, M3U e Supabase deve ser validada/publicada separadamente conforme as instruções de integração existentes.
+
+Arquivo de referência: web/assets/bimbo-tv-interface-exata.jpg
+Imagem original também preservada em referencias/.

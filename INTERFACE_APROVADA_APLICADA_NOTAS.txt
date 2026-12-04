@@ -1,0 +1,15 @@
+BIMBO TV — INTERFACE APROVADA (01/12/2026)
+
+Alterações no pacote:
+- Atualizada a arte da tela inicial para a prévia aprovada pelo usuário, com player maior e mais baixo.
+- Reposicionados os pontos de clique de Início, TV ao Vivo, Filmes, Séries, Favoritos, Histórico, Login e Baixar.
+- Player real #bimboPlayer posicionado sobre a área de vídeo da arte, mantendo o elemento e os controles originais do projeto.
+- Caixa de login redesenhada para abrir sobre a área verde, sem faixa escura atravessando os campos.
+- Tela interna antiga ocultada da apresentação inicial; seus módulos permanecem no HTML para uso após autenticação e navegação.
+
+Limitações e pendências:
+- Este pacote não foi publicado no Netlify.
+- Não foram alteradas tabelas, políticas RLS, contas ou funções do Supabase.
+- O botão BAIXAR continua dependente do fluxo PWA existente; não há APK novo nem instaladores Tizen/webOS/VIDAA neste pacote.
+- A posição do player e dos hotspots precisa ser validada em diferentes proporções de tela e aparelhos reais.
+- A tela de login continua dependendo da autenticação Supabase já configurada no projeto.

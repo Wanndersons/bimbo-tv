@@ -1,0 +1,24 @@
+BIMBO TV — REVISÃO DAS FUNÇÕES SOLICITADAS
+Data: 03/12/2026
+
+INTERFACE 1 — PRINCIPAL / LOGIN
+- Atualizada a arte principal: mantém mascote, marca, botão de baixar/instalar e painel de login; navegação inferior agora mostra somente Início.
+- Hotspots de TV ao Vivo, Filmes, Séries, Favoritos e Histórico removidos desta tela.
+- O botão de instalar continua sendo instalação PWA quando o navegador oferece suporte. Em TVs Samsung/LG, agora informa que não instala aplicativo nativo; app nativo de TV exige empacotamento/publicação próprios e teste nos aparelhos.
+
+INTERFACE 2 — CLIENTE / PLAYER
+- Selecionar um canal agora expande automaticamente o player.
+- Sem selecionar canal, o player permanece no tamanho/layout original.
+- Clicar no quadro vazio ou no vídeo não expande mais por acidente.
+- O botão dedicado de expandir/recolher e a tecla Escape continuam disponíveis.
+- A reprodução real depende de URL de stream autorizada, disponibilidade do canal, suporte ao formato e CORS. Não se declara que todas as listas/canais reproduzem sem teste com fontes reais.
+
+INTERFACE 3 — ADMINISTRADOR
+- Revisão estática de handlers encontrados: login administrativo; carregar painel; cadastro de cliente; confirmar pagamento; bloquear/liberar cliente; gerenciar/copiar lista M3U individual; gerar/redefinir acesso Xtream; listar/bloquear/liberar dispositivos; importar/exportar canais; enviar comerciais; abrir lista M3U privada.
+- A ação BIMBO ARTE permanece como placeholder até inserir a URL oficial do estúdio.
+- O clique de publicar código depende de credenciais Netlify e de autorização de administrador.
+- Nenhuma dessas ações remotas foi executada nesta revisão; precisam de sessão autorizada e serviços publicados.
+
+LIMITES DE TESTE
+- Revisão e validação local de código não equivalem a teste de produção.
+- Não foi possível confirmar neste pacote, sem credenciais e aparelhos físicos, cadastro/pagamento/renovação, bloqueio real, limites de dispositivos, reprodução de cada stream, instalação em Samsung/LG ou publicação Netlify.

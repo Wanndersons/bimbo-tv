@@ -1,0 +1,28 @@
+BIMBO TV — ATUALIZAÇÃO DA LISTA M3U PRIVADA
+
+O QUE FOI ADICIONADO
+- Toque/clique no mascote oficial da página inicial abre a janela MINHA LISTA M3U PRIVADA.
+- Abertura e operações verificam a sessão Supabase e a tabela administradores (ativo=true).
+- A janela carrega a lista privada pela Edge Function listas-admin (list_admin_private).
+- SALVAR NA NUVEM interpreta o texto M3U (#EXTINF + URL HTTP/HTTPS) e grava pela ação replace_admin_private.
+- COPIAR LISTA copia o texto para a área de transferência.
+- A lista privada usa m3u_admin_privada; não é a lista individual de clientes.
+- Limite de 10.000 canais por salvamento.
+- O layout existente e o mascote foram preservados; a nova janela é adicionada ao final do HTML.
+
+IMPORTANTE — SERVIDOR SUPABASE
+Esta atualização modifica a interface web. Para funcionar no ambiente publicado, o banco precisa conter a tabela m3u_admin_privada e a Edge Function listas-admin precisa estar publicada com as ações list_admin_private e replace_admin_private.
+O pacote já inclui:
+  supabase/sql/20261128_separacao_listas.sql
+  supabase/functions/listas-admin/index.ts
+Se a migração já foi executada, NÃO execute novamente sem conferir o estado do banco. Se a função já estiver publicada com esse mesmo código, não precisa republicar.
+
+SEGURANÇA
+- Nunca coloque SUPABASE_SERVICE_ROLE_KEY no HTML.
+- A função usa a chave privilegiada somente no ambiente seguro do Supabase.
+- Não publique a função antes de confirmar os secrets SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY.
+- A interface não cria nem fornece canais; cole somente uma lista que você tenha autorização para usar/distribuir.
+
+VALIDAÇÃO LOCAL
+- Scripts JavaScript embutidos passaram em node --check.
+- Não foi possível validar uma sessão real, RLS, Edge Function remota ou gravação no projeto Supabase do usuário.

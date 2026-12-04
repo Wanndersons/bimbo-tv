@@ -1,0 +1,16 @@
+BIMBO TV — CONFIGURAÇÃO DO LOGIN ADMINISTRADOR
+
+O código da interface agora aceita o identificador bimbo320@ e encaminha a autenticação para a Edge Function admin-login. A senha NÃO está gravada no HTML/JavaScript.
+
+IMPORTANTE: esta alteração de código, sozinha, NÃO cria uma conta no Supabase nem altera a senha de uma conta existente. Para ativar o login:
+
+1. No Supabase, confirme que existe uma conta Auth de administrador.
+2. Defina nessa conta a senha administrativa escolhida pelo proprietário.
+3. Configure o segredo protegido BIMBO_ADMIN_AUTH_EMAIL com o e-mail REAL dessa conta Auth. Esse e-mail não aparece no site público.
+4. Faça deploy da Edge Function admin-login. Ela aceita somente o nome de usuário bimbo320@ e autentica a senha enviada contra a conta Auth configurada.
+5. Confirme que o UUID dessa conta está cadastrado em public.administradores com ativo = true.
+6. Publique a pasta web no Netlify e teste o login em janela anônima.
+
+Não coloque SUPABASE_SERVICE_ROLE_KEY, senha administrativa ou e-mail privado no frontend.
+
+A função retorna apenas a sessão de autenticação após a validação do Supabase Auth. O painel continua dependendo da autorização em public.administradores.

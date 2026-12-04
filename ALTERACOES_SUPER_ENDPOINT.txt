@@ -1,0 +1,8 @@
+Arquivos corrigidos:
+- web/index.html
+- supabase/functions/super-endpoint/index.ts
+- supabase/sql/20261202_super_endpoint_pagamento_pendente.sql
+- supabase/config.toml
+- LEIA-ME-CORRECAO-SUPER-ENDPOINT.txt
+
+Interfaces, imagens, player e demais funções existentes foram preservados.

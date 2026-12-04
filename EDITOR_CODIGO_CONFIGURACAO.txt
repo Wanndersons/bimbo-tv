@@ -1,0 +1,41 @@
+BIMBO TV — EDITOR DE CÓDIGO NO APLICATIVO
+
+O QUE FOI ADICIONADO
+- web/editor-codigo.html: editor administrativo para o arquivo principal index.html.
+- netlify/functions/publish-code.mjs: publicação protegida pelo token do servidor.
+- netlify.toml: publica a pasta web e registra a pasta de funções.
+- Atalho EDITAR CÓDIGO E PUBLICAR SITE dentro do painel administrativo.
+
+COMO FUNCIONA
+1. O proprietário entra na BIMBO TV com a conta administrativa já cadastrada no Supabase.
+2. Abre EDITAR CÓDIGO E PUBLICAR SITE.
+3. O editor valida a sessão Supabase e a função is_admin() antes de publicar.
+4. O rascunho pode ser salvo localmente e pré-visualizado.
+5. Ao publicar, a função Netlify valida novamente o usuário e a permissão; o token Netlify fica somente nas variáveis de ambiente do servidor.
+6. A função lê o manifesto do último deploy e preserva os outros arquivos do site; altera apenas /index.html.
+
+VARIÁVEIS DE AMBIENTE OBRIGATÓRIAS NA NETLIFY
+- SUPABASE_URL = URL do projeto Supabase.
+- SUPABASE_ANON_KEY = chave publicável do projeto Supabase.
+- NETLIFY_AUTH_TOKEN = token pessoal da API Netlify (NUNCA inserir no APK ou HTML).
+- NETLIFY_SITE_ID = ID do site BIMBO TV na Netlify.
+
+REQUISITOS
+- A função RPC is_admin() precisa estar publicada e retornar boolean true para o administrador autenticado.
+- A conta deve possuir sessão Supabase válida e permissão administrativa ativa.
+- O site deve ser conectado ao repositório/projeto Netlify que usa este netlify.toml, ou receber o deploy da função por um método compatível.
+- A publicação via API depende das permissões do token Netlify e do suporte da API para listar os arquivos do deploy anterior.
+
+LIMITES DESTA VERSÃO
+- O editor altera e publica somente web/index.html (HTML, CSS e JavaScript embutidos nele).
+- Não altera assets, SQL, Edge Functions Supabase, dados de clientes, assinaturas, M3U ou credenciais Xtream.
+- Não atualiza automaticamente o APK instalado: o APK é um pacote separado. O site/PWA pode receber a alteração após o deploy; para atualizar arquivos empacotados no APK, será necessária uma nova compilação/instalação ou um mecanismo remoto seguro de conteúdo.
+- A pré-visualização é local. Não garante que integrações externas estejam disponíveis.
+
+SEGURANÇA
+- Nenhum token Netlify ou service_role Supabase é enviado ao cliente.
+- A função falha de forma fechada se não conseguir consultar o manifesto atual, para evitar criar um deploy incompleto que apague assets.
+- Antes de publicar alterações, faça backup do código e teste em versão de rascunho.
+
+OBSERVAÇÃO DE ENTREGA
+Este pacote contém o código-fonte preparado. A função ainda precisa ser configurada/deployada na conta Netlify e as variáveis de ambiente precisam ser preenchidas pelo proprietário. Não foi feita publicação remota nem foi gerado APK nesta etapa.

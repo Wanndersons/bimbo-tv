@@ -1,0 +1,12 @@
+BIMBO TV — ATUALIZAÇÃO DA ÁREA DO CLIENTE E PLAYER
+
+- Interface inicial substituída pela prévia aprovada sem credenciais administrativas e sem campo M3U na tela do cliente.
+- Login público usa e-mail e senha da conta Supabase; nenhum usuário/senha do proprietário é exibido.
+- Ferramentas de importação M3U foram retiradas da navegação pública.
+- A lista privada do proprietário permanece no painel protegido e continua sendo buscada pela função listas-admin.
+- Após login, enterSession já consulta a lista privada do administrador e a envia ao player.
+- O mascote/logo BIMBO TV alterna a abertura/ocultação do painel somente após validar sessão e registro ativo em administradores.
+- O botão MINHA LISTA M3U PRIVADA foi colocado dentro do painel administrativo autenticado.
+- O cliente continua recebendo somente a playlist associada ao próprio playlist_token via playlist-m3u.
+
+ATENÇÃO: esta alteração é do código-fonte local. Não publica Edge Functions, não altera o banco Supabase e não gera APK automaticamente. Testar login real, reprodução e permissões exige ambiente Supabase publicado e fontes de streaming autorizadas.

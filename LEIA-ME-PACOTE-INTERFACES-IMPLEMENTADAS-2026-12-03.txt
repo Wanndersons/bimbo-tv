@@ -1,0 +1,40 @@
+BIMBO TV — PACOTE WEB COM AS TRÊS INTERFACES IMPLEMENTADAS — 03/12/2026
+
+ESTA ENTREGA APLICA AS TELAS NO CÓDIGO, NÃO APENAS COMO ARQUIVOS DE REFERÊNCIA.
+
+1. PÁGINA PÚBLICA / LOGIN
+   - Usa a arte aprovada bimbo-tv-interface-cliente.png em tela cheia.
+   - Mantém os pontos de interação para login, instalação, navegação e reprodução.
+   - O formulário de login continua ligado ao fluxo Supabase existente.
+
+2. ÁREA DO CLIENTE
+   - Usa o cabeçalho visual aprovado da interface BIMBO TV.
+   - Mostra navegação do cliente, player real existente e lista de canais do cliente.
+   - O player e a lista existentes são movidos para a área do cliente após autenticação, sem duplicar IDs ou handlers.
+   - Mantém os cartões de status, validade, limite de dispositivos e assinatura alimentados pelo código existente.
+
+3. PAINEL ADMINISTRATIVO
+   - Usa o cabeçalho visual aprovado sem mascote.
+   - Mantém formulários, tabelas e módulos administrativos reais existentes; não copia números nem clientes fictícios que aparecem na arte de referência.
+   - A área continua condicionada à autenticação/autorização de administrador no código existente.
+
+OUTRAS ALTERAÇÕES
+- Atualizado o identificador do cache do Service Worker para v3.
+- Mantidos os cabeçalhos Netlify sem cache para a página e o Service Worker.
+- Mantidos os arquivos de funções Netlify, funções Supabase, SQL e assets do projeto-base.
+- Não foram alteradas credenciais, dados remotos ou configurações do Supabase.
+
+VALIDAÇÃO REALIZADA NESTA ENTREGA
+- Conferência estrutural do HTML e presença dos elementos/mount points das três áreas.
+- Conferência de existência dos assets referenciados no HTML.
+- Verificação sintática dos scripts JavaScript embutidos.
+- Não foi realizado deploy remoto nem teste autenticado contra o Supabase/Netlify nesta entrega.
+
+PUBLICAÇÃO
+1. Faça backup do repositório atual.
+2. Extraia o conteúdo deste ZIP na raiz do repositório conectado ao site Netlify bimbo-tv-servidor, preservando a pasta web/ e netlify.toml.
+3. Faça commit e push na branch de produção configurada no Netlify.
+4. Aguarde o novo deploy Production ficar Published.
+5. Abra https://bimbotv.com.br em janela anônima e teste login de cliente e administrador.
+
+IMPORTANTE: O domínio não muda apenas por baixar este ZIP. Ele muda após o código ser enviado ao repositório correto e o Netlify publicar o novo deploy.

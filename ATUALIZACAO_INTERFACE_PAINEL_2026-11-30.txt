@@ -1,0 +1,9 @@
+BIMBO TV — TROCA DA INTERFACE DO PAINEL ADMINISTRATIVO
+
+- A arte enviada pelo proprietário foi adicionada em web/assets/bimbo-tv-painel-fundo.png.
+- A arte agora é o fundo do próprio #adminArea; os módulos administrativos existentes ficam organizados sobre ela.
+- O título foi atualizado para PAINEL BIMBO TV.
+- A barra flutuante com ABRIR PAINEL ADM e SAIR foi ocultada da interface.
+- O login público e a área do cliente foram preservados.
+- Player, formulários, tabelas, funções Supabase, SQL, assets e demais arquivos do projeto foram mantidos.
+- Não houve alteração no banco remoto, publicação ou configuração de secrets.

@@ -1,0 +1,13 @@
+CORREÇÕES APLICADAS NO PACOTE BIMBO TV
+
+1. Player: clique no botão central inicia o primeiro canal carregado; HLS usa hls.js quando disponível; erros de carregamento/reprodução passam a aparecer no status do player.
+2. Lista privada: agora aceita importar arquivo .m3u/.m3u8, além de colar texto; valida até 10.000 canais antes de salvar.
+3. Acesso do proprietário: toque no mascote; usa sessão Supabase persistida e verifica acesso administrativo no servidor. Se não houver sessão, abre o login para entrar uma vez.
+4. Clientes: a lista privada continua separada e não há botão administrativo visível na interface do cliente. A Edge Function exige JWT e registro ativo em administradores.
+
+IMPORTANTE
+- Este pacote foi corrigido localmente; nada foi publicado no Supabase.
+- Para o acesso privado funcionar, publique a Edge Function listas-admin atualizada.
+- A sessão só será mantida conforme as configurações do Supabase Auth e do navegador.
+- A reprodução depende de links de streaming válidos e autorizados, disponibilidade do servidor, CORS, codec e suporte do navegador.
+- O clique central reproduz o primeiro canal da lista carregada; selecione outro canal na lista lateral para trocar.

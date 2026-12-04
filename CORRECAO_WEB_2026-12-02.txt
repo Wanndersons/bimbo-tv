@@ -1,0 +1,22 @@
+BIMBO TV — CORREÇÕES WEB — 02/12/2026
+
+Alterações aplicadas nesta revisão:
+1. O botão LIBERAR/BLOQUEAR do cadastro de clientes deixou de atualizar a tabela diretamente pelo navegador. Agora chama a função protegida super-endpoint, que valida a sessão e o cadastro do administrador.
+2. O desbloqueio não renova nem cria assinatura. O servidor só permite status ativo se a validade já existir, for uma data válida e ainda estiver vigente. Caso contrário, orienta confirmar o pagamento.
+3. O bloqueio e desbloqueio retornam erros tratados pela interface e recarregam o painel após sucesso.
+4. Mantidos os arquivos de interface, imagens, painel, player e identidade visual existentes; não houve redesign.
+
+Verificações locais:
+- 8 blocos JavaScript inline de web/index.html passaram em node --check.
+- 1 bloco JavaScript inline de web/editor-codigo.html passou em node --check.
+- A função Netlify publish-code.mjs e as funções Supabase são TypeScript/ESM/Deno; não foi possível executar uma validação Deno nem deploy real neste ambiente.
+
+PENDÊNCIAS QUE EXIGEM ACESSO AO AMBIENTE REAL:
+- Aplicar/confirmar migrações no Supabase com backup e comparar as colunas reais das tabelas.
+- Fazer deploy das Edge Functions atualizadas.
+- Conferir secrets SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no projeto Supabase e variáveis de publicação no Netlify.
+- Configurar a origem CORS de produção e testar o domínio efetivo.
+- Testar login admin/cliente, cadastro, confirmação de pagamento, bloqueio, desbloqueio, validade, aparelhos, listas individuais, Xtream e reprodução com contas e streams autorizados.
+- Verificar políticas RLS, Storage e autorização de cada função no projeto remoto.
+
+IMPORTANTE: esta entrega contém correções no código local e verificações estáticas. Não significa que o site remoto foi publicado ou que todos os fluxos reais estejam aprovados. Não publique em produção antes da homologação acima.

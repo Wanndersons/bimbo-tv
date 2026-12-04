@@ -1,0 +1,45 @@
+BIMBO TV — PACOTE CONSOLIDADO DE ATUALIZAÇÃO
+Data: 30/11/2026
+
+BASE UTILIZADA
+- Projeto integrado BIMBO_TV_ATUALIZADA_CLIENTE_PLAYER (55 arquivos): interface aprovada, login, painel proprietário, área do cliente, PLAY, listas individuais, Edge Functions, SQL e Capacitor.
+- Assets visuais mais recentes do pacote BIMBO_TV_WEB_PUBLICAR_CORRIGIDO: imagens e artes atualizadas foram incorporadas sem substituir a lógica integrada do painel/PLAY.
+
+O QUE FOI CONSOLIDADO
+- Mantida a interface pública aprovada e o player BIMBO TV.
+- Mantido o PLAY com player HLS/hls.js, categorias, lista lateral, controles de expandir/restaurar e status de reprodução.
+- Mantida a lista privada do proprietário no painel autenticado; importação M3U/M3U8 e limite de até 10.000 itens.
+- Mantida a separação de listas individuais por cliente e a entrega via playlist-m3u/token.
+- Mantidos painel de clientes, assinaturas, anúncios, confirmação manual de pagamento, dispositivos e funções Xtream.
+- Atualizados os assets visuais a partir do pacote web mais recente.
+- Configuração explícita de JWT obrigatório para listas-admin; a função também verifica o usuário autenticado e o registro ativo em administradores.
+
+ARQUIVOS IMPORTANTES
+- web/index.html
+- web/assets/
+- supabase/functions/listas-admin/index.ts
+- supabase/functions/playlist-m3u/index.ts
+- supabase/functions/device-auth/index.ts
+- supabase/functions/xtream-admin/index.ts
+- supabase/functions/xtream-api/index.ts
+- supabase/sql/
+- supabase/config.toml
+
+VALIDAÇÃO EXECUTADA NESTA CONSOLIDAÇÃO
+- Estrutura do ZIP e presença dos arquivos conferidas.
+- Sintaxe dos scripts JavaScript embutidos no HTML principal conferida com Node.js.
+- Não foi possível publicar no domínio/Supabase nem testar autenticação real, RLS, dados remotos, pagamento, aparelhos ou streams externos: não há credenciais de implantação nem acesso remoto autorizado nesta sessão.
+
+ANTES DE PUBLICAR
+1. Faça backup da versão que está no ar.
+2. Publique o conteúdo da pasta web como site estático.
+3. Publique as Edge Functions incluídas, especialmente listas-admin, playlist-m3u e device-auth.
+4. Confira as migrações SQL existentes antes de executar qualquer SQL; não execute migrações duplicadas.
+5. Configure os secrets somente no Supabase. Nunca coloque service-role/secret key no HTML.
+6. Teste primeiro com uma conta de cliente de teste e uma lista de streaming autorizada.
+
+SEGURANÇA E LIMITES
+- A senha do proprietário não foi gravada no HTML nem em arquivo público.
+- O login de proprietário depende de uma conta Supabase Auth e de registro ativo na tabela administradores.
+- A confirmação de pagamento continua sendo manual; o código não deve marcar Pix como pago automaticamente.
+- A reprodução depende de URL válida/autorizada, CORS, codec e disponibilidade do provedor.

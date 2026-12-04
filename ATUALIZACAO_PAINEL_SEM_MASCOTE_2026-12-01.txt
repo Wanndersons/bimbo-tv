@@ -1,0 +1,11 @@
+BIMBO TV — ATUALIZAÇÃO VISUAL DO PAINEL ADMINISTRATIVO
+
+- Removido o mascote da arte do painel administrativo.
+- A nova arte foi aplicada como cabeçalho visual do painel, sem usar como fundo os números e nomes fictícios da tabela ilustrativa.
+- Os módulos funcionais existentes continuam sendo renderizados pelo HTML e carregados pelas integrações já presentes: clientes, assinaturas, listas individuais/privadas, aparelhos e publicidade.
+- A tabela de clientes e os indicadores continuam dependentes dos dados e permissões reais do Supabase.
+- A criação de clientes continua usando a função super-endpoint; o login administrativo pelo usuário bimbo320@ continua dependendo da função protegida admin-login e da autorização de administrador no Supabase.
+- O envio de comerciais continua dependendo do bucket bimbo-anuncios, da tabela bimbo_anuncios e das políticas/RPC existentes.
+- A lista M3U privada continua usando a função listas-admin.
+- Não foram inseridos clientes fictícios, contagens ilustrativas, senhas ou listas públicas.
+- Nenhuma alteração foi publicada no Netlify e nenhum dado remoto foi modificado.

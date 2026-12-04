@@ -1,0 +1,98 @@
+BIMBO TV + PAINEL BIMBO TV — PROJETO INTEGRADO
+
+O QUE FOI FEITO
+- A interface web existente foi mantida integralmente em web/index.html.
+- A versão recebida pelo usuário é byte a byte idêntica ao index.html do pacote web anterior.
+- Os assets visuais, manifest PWA, service worker e configuração Capacitor foram preservados.
+- As funções Supabase existentes foram reunidas no mesmo projeto:
+  * playlist-m3u: entrega de lista individual por token (Wanderson/clientes)
+  * xtream-admin: geração de credenciais individuais Xtream
+  * xtream-api: API/proxy Xtream
+- Os SQLs correspondentes foram colocados em supabase/sql.
+- O config.toml reúne as três configurações sem sobrescrever uma pela outra.
+- Os HTMLs independentes de referência foram preservados em referencias/; a interface principal já contém os módulos de cliente e administração.
+
+ESTRUTURA
+web/index.html                  BIMBO TV + login + área do cliente + painel ADM
+web/assets/                     imagens e artes existentes
+supabase/functions/             playlist-m3u, xtream-admin, xtream-api
+supabase/sql/                   SQL de tokens e Xtream
+supabase/config.toml            configuração combinada
+referencias/                    versões independentes anteriores para consulta
+
+IMPORTANTE
+Esta entrega organiza os arquivos juntos no mesmo projeto local. Ela NÃO publica automaticamente funções no Supabase/Netlify e não altera o banco remoto.
+Não execute SQL novamente sem conferir se as colunas/tabelas já existem. Faça backup antes de qualquer migração.
+Não coloque SUPABASE_SERVICE_ROLE_KEY no HTML. Configure secrets somente no ambiente seguro do Supabase.
+Para Wanderson, a função playlist-m3u precisa estar publicada e o cliente precisa ter playlist_token, status ativo, validade vigente e canais em m3u_canais.
+Para Xtream, as funções xtream-admin e xtream-api precisam estar publicadas; confira os requisitos no README de revisão Xtream original.
+Use apenas listas e fontes de streaming que você tem autorização para distribuir.
+
+ATUALIZAÇÃO DE INTEGRAÇÃO — 27/11/2026
+- A área de reprodução agora fica separada da coluna de canais ao vivo, com filtro por categoria M3U.
+- A lista de canais foi movida para uma coluna própria ao lado do player, com rolagem vertical e botões em largura total.
+- O acesso administrativo agora valida a sessão e a permissão antes de abrir; depois abre a área ADM mesmo se uma consulta secundária falhar, exibindo o erro de sincronização dentro do painel.
+- A abertura ADM exibe em conjunto a Central Administrativa (clientes/assinaturas/anúncios) e o Gerenciador de Canais M3U, e o botão alterna para voltar à TV.
+- O ajuste de zoom de 94% do painel em telas grandes foi preservado.
+
+VALIDAÇÃO LOCAL:
+- HTML principal verificado.
+- Scripts JavaScript embutidos passaram na checagem sintática do Node.js.
+- Não foi possível validar login real, permissões/RLS, tabelas, Edge Functions ou reprodução dos streams sem acesso autenticado ao Supabase e às fontes de transmissão.
+
+
+ATUALIZAÇÃO DE DISPOSITIVOS — 28/11/2026
+- Nova Edge Function: device-auth (registro do aparelho do cliente e gestão ADM).
+- Novo SQL: supabase/sql/bimbo_devices.sql. Execute uma vez no SQL Editor antes de publicar a função.
+- Publique a função: supabase functions deploy device-auth.
+- A função usa SUPABASE_SERVICE_ROLE_KEY somente no ambiente Supabase; nunca coloque essa chave no HTML.
+- O identificador principal é UUID gerado por instalação e guardado no armazenamento local do app/navegador. MAC não é garantido em Samsung/LG; o campo permanece indisponível quando o sistema operacional não o expõe.
+- Administrador: a área “Aparelhos autorizados” permite listar, bloquear e liberar dispositivos. Cliente: o login registra e valida o aparelho respeitando limite_dispositivos.
+- A validação local não substitui a validação em cada origem de stream externa; M3U genérica copiada para players de terceiros não consegue enviar o identificador BIMBO. Para impor bloqueio em todos os players Xtream/M3U, as rotas de entrega devem também validar o device_id.
+- A lista M3U carregada agora recolhe o campo de link e oferece “ALTERAR LINK” para reabri-lo; o player mantém o botão expandir/restaurar.
+
+
+INTEGRAÇÃO DOS 3 PROJETOS — ENTREGA CORRIGIDA
+- web/index.html: interface principal aprovada, player, categorias Dublado em Português e Legendados, login, área do cliente e painel BIMBO TV.
+- web/painel-clientes.html: painel administrativo de clientes preservado como página independente.
+- web/painel-xtream.html: painel Xtream preservado como página independente.
+- Dentro da área administrativa da tela principal foram adicionados atalhos para abrir os dois painéis independentes.
+- O botão lateral ABRIR PAINEL PRIVADO agora abre o login protegido; depois da autenticação administrativa, a área ADM é aberta.
+- Os arquivos de autorização de dispositivos e o SQL bimbo_devices.sql foram preservados. O ID de instalação é a identidade principal; MAC só aparece quando o sistema operacional da TV o disponibiliza.
+- A interface inicial não foi redesenhada. As categorias e artes humanizadas originais foram mantidas.
+
+TESTES LOCAIS DESTA ENTREGA
+- Conferência estrutural do HTML e dos arquivos incluídos.
+- Scripts JavaScript embutidos verificados com Node.js.
+- Login real, permissões do banco, dados dos clientes, funções remotas e reprodução dependem do ambiente de backend configurado e não podem ser simulados como sucesso neste pacote local.
+
+
+ATUALIZAÇÃO — LISTAS M3U INDIVIDUAIS (28/11/2026)
+- Mantida a interface aprovada; foi acrescentada uma ação GERENCIAR LISTA na linha de cada cliente do painel ADM.
+- O administrador seleciona canais do catálogo existente e salva uma associação individual.
+- A Edge Function playlist-m3u agora consulta cliente_m3u_canais, não o catálogo global inteiro.
+- A troca da lista usa RPC transacional para evitar apagar a lista anterior se houver falha de validação.
+- A migração não faz cópia automática do catálogo para todos os clientes. Clientes começam sem canais associados até o administrador selecionar.
+- Antes de executar o SQL, confirme que clientes.id e m3u_canais.id são UUID. Não execute se os tipos forem diferentes.
+- Publique listas-admin e playlist-m3u depois de aplicar o SQL. Configure SUPABASE_SERVICE_ROLE_KEY apenas como secret do Supabase.
+- Teste com um cliente de teste antes de enviar o novo link M3U a clientes reais.
+
+ATUALIZAÇÃO — PAINEL ÚNICO E CREDENCIAIS DO CLIENTE
+- A navegação principal mantém um único painel administrativo integrado. As duas páginas administrativas independentes antigas foram removidas da pasta web publicada; cópias de referência permanecem em referencias/.
+- Após cadastrar um cliente, a tela mantém visíveis nome, e-mail/login BIMBO TV, senha inicial e WhatsApp para o administrador copiar e entregar com segurança.
+- Na tabela de clientes, COPIAR LINK M3U entrega o endereço individual do cliente. GERENCIAR LISTA associa canais autorizados a esse cliente.
+- GERAR ACESSO XTREAM cria usuário e senha para aplicativos compatíveis com Xtream Codes API; a senha é mostrada uma única vez. Se perdida, use GERAR NOVA SENHA.
+- A área do assinante passa a mostrar o e-mail de login, o usuário Xtream quando existente e o link da lista M3U individual quando o token já estiver configurado.
+- A lista M3U própria é montada pelo administrador no catálogo de canais autorizados e atribuída individualmente; sem canais cadastrados/atribuídos, o link pode existir mas retornará uma lista vazia.
+- A senha do cliente não é recuperável após sair da tela de cadastro; use o fluxo de redefinição de senha do Supabase. A senha Xtream também não é armazenada em texto puro e só pode ser exibida no momento da geração.
+- O backend precisa ter as migrações SQL e Edge Functions publicadas no Supabase. Esta edição local não altera automaticamente o banco remoto.
+
+
+ATUALIZAÇÃO — SUPER-ENDPOINT (02/12/2026)
+- Incluída a Edge Function supabase/functions/super-endpoint/index.ts, chamada pelo formulário CRIAR CLIENTE E ACESSO do painel administrativo.
+- A função exige sessão válida e confirma que o usuário consta em administradores com ativo=true antes de criar cliente.
+- Cria o usuário no Supabase Auth e registra o cliente com validade, limite de dispositivos e token M3U individual. Se o insert do cliente falhar, remove a conta Auth recém-criada para evitar cadastro parcial.
+- A função usa SUPABASE_SERVICE_ROLE_KEY somente no ambiente seguro do Supabase; nunca inclua essa chave no HTML.
+- Para ativar no projeto remoto, publique com: supabase functions deploy super-endpoint --no-verify-jwt. A função valida o token e a permissão administrativa internamente.
+- Pré-requisito: a tabela public.clientes deve conter auth_user_id, nome, whatsapp, status, validade, limite_dispositivos e playlist_token; confirme os tipos e constraints existentes antes de publicar.
+- O pacote contém o código da função, mas não publica nem altera o Supabase remoto. O fluxo precisa ser testado em homologação com um administrador e um e-mail de teste antes de produção.

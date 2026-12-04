@@ -1,0 +1,19 @@
+BIMBO TV — PACOTE DE HOMOLOGAÇÃO CORRIGIDO
+Data: 03/12/2026
+
+Este pacote parte do ZIP enviado pelo usuário em 03/12/2026 e inclui duas correções de segurança/consistência:
+1. A substituição da lista privada do administrador passa a ocorrer por RPC transacional.
+2. O cadastro de aparelhos passa a verificar limite e inserir sob bloqueio da linha do cliente, evitando ultrapassar o limite em solicitações simultâneas.
+
+ORDEM OBRIGATÓRIA ANTES DE PUBLICAR
+1. Faça backup do banco Supabase.
+2. No SQL Editor do Supabase, revise e execute supabase/sql/20261203_correcoes_transacionais.sql.
+3. Publique as Edge Functions atualizadas: listas-admin e device-auth.
+4. Teste em ambiente de homologação: substituir lista privada com sucesso; tentar lista inválida e confirmar que a anterior permanece; registrar aparelhos até o limite; tentar dois registros concorrentes e confirmar que o limite não é excedido; testar aparelho bloqueado.
+5. Só depois avalie a publicação do site.
+
+IMPORTANTE
+- Nenhuma chave secreta foi incluída neste ZIP.
+- Nenhuma alteração foi feita no Supabase ou no Netlify.
+- A migração SQL ainda precisa ser executada no projeto Supabase.
+- A integração real com autenticação, pagamentos, reprodução e publicação depende de credenciais/ambiente e não é declarada como testada aqui.

@@ -1,0 +1,10 @@
+BIMBO TV — REFERÊNCIAS VISUAIS OFICIAIS (ORDEM CONFIRMADA PELO PROPRIETÁRIO)
+Data: 03/12/2026
+
+1. INTERFACE PRINCIPAL/PÚBLICA — tela de entrada/login, mascote Bimbo, baixar app e navegação inferior.
+2. INTERFACE DO CLIENTE — painel com menu lateral, banner/player, canais disponíveis e indicadores.
+3. PAINEL ADMINISTRATIVO — gestão de clientes, assinaturas, pagamentos, dispositivos, listas M3U, comerciais e relatórios.
+
+Os arquivos JPG originais enviados pelo proprietário estão preservados em /referencias. Os assets PNG usados pelo projeto foram substituídos pelas mesmas imagens, mantendo os nomes esperados pelo código.
+
+Atenção: esta troca garante que o pacote contenha as três imagens corretas e na ordem solicitada. Não significa que o Netlify já recebeu o pacote ou que os fluxos remotos foram testados. Para atualizar o site, publique este ZIP no repositório conectado ao projeto Netlify e confirme um novo deploy Production.

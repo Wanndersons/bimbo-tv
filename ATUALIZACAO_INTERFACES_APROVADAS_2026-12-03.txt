@@ -1,0 +1,22 @@
+BIMBO TV — PACOTE WEB CONSOLIDADO
+Data: 03/12/2026
+
+ORDEM OFICIAL DAS INTERFACES APROVADAS
+1. Principal/pública: tela inicial e acesso/login.
+2. Cliente: painel do cliente com player e canais.
+3. Administrador: painel administrativo exclusivo do administrador.
+
+ARQUIVOS VISUAIS PRINCIPAIS
+- web/assets/bimbo-tv-interface-aprovada.png
+- web/assets/bimbo-tv-interface-cliente.png
+- web/assets/bimbo-tv-admin-referencia-sem-mascote.png
+
+CÓPIAS NUMERADAS
+- referencias/interfaces_aprovadas/01-interface-principal.png
+- referencias/interfaces_aprovadas/02-interface-cliente-player.png
+- referencias/interfaces_aprovadas/03-interface-administrador.png
+
+IMPORTANTE
+Este pacote preserva o código web, as funções Netlify e as funções/configurações Supabase que já estavam na versão-base, e atualiza os três arquivos de referência visual com as imagens exatas enviadas pelo proprietário.
+A presença das imagens de referência não comprova que o HTML/CSS/JavaScript já reproduza integralmente cada tela nem que o deploy de produção tenha sido atualizado. É necessário integrar os componentes visuais ao código funcional, testar login/autorizações/players/listas e publicar um novo deploy no Netlify.
+Não foram alteradas credenciais, variáveis de ambiente, dados do Supabase ou configurações remotas.

@@ -1,0 +1,54 @@
+BIMBO TV — PACOTE WEB CONSOLIDADO E CORRIGIDO
+Data: 03/12/2026
+
+ORDEM OFICIAL DAS INTERFACES (confirmada pelo proprietário)
+1. PRINCIPAL/PÚBLICA: mascote Bimbo, painel de login, botão de download e navegação inferior.
+   Arquivo exibido: web/assets/bimbo-tv-interface-aprovada.png
+2. CLIENTE: menu lateral, banner com botão Play central, lista de canais e indicadores.
+   Arquivo exibido: web/assets/bimbo-tv-interface-cliente.png
+3. ADMINISTRADOR: painel de clientes, assinaturas, pagamentos, dispositivos, listas M3U, comerciais e relatórios.
+   Arquivo exibido: web/assets/bimbo-tv-admin-referencia-sem-mascote.png
+
+CORREÇÃO FEITA NESTA CONSOLIDAÇÃO
+- Corrigida a associação das imagens no HTML: a interface principal agora usa a imagem do mascote com login; a área de cliente usa a imagem com Play e lista de canais; o painel administrativo usa a imagem administrativa sem mascote.
+- Atualizados os textos alternativos das imagens para refletir a função correta.
+- Incrementada a versão do cache do Service Worker para bimbo-tv-shell-2026-12-03-v6, forçando a atualização do shell após a publicação.
+- Mantidas as áreas separadas publicHome, clientArea e adminArea, e as funções existentes no projeto.
+- Mantidas as funções Netlify e Supabase e os arquivos SQL existentes; esta consolidação não executa migrações nem altera dados remotos.
+- Incluída pasta 00-INTERFACES-APROVADAS-ORDEM-CORRETA com cópias numeradas das três imagens aprovadas.
+
+MAPA DO PROJETO
+- web/index.html: aplicação web e interfaces.
+- web/assets/: imagens, mascote e recursos visuais.
+- web/sw.js e web/manifest.webmanifest: PWA/cache.
+- netlify/functions/publish-code.mjs: função Netlify para publicação pelo editor interno.
+- netlify.toml: publica a pasta web e configura as funções Netlify.
+- supabase/functions/: admin-login, device-auth, listas-admin, playlist-m3u, super-endpoint, xtream-admin e xtream-api.
+- supabase/sql/: scripts SQL de dispositivos, tokens M3U, sessões Xtream, separação de listas, is_admin e super endpoint.
+- referencias/: arquivos de referência visual e HTML de referência.
+- TESTAR_BIMBO_TV_REAL.mjs e COMO_TESTAR_BIMBO_TV_REAL.txt: apoio aos testes.
+
+VERIFICAÇÕES LOCAIS EXECUTADAS NESTA ENTREGA
+- HTML principal conferido e referências locais de arquivos verificadas.
+- IDs HTML duplicados: nenhum encontrado.
+- Scripts JavaScript inline extraídos e validados com node --check: aprovado.
+- Estrutura Netlify conferida: publish = web; functions = netlify/functions.
+- Imagens das três interfaces verificadas visualmente e mapeadas na ordem confirmada.
+- Integridade do ZIP verificada após geração.
+
+O QUE NÃO PODE SER DECLARADO COMO TESTADO
+- Não foi feito deploy no Netlify nesta etapa.
+- Não houve conexão autenticada ao projeto Supabase nem execução de SQL nesta etapa.
+- Cadastro real, confirmação de pagamento, bloqueio, renovação, limites de dispositivos, MAC, M3U privada, Xtream e reprodução de streams precisam de testes no ambiente real com credenciais e fontes autorizadas.
+- A existência das Edge Functions e dos scripts SQL no pacote não prova que estejam publicados ou que as variáveis secretas estejam configuradas.
+- Imagens são referências visuais; botões e ações dependem dos componentes funcionais e do backend.
+
+PUBLICAÇÃO SEGURA
+1. Faça backup do repositório GitHub atual.
+2. Extraia TODO o conteúdo deste ZIP diretamente na raiz do repositório bimbo-tv, mantendo as pastas web, netlify, supabase e referencias.
+3. Substitua os arquivos antigos pelos deste pacote; não coloque a pasta ZIP dentro do repositório.
+4. Faça commit na branch conectada ao site Netlify bimbo-tv-servidor.
+5. Aguarde um NOVO deploy Production com estado Published.
+6. Teste https://bimbotv.com.br em janela anônima e confirme as três áreas e o login.
+
+IMPORTANTE: este ZIP é uma consolidação local corrigida e verificada estaticamente. Não é garantia de ausência de erros em produção e não significa que o GitHub/Netlify já tenham sido atualizados.

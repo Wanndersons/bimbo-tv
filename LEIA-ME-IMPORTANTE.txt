@@ -1,0 +1,27 @@
+BIMBO TV — PATCH ADITIVO DE SEPARAÇÃO DE LISTAS
+
+O QUE ESTE PATCH PREPARA
+1) m3u_admin_privada: tabela exclusiva da lista particular do proprietário.
+2) cliente_m3u_canais: associa canais a cada cliente individualmente.
+3) playlist-m3u: valida token/status/validade e entrega somente os canais associados ao cliente daquele token.
+4) listas-admin: endpoint protegido por sessão Supabase e verificação em administradores. Permite substituir/consultar a lista privada do administrador e substituir/consultar a lista de um cliente.
+
+ISOLAMENTO
+- A função playlist-m3u NÃO consulta m3u_admin_privada.
+- A função playlist-m3u NÃO usa a tabela geral como fallback.
+- O endpoint listas-admin exige usuário autenticado e administradores.ativo=true.
+- As tabelas novas têm RLS ligado e acesso direto anon/authenticated revogado.
+- A migração inicial associa o catálogo atual a cada cliente como ponto de partida individual. A lista privada do proprietário não é copiada.
+
+ANTES DE PUBLICAR
+1) Faça backup do Supabase.
+2) Confira se public.clientes.id e public.m3u_canais.id são UUIDs e se as colunas nome/categoria/url/logo/criado_em existem. Se o tipo ou nomes diferirem, adapte a migração antes de executar.
+3) Execute supabase/sql/20261128_separacao_listas.sql uma única vez.
+4) Publique as funções playlist-m3u e listas-admin.
+5) Confirme SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY como secrets do Supabase. Nunca coloque service role no HTML.
+6) Teste com duas contas clientes e um administrador: tokens de clientes diferentes devem retornar apenas as associações de cada cliente; a lista privada não pode aparecer em nenhuma URL de cliente.
+
+ATENÇÃO — INTEGRAÇÃO DE INTERFACE PENDENTE
+Este patch prepara a camada de banco e funções, mas ainda precisa ligar os botões do painel administrativo a listas-admin (importar/editar lista particular e atribuir canais por cliente). Não foi aplicado ao Supabase remoto, não foi publicado e não foi testado com dados reais.
+
+Preservação: nenhum arquivo da entrega original foi alterado por este patch. A função playlist-m3u aqui é uma substituição planejada para publicação após a migração, não publique antes de aplicar e validar o SQL.

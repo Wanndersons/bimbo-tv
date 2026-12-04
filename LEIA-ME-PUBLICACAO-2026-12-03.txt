@@ -1,0 +1,40 @@
+BIMBO TV — PACOTE WEB ATUALIZADO — 03/12/2026
+
+ATUALIZAÇÃO VISUAL DESTA ENTREGA
+Foram aplicadas as três imagens EXATAS reenviadas e aprovadas pelo proprietário em 03/12/2026:
+1. Interface 1 — Painel Principal/Público: login, botão de download, mascote central e navegação inferior.
+2. Interface 2 — Painel Geral do Cliente: menu lateral, busca, banner/player, canais e indicadores inferiores.
+3. Interface 3 — Painel Administrativo: clientes, assinaturas, pagamentos, dispositivos, gerenciamento M3U, comerciais e relatórios.
+
+Mapeamento no código:
+- web/assets/bimbo-tv-interface-aprovada.png = Interface 1 pública.
+- web/assets/bimbo-tv-interface-cliente.png = Interface 2 do cliente.
+- web/assets/bimbo-tv-admin-referencia-sem-mascote.png = Interface 3 administrativa.
+As imagens originais também foram guardadas na pasta /referencias com nomes numerados.
+
+O QUE FOI MANTIDO
+- Projeto web completo e funções Netlify/Supabase do pacote-base.
+- Fluxos existentes de autenticação, gerenciamento de clientes, dispositivos, listas M3U, anúncios e player.
+- Separação das áreas administrativa e cliente. A área administrativa permanece protegida por autenticação e autorização do administrador.
+- Configuração Netlify com publish = web e functions = netlify/functions.
+- Service Worker atualizado para bimbo-tv-shell-2026-12-03-v5 para evitar reutilização do shell antigo.
+- Cabeçalhos Netlify sem cache para /, /index.html e /sw.js.
+
+VERIFICAÇÕES LOCAIS FEITAS NESTA ENTREGA
+- Confirmado que o HTML aponta para os três arquivos visuais atualizados.
+- Confirmadas a existência das seções separadas adminArea e clientArea.
+- Confirmadas as três imagens PNG e suas dimensões (1536x864, 1536x864 e 1536x866).
+- Scripts JavaScript inline extraídos do HTML passaram em node --check.
+- Arquivo ZIP passou em teste de integridade (unzip -t).
+
+LIMITES IMPORTANTES
+- Nenhum deploy remoto foi executado nesta entrega. O site publicado só muda após enviar os arquivos à branch correta do repositório conectado ao Netlify e o deploy Production terminar como Published.
+- Não foi possível confirmar remotamente o funcionamento real de cadastro, pagamento, bloqueio, renovação, dispositivos, M3U ou reprodução. Esses testes exigem ambiente de produção, credenciais e streams autorizados.
+- As imagens aprovadas são referências visuais; os controles e ações continuam dependendo do HTML/JavaScript e das funções de backend. Uma imagem sozinha não torna um botão funcional.
+
+PUBLICAÇÃO
+1. Faça backup do repositório atual.
+2. Extraia o conteúdo deste ZIP preservando pastas e arquivos na raiz do repositório conectado ao site Netlify bimbo-tv-servidor.
+3. Faça commit e push na branch de produção configurada no Netlify.
+4. Aguarde um novo deploy Production com status Published.
+5. Teste https://bimbotv.com.br em janela anônima. Se necessário, feche as abas do domínio e reabra para renovar o Service Worker.

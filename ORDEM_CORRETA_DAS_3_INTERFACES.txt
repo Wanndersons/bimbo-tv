@@ -1,0 +1,13 @@
+BIMBO TV — ORDEM OFICIAL DAS INTERFACES APROVADAS
+
+1. PRINCIPAL / LOGIN: mascote Bimbo com painel de login.
+2. CLIENTE / PLAYER: tela com botão Play e lista de canais.
+3. ADMINISTRADOR: painel administrativo.
+
+Os arquivos numerados abaixo são cópias exatas das imagens aprovadas, sem redesenho.
+01-PRINCIPAL-LOGIN-MASCOTE.png  <- web/assets/bimbo-tv-interface-aprovada.png
+Interface principal: mascote Bimbo centralizado e painel de login à direita.
+02-CLIENTE-PLAYER-PLAY-LISTA-CANAIS.png  <- web/assets/bimbo-tv-interface-cliente.png
+Interface do cliente: botão Play central e lista de canais disponíveis.
+03-ADMIN-PAINEL-ADMINISTRATIVO.png  <- web/assets/bimbo-tv-admin-referencia-sem-mascote.png
+Painel administrativo exclusivo do administrador.

@@ -1,0 +1,24 @@
+BIMBO TV — GERAR APK USANDO SOMENTE O CELULAR
+
+Este projeto inclui um fluxo de compilação na nuvem. O celular será usado para enviar o projeto ao GitHub e iniciar a compilação; o Android SDK e o Gradle serão executados no servidor do GitHub Actions.
+
+PASSO A PASSO
+1. No navegador do celular, entre em https://github.com e crie/acesse sua conta.
+2. Crie um repositório novo chamado bimbo-tv-app. Para manter o projeto privado, escolha Private.
+3. Envie o conteúdo completo desta pasta para o repositório, preservando as pastas web, netlify, supabase e .github.
+4. Abra a aba Actions do repositório. Se o GitHub pedir, autorize Actions para o repositório.
+5. Selecione “Gerar APK BIMBO TV” e toque em “Run workflow”.
+6. Aguarde a execução terminar com status verde.
+7. Abra a execução concluída e baixe o artefato “BIMBO-TV-debug-apk”.
+8. Extraia o arquivo app-debug.apk e instale no Android. Talvez seja necessário autorizar a instalação de apps desta origem.
+
+IMPORTANTE
+- Este fluxo gera um APK DEBUG para instalação e teste, não uma versão de lançamento assinada.
+- O APK antigo não é alterado.
+- O appId permanece br.com.bimboarte.bimbotv. Ao instalar por cima, o Android pode exigir assinatura compatível; se a assinatura antiga for diferente, desinstalar a versão antiga pode ser necessário e isso pode apagar dados locais do app. Faça backup antes.
+- O APK não recebe tokens secretos do Netlify nem a chave service_role do Supabase.
+- A compilação não configura automaticamente as variáveis protegidas do Netlify nem publica as funções Supabase.
+- A função de publicação do editor exige que a RPC is_admin() exista e retorne true para a conta administradora.
+- Antes de usar a publicação do editor em produção, configure e teste as variáveis no Netlify e a RPC no Supabase.
+- O editor desta versão publica somente web/index.html; não publica arquivos CSS/JS externos, assets, SQL ou funções Supabase.
+- Não compartilhe o repositório publicamente se ele contiver dados privados ou listas/credenciais de clientes.

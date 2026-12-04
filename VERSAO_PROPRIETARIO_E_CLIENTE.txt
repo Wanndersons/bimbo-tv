@@ -1,0 +1,22 @@
+BIMBO TV — VISÕES SEPARADAS
+
+PROPRIETÁRIO:
+- Faça login com a conta cadastrada em administradores e ativo=true.
+- A interface da TV permanece visível.
+- A lista M3U privada é carregada do Supabase e alimenta o player.
+- Ao salvar uma nova lista privada no mascote, ela é carregada no player imediatamente.
+- O botão do painel administrativo aparece somente para a conta autorizada.
+- O campo “SESSÃO ADMINISTRADOR BIMBO TV” foi removido da interface.
+
+CLIENTE:
+- Faça login com a conta vinculada ao cadastro em clientes.
+- A interface da TV é exibida como visão do assinante.
+- A playlist é buscada pelo token individual via Edge Function playlist-m3u.
+- O cliente não recebe a lista privada do proprietário nem os controles do painel administrativo.
+
+IMPORTANTE:
+- É necessário publicar a versão atualizada da Edge Function listas-admin e playlist-m3u no Supabase.
+- A tabela administradores deve conter o usuário proprietário com ativo=true.
+- Cada cliente precisa de playlist_token válido e canais vinculados em cliente_m3u_canais.
+- Testar streams reais depende de URLs autorizadas e compatíveis com o player/navegador.
+- Nenhum canal ou lista foi inventado ou incluído.

@@ -1,0 +1,31 @@
+BIMBO TV — COMO EXECUTAR O TESTE REAL
+
+1. Instale Node.js 18 ou superior no Windows.
+2. Extraia o ZIP completo.
+3. Abra o PowerShell na pasta extraída.
+4. Execute: node .\TESTAR_BIMBO_TV_REAL.mjs
+
+O script testa o domínio WEB, Supabase Auth/REST, respostas das Edge Functions,
+a proteção do super-endpoint e a função Netlify. Não cria clientes, não altera
+cadastros, não confirma pagamentos e não publica deploy.
+
+TESTE ADMINISTRATIVO OPCIONAL:
+No PowerShell, defina o access_token de uma sessão já autenticada como administrador:
+$env:BIMBO_ADMIN_ACCESS_TOKEN="COLE_O_ACCESS_TOKEN_DA_SESSAO_ADMIN"
+node .\TESTAR_BIMBO_TV_REAL.mjs
+
+O token é o access_token temporário da sessão autenticada. Não use senha,
+chave service_role ou chave secreta. Não envie esse token pelo chat.
+O teste Netlify envia HTML inválido de propósito; HTTP 422 indica que a sessão
+e a autorização passaram e que o código rejeitou o conteúdo antes de criar deploy.
+O teste Supabase envia uma ação inexistente; HTTP 400 após autenticação indica
+que a função reconheceu a sessão e rejeitou a ação sem alterar dados.
+
+INTERPRETAÇÃO:
+PASSOU = resposta HTTP esperada para aquele teste.
+FALHOU = endpoint/configuração/resposta inesperada; leia o HTTP exibido.
+
+Mesmo com todos os testes aprovados, ainda é necessário homologar em ambiente
+controlado o login, cadastro, confirmação de pagamento, bloqueio, validade,
+listas individuais, RLS e reprodução com contas e conteúdos autorizados.
+Não declare o sistema 100% homologado apenas com conectividade HTTP.

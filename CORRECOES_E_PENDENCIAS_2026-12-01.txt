@@ -1,0 +1,23 @@
+BIMBO TV — PACOTE DE CORREÇÕES SEGURAS
+Data: 01/12/2026
+
+ALTERAÇÕES APLICADAS NESTA CÓPIA LOCAL
+1. Netlify publish-code: removido CORS curinga como padrão; origem padrão limitada a https://bimbotv.com.br e origens diferentes recebem 403. Pode ser configurada por EDITOR_ALLOWED_ORIGIN no ambiente Netlify.
+2. Criado .gitignore para segredos, .env, dependências, builds, keystores e arquivos locais.
+3. Criada migração supabase/sql/20261201_is_admin.sql para public.is_admin(), baseada no esquema já consultado no front-end (administradores.id e administradores.ativo). Deve ser revisada e aplicada primeiro em homologação.
+4. A inspeção deste pacote não confirmou a presença do link M3U literal citado em relatório anterior; nenhuma alteração foi feita nesse ponto. A equipe deve revisar os links M3U e nunca publicar usuário/senha de provedor no HTML.
+
+TESTES LOCAIS EXECUTADOS
+- node --check em netlify/functions/publish-code.mjs: aprovado.
+- node --check nos blocos JavaScript embutidos de web/index.html: aprovados (8 blocos não vazios).
+- node --check no bloco JavaScript de web/editor-codigo.html: aprovado.
+
+BLOQUEADORES AINDA NÃO CORRIGIDOS / DEPENDEM DE INFORMAÇÃO E AMBIENTE
+1. O front-end chama a Edge Function super-endpoint para criar clientes, mas ela não existe neste pacote. Há uma página de referência, mas não há contrato de banco suficiente para criar a função com segurança sem validar schema, regras de negócio e política de senhas. Não inventar implementação.
+2. A migração is_admin ainda não foi executada nem testada no Supabase. Confirmar tipo da coluna administradores.id e políticas antes de aplicar.
+3. Login real, cadastro, assinaturas, dispositivos, listas M3U, Xtream, upload, reprodução e RLS precisam de testes autenticados no Supabase.
+4. A função Netlify publish-code ainda publica somente /index.html; não é editor completo de todo o projeto.
+5. O workflow Android gera APK debug; compatibilidade de assinatura com a versão instalada e APK release não foram verificadas.
+6. A política de carência de 3 dias e o bloqueio de reprodução em todas as rotas de stream não estão comprovados.
+
+NÃO PUBLICAR EM PRODUÇÃO AINDA. Este pacote contém correções locais, não implantação remota. Fazer backup e homologação antes de aplicar SQL ou publicar.

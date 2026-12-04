@@ -1,0 +1,48 @@
+BIMBO TV — CORREÇÃO DO super-endpoint
+Pacote de homologação — 02/12/2026
+
+CORREÇÕES NO CÓDIGO
+- Criada a Edge Function supabase/functions/super-endpoint/index.ts.
+- A função exige sessão autenticada e confirma que o usuário existe em public.administradores com ativo = true.
+- O cadastro cria a conta Auth e o registro em public.clientes.
+- Todo novo cliente entra com status = 'pendente' e validade = NULL.
+- O navegador não pode definir a validade inicial.
+- O botão de confirmação chama a função protegida; ao confirmar o pagamento, status passa a 'ativo' e a validade é calculada por 30 dias.
+- Se a validade anterior ainda estiver no futuro, os 30 dias são acrescentados ao fim dela.
+- O cliente pendente, bloqueado ou expirado não entra na área de reprodução.
+- Se a gravação na tabela clientes falhar, a conta Auth recém-criada é removida para evitar cadastro parcial.
+- A interface visual foi mantida; o campo de validade virou uma informação de que os 30 dias começam após o pagamento.
+
+ARQUIVOS ALTERADOS
+- web/index.html
+- supabase/functions/super-endpoint/index.ts
+- supabase/sql/20261202_super_endpoint_pagamento_pendente.sql
+
+PUBLICAÇÃO / HOMOLOGAÇÃO
+1. Faça backup do banco e do site atual.
+2. No Supabase SQL Editor, execute o arquivo:
+   supabase/sql/20261202_super_endpoint_pagamento_pendente.sql
+   Ele torna public.clientes.validade anulável. Não remove dados existentes.
+3. Confirme que public.administradores possui as colunas id e ativo e que o administrador logado tem ativo = true.
+4. Confirme que public.clientes possui:
+   auth_user_id, nome, whatsapp, status, validade, limite_dispositivos e playlist_token.
+   A tabela também precisa ter defaults para id e criado_em se essas colunas forem obrigatórias.
+5. No terminal, na raiz do projeto:
+   supabase functions deploy super-endpoint --project-ref ifhmnznfdfupimlrbfid
+6. Em Supabase > Edge Functions > Secrets, confirme SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY.
+   Nunca coloque SUPABASE_SERVICE_ROLE_KEY no HTML, GitHub ou Netlify.
+7. Envie a pasta web para o repositório privado e publique pelo Netlify somente após a homologação.
+8. A função usa verify_jwt = false em supabase/config.toml porque valida o Bearer JWT e o administrador dentro do próprio código. Preserve essa configuração.
+
+ROTEIRO DE TESTE
+A. Entre com a conta administrativa.
+B. Cadastre um cliente de teste.
+   Esperado: status PENDENTE; validade vazia; login do cliente não entra no player.
+C. Clique em CONFIRMAR PAGAMENTO E LIBERAR.
+   Esperado: status ATIVO; validade de 30 dias a partir da confirmação.
+D. Saia e entre com o cliente.
+   Esperado: acesso liberado enquanto ativo e dentro da validade.
+E. Teste bloqueio e expiração antes de liberar a versão para clientes reais.
+
+LIMITES DA VERIFICAÇÃO
+O código e os arquivos foram corrigidos localmente. Não tenho acesso à sessão do seu Supabase/Netlify para publicar ou executar testes reais no banco. Portanto, a função ainda precisa ser implantada e homologada no seu projeto. Não considere o backend em produção até concluir os testes acima.
