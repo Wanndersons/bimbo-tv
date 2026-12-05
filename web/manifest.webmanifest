@@ -1,0 +1,9 @@
+{
+  "name": "BIMBO TV by Bimbo Arte",
+  "short_name": "BIMBO TV",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#020817",
+  "theme_color": "#078cff",
+  "description": "BIMBO TV — entretenimento e painel de acesso"
+}

@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<!-- BIMBO TV WEB RELEASE 2026-12-03-v4 | interfaces corrigidas: pública, cliente e administrador -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a07">
+<title>BIMBO TV | Painel de Controle</title>
+<style>
+:root{
+  --bg:#050907;--panel:#0d1712;--panel2:#101f17;--line:#24412d;
+  --lime:#a8ff19;--lime2:#65d900;--text:#f4f8f2;--muted:#9aab9e;
+  --red:#ff4b4b;--shadow:0 12px 35px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173b16 0%,#07100a 42%,var(--bg) 78%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px clamp(16px,4vw,54px);border-bottom:1px solid #29472c;background:rgba(4,10,6,.88);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -10% -42px;height:70px;background:linear-gradient(90deg,transparent,#83ff00,transparent);filter:blur(24px);opacity:.23;pointer-events:none}
+.top{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;border:2px solid var(--lime);border-radius:17px;display:grid;place-items:center;color:var(--lime);font-weight:1000;font-size:25px;font-style:italic;box-shadow:0 0 18px #72ff1745,inset 0 0 14px #72ff1725}
+.brand h1{margin:0;font-size:clamp(23px,4vw,36px);font-weight:1000;letter-spacing:1px;font-style:italic;text-shadow:0 0 16px #77ff2355}
+.brand h1 span{color:var(--lime)}
+.brand p{margin:5px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.status{border:1px solid #31552b;border-radius:999px;padding:9px 14px;color:var(--lime);font-size:12px;font-weight:bold;background:#10200d}
+main{max-width:1280px;margin:28px auto;padding:0 18px 40px}
+.hero{border:1px solid #31572c;border-radius:22px;padding:clamp(20px,4vw,38px);background:linear-gradient(115deg,rgba(22,55,19,.96),rgba(7,17,11,.97) 62%);box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:20px}
+.hero:after{content:"TV";position:absolute;right:5%;top:-34px;font-size:clamp(100px,20vw,220px);font-weight:1000;font-style:italic;color:#b4ff1910;pointer-events:none}
+.hero h2{margin:0 0 9px;font-size:clamp(25px,4vw,42px);font-style:italic}
+.hero h2 span{color:var(--lime)}
+.hero p{margin:0;color:#c1d1c4;max-width:650px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.stat,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stat{padding:17px 19px}
+.stat span{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;font-weight:bold}
+.stat strong{display:block;font-size:clamp(23px,4vw,32px);margin-top:8px;color:var(--lime)}
+.layout{display:grid;grid-template-columns:minmax(280px, .82fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.panel{padding:20px}
+h3{font-size:17px;margin:0 0 17px;letter-spacing:.3px}
+h3 .accent{color:var(--lime)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field.full{grid-column:1/-1}
+label{display:block;color:var(--muted);font-size:11px;font-weight:bold;margin:0 0 7px;text-transform:uppercase;letter-spacing:.7px}
+input,select{width:100%;padding:13px 12px;background:#07100b;border:1px solid #294333;border-radius:9px;color:white;outline:none;font-size:14px}
+input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px #a8ff1918}
+input::placeholder{color:#738477}
+button{border:0;border-radius:9px;padding:12px 15px;background:linear-gradient(135deg,var(--lime),#71df00);color:#101a08;font-weight:900;cursor:pointer;transition:.18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible{outline:2px solid white;outline-offset:2px}
+button.secondary{background:#24372b;color:#e9f3e9;border:1px solid #3b5942}
+button.danger{background:#51252a;color:#fff;border:1px solid #853a40;padding:8px 11px;font-size:12px}
+.actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{flex:1}
+.toolbar{margin-bottom:14px}
+.toolbar input{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:145px}
+.table-wrap{overflow:auto;border:1px solid #20382a;border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #203328;font-size:12px;vertical-align:middle}
+th{color:#a8bcac;background:#0a140e;font-size:10px;letter-spacing:.8px}
+tbody tr:hover{background:#14241a}
+tbody tr:last-child td{border-bottom:0}
+.channel{display:flex;align-items:center;gap:10px;min-width:160px}
+.channel img{width:35px;height:35px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
+.channel .placeholder{width:35px;height:35px;border-radius:7px;background:#203525;color:var(--lime);display:grid;place-items:center;font-weight:bold}
+.url{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9bb1a0}
+.pill{display:inline-block;background:#1b3420;border:1px solid #315b2d;color:#c5ff91;padding:5px 8px;border-radius:999px;font-size:10px}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+footer{text-align:center;color:#718477;padding:24px;font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}}
+@media(max-width:520px){header{padding:17px}.logo{width:48px;height:48px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}.toolbar select{flex:1}}
+
+.btv-approved-dashboard{height:auto!important;min-height:0!important;aspect-ratio:1648/912;background:#02091b;border:1px solid #168cff;overflow:hidden;border-radius:22px;box-shadow:0 0 22px #087bff66;margin-bottom:16px}
+.btv-approved-dashboard img{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:720px){.btv-approved-dashboard{aspect-ratio:1648/912;border-radius:12px}.btv-approved-dashboard img{object-fit:contain}}
+
+
+/* Efeitos premium e painel privado BIMBO TV */
+.btv-sidebar,.btv-hero,.bimbo-player-section,.btv-feature,.btv-tile,.btv-bottom-stats>div{
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,filter .28s ease;
+}
+.btv-feature:hover,.btv-tile:hover,.btv-bottom-stats>div:hover{
+  transform:translateY(-4px);filter:brightness(1.16);box-shadow:0 0 22px #178cff66;
+}
+.bimbo-player-section{
+  border-color:#30e8ff;
+  box-shadow:0 0 15px #087bff55,inset 0 0 18px #087bff18;
+  animation:bimboPlayerGlow 4s ease-in-out infinite;
+}
+.bimbo-player-heading span{ text-shadow:0 0 12px #37dfff; }
+.bimbo-player{box-shadow:inset 0 0 22px #0c62ff22,0 0 15px #087bff33}
+.player-expand:hover{filter:brightness(1.3);transform:scale(1.08)}
+.btv-logo b,.btv-top-title b{ text-shadow:0 0 14px #25aaff88; }
+.side-arte{box-shadow:0 0 13px #a8ff3833;transition:all .25s ease}
+.side-arte:hover{transform:translateY(-2px);box-shadow:0 0 25px #a8ff38aa}
+@keyframes bimboPlayerGlow{0%,100%{box-shadow:0 0 13px #087bff44,inset 0 0 15px #087bff12}50%{box-shadow:0 0 27px #13dfff88,inset 0 0 22px #087bff22}}
+.bimbo-admin-card{
+  display:none;margin-top:18px;padding:14px 12px;border:1px solid #8dff39;border-radius:17px;
+  color:#efffe7;background:linear-gradient(145deg,#071e2b,#092b25 55%,#101b39);
+  box-shadow:0 0 13px #8dff3944,inset 0 0 18px #8dff3910;
+  animation:adminCardPulse 3.8s ease-in-out infinite;
+}
+.bimbo-admin-card.is-visible{display:block}
+.bimbo-admin-title{font-size:17px;font-weight:900;text-align:center;text-shadow:0 0 10px #8dff39}
+.bimbo-admin-title b{color:#9cff37}
+.bimbo-admin-lock{margin:9px auto 12px;width:max-content;max-width:100%;padding:4px 9px;border:1px solid #a4ff35;border-radius:99px;color:#dfffad;font-size:10px;font-weight:900;letter-spacing:.6px;box-shadow:0 0 10px #9cff3755}
+.bimbo-admin-status{font-size:11px;line-height:1.9;color:#d8f5e7}
+.bimbo-admin-status span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#83ff22;margin-right:6px;box-shadow:0 0 9px #83ff22}
+.bimbo-admin-open{width:100%;margin-top:10px;padding:9px 6px;border:1px solid #a5ff38;border-radius:9px;background:linear-gradient(90deg,#205d22,#087b55);color:white;font-weight:900;font-size:10px;cursor:pointer}
+.bimbo-admin-open:hover{filter:brightness(1.25);box-shadow:0 0 15px #8dff3988}
+@keyframes adminCardPulse{0%,100%{box-shadow:0 0 10px #8dff3933,inset 0 0 14px #8dff3910}50%{box-shadow:0 0 22px #8dff3977,inset 0 0 20px #8dff3920}}
+@media(prefers-reduced-motion:reduce){.bimbo-player-section,.bimbo-admin-card{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+<style>
+/* NOVA INTERFACE BIMBO TV — camada visual; módulos administrativos originais preservados */
+body{background:#030817;color:#f4f8ff;font-family:Inter,Arial,sans-serif}
+body>header{display:none}
+#publicHome{min-height:100vh;padding:18px clamp(14px,2.5vw,34px) 28px;background:radial-gradient(ellipse at 72% 0%,#123c92 0,transparent 38%),linear-gradient(135deg,#02091b,#07133a 55%,#100638)}
+.btv-topbar{max-width:1600px;margin:0 auto 16px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 4px}
+.btv-brand{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,36px);font-weight:1000;font-style:italic;letter-spacing:-1px;text-shadow:0 0 18px #1a8cff}
+.btv-brand span{color:#71ff19}.btv-mark{width:48px;height:42px;border:3px solid #65eaff;border-radius:12px;display:grid;place-items:center;color:#65eaff;font-style:normal;font-size:23px;box-shadow:0 0 16px #00bfff88}
+.btv-nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btv-nav-actions button{background:#10265c;color:white;border:1px solid #348fff;border-radius:999px;padding:11px 17px}.btv-nav-actions .bimbo-arte{background:linear-gradient(120deg,#5721a8,#063e83);border-color:#a66cff}
+.btv-shell{max-width:1600px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+.btv-sidebar{background:rgba(2,12,34,.88);border:1px solid #1453a0;border-radius:22px;padding:18px 13px;box-shadow:0 0 24px #006bff25;align-self:stretch}
+.btv-sidebar h3{font-size:13px;color:#75caff;letter-spacing:1.5px;margin:4px 10px 14px}
+.btv-menu{display:grid;gap:7px}.btv-menu a{display:flex;align-items:center;gap:13px;text-decoration:none;color:#e7f2ff;padding:12px 13px;border-radius:13px;border:1px solid transparent;font-weight:700}.btv-menu a:hover,.btv-menu a.active{background:linear-gradient(100deg,#075de0,#092b78);border-color:#36aaff;box-shadow:0 0 16px #087bff66}.btv-menu .ico{width:25px;text-align:center;font-size:20px}
+.btv-side-status{margin-top:22px;padding:14px;border:1px solid #1765b2;border-radius:15px;background:#061a3b;font-size:12px;color:#c9e5ff;line-height:1.9}.btv-dot{color:#65ff2d;margin-right:7px}
+.btv-content{min-width:0}.btv-hero{min-height:280px;border-radius:24px;overflow:hidden;border:1px solid #257bff;box-shadow:0 0 25px #006dff55;background:radial-gradient(circle at 75% 40%,#164db3 0,#111c62 40%,#090e2d 78%);display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;align-items:center;padding:clamp(20px,3vw,38px);gap:16px;position:relative}
+.btv-hero-copy{position:relative;z-index:1}.btv-hero-copy .eyebrow{color:#8beaff;font-weight:900;letter-spacing:2px;font-size:12px}.btv-hero-copy h1{font-size:clamp(30px,4vw,54px);line-height:.98;margin:12px 0;text-shadow:0 0 20px #128cff}.btv-hero-copy h1 span{color:#69ff16}.btv-hero-copy p{color:#d8e8ff;line-height:1.5;max-width:390px}.btv-hero-copy .watch{margin-top:10px;border-radius:999px;background:linear-gradient(90deg,#55ff00,#a5ff27);font-size:16px;padding:13px 24px}
+.btv-family{display:flex;align-items:end;justify-content:center;gap:clamp(4px,1.4vw,20px);height:235px}.btv-avatar{width:22%;height:80%;border-radius:90px 90px 20px 20px;background:linear-gradient(160deg,#237cff,#071c54);border:2px solid #6bdcff;box-shadow:0 0 24px #008dff88;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:clamp(10px,1vw,15px);padding:8px;color:white}.btv-avatar:nth-child(2){height:94%;background:linear-gradient(160deg,#d51de9,#3a0c65);border-color:#f37dff}.btv-avatar:nth-child(3){height:88%;background:linear-gradient(160deg,#ffcf28,#8c3e08);border-color:#ffe77b}.btv-avatar:nth-child(4){height:100%;background:linear-gradient(160deg,#3bfa27,#064c29);border-color:#a0ff61}
+.btv-character-links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 20px}.btv-character-links a{padding:10px 8px;text-align:center;text-decoration:none;color:white;background:#071b4a;border:1px solid #368dff;border-radius:14px;font-weight:800;font-size:13px}.btv-character-links a:nth-child(2){border-color:#d94bff}.btv-character-links a:nth-child(3){border-color:#ffce35}.btv-character-links a:nth-child(4){border-color:#55ff38}
+.btv-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 22px}.btv-feature{min-height:112px;border-radius:17px;padding:18px 12px;text-align:center;text-decoration:none;color:white;background:linear-gradient(145deg,#0875e8,#071d63);border:1px solid #37aaff;box-shadow:0 0 16px #087bff55}.btv-feature:nth-child(2){background:linear-gradient(145deg,#7c1cff,#25045b);border-color:#c77bff}.btv-feature:nth-child(3){background:linear-gradient(145deg,#008e6a,#063d3a);border-color:#40ffc4}.btv-feature:nth-child(4){background:linear-gradient(145deg,#8c1bd6,#32065b);border-color:#e084ff}.btv-feature strong{display:block;font-size:17px;margin:7px 0 4px}.btv-feature span{font-size:12px;color:#e0eaff}.btv-section{margin:18px 0}.btv-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.btv-section-head h2{font-size:19px;margin:0}.btv-section-head small{color:#a9caff}.btv-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.btv-tile{min-height:115px;border-radius:14px;padding:12px 8px;display:flex;align-items:end;justify-content:center;text-align:center;font-weight:900;color:white;text-shadow:0 2px 8px #000;background:linear-gradient(145deg,#1e64a8,#101c43 55%,#40156e);border:1px solid #4e8fd7}.btv-tile:nth-child(2n){background:linear-gradient(145deg,#9a25be,#101d55 60%,#06142d)}.btv-bottom-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:22px}.btv-bottom-stats div{background:#061b42;border:1px solid #1d65b3;border-radius:14px;padding:13px;text-align:center;color:#cfe7ff;font-size:12px}.btv-bottom-stats b{display:block;color:#70eaff;font-size:22px;margin-top:5px}
+#authGate{display:none;position:fixed;z-index:50;inset:0;margin:0;max-width:none;border:0;border-radius:0;background:#020817ee;backdrop-filter:blur(12px);padding:20px;align-items:center;justify-content:center}#authGate.open{display:flex}#authGate form{max-width:480px;width:100%;padding:28px;background:#091b42;border:1px solid #288cff;border-radius:22px;box-shadow:0 0 40px #007bff55}#authGate h2{color:#75dfff}#authGate p{color:#c6dcff}#authGate .field{margin:14px 0}#authGate input{background:#06112c;border-color:#2762a4}#authGate button{width:100%;margin-top:12px}#authGate .close-login{position:absolute;top:24px;right:24px;width:auto;background:#172c54;color:white;border:1px solid #3974b9}
+#sessionBar{position:fixed;right:18px;bottom:18px;z-index:60;max-width:calc(100vw - 36px);margin:0;padding:10px 12px;display:none;align-items:center;justify-content:flex-end;gap:10px;background:#061a3b;border:1px solid #268cff;border-radius:15px;box-shadow:0 8px 30px #0009}#sessionBar #adminOpenBtn{display:none;background:#064c8c;color:white;border:1px solid #4dbdff}#adminArea,#clientArea{max-width:1600px}#adminArea .hero,#appArea .hero{background:linear-gradient(115deg,#0b2b68,#080e28 70%);border-color:#1b76df}#adminArea .stat,#adminArea .panel,#appArea .stat,#appArea .panel,#clientArea .panel{background:linear-gradient(145deg,#0b2048,#07132b);border-color:#1a4e8d}#adminArea h3 .accent,#appArea h3 .accent{color:#62dcff}#appArea{max-width:1600px;margin:auto}#appArea input,#appArea select,#adminArea input,#adminArea select{background:#06132c;border-color:#28558c}#appArea button{background:linear-gradient(120deg,#0b8fff,#1550d1);color:white}#appArea button.secondary,#adminArea button.secondary{background:#17345f;color:white}
+@media(max-width:1000px){.btv-shell{grid-template-columns:190px minmax(0,1fr)}.btv-tiles{grid-template-columns:repeat(3,1fr)}.btv-bottom-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){#publicHome{padding:10px}.btv-shell{grid-template-columns:1fr}.btv-sidebar{padding:10px}.btv-sidebar h3,.btv-side-status{display:none}.btv-menu{display:flex;overflow:auto}.btv-menu a{white-space:nowrap;padding:10px}.btv-hero{grid-template-columns:1fr}.btv-family{height:155px}.btv-character-links{grid-template-columns:repeat(2,1fr)}.btv-feature-grid{grid-template-columns:repeat(2,1fr)}.btv-tiles{grid-template-columns:repeat(2,1fr)}.btv-bottom-stats{grid-template-columns:repeat(2,1fr)}.btv-topbar{align-items:flex-start;flex-direction:column}}
+
+</style>
+
+<style>
+#authGate{max-width:520px;margin:38px auto;padding:24px;background:#0d1712;border:1px solid #31572c;border-radius:18px;box-shadow:0 12px 35px #0008}
+#authGate h2{color:#a8ff19;margin-top:0}#authGate p{color:#9aab9e;line-height:1.5}
+#authGate .field{margin:14px 0}#authMsg{min-height:20px;color:#ffd36a;font-size:13px}
+#appArea{display:none}#sessionBar{display:none;max-width:1280px;margin:14px auto 0;padding:0 18px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#adminArea,#clientArea{display:none;max-width:1280px;margin:20px auto;padding:0 18px}
+#adminArea .panel,#clientArea .panel{margin-bottom:16px}
+#adminArea table,#clientArea table{min-width:560px}
+#authGate button,#sessionBar button{margin-top:6px}
+.smallmuted{font-size:12px;color:#9aab9e}
+</style>
+
+<style>
+
+/* BIMBO TV — ajuste fiel à referência enviada pelo usuário */
+.btv-character-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 13px}.btv-character-links a{display:block;text-align:center;text-decoration:none;color:#fff;padding:9px 6px;border:1px solid #279dff;border-radius:22px;background:linear-gradient(120deg,#082b70,#06132d);font-weight:800;font-size:14px;box-shadow:0 0 12px #087bff66}.btv-character-links a:nth-child(2){border-color:#d84cff;box-shadow:0 0 12px #c020ff66}.btv-character-links a:nth-child(3){border-color:#ffd53d;box-shadow:0 0 12px #ffb52b55}.btv-character-links a:nth-child(4){border-color:#62ff29;box-shadow:0 0 12px #62ff2966}.btv-character-links small{display:block;font-size:10px;font-weight:500;color:#dceaff;margin-top:2px}@media(max-width:720px){.btv-character-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.btv-character-links a{font-size:12px;padding:7px 4px}}
+:root{--btv-blue:#087bff;--btv-cyan:#26dfff;--btv-lime:#69ff16;--btv-bg:#02091c}
+body{background:#02091c!important;color:#f7fbff!important;font-family:Arial,Helvetica,sans-serif!important}
+#publicHome{padding:9px 12px 12px!important;min-height:100vh;background:radial-gradient(ellipse at 75% 5%,#101e71 0,transparent 36%),#02091c!important}
+.btv-frame{max-width:1800px;margin:auto;min-height:calc(100vh - 20px);display:grid;grid-template-columns:292px minmax(0,1fr);border:2px solid #167bff;border-radius:25px;overflow:hidden;box-shadow:0 0 12px #087bff, inset 0 0 18px #087bff33;background:#020b20}
+.btv-sidebar{background:linear-gradient(180deg,#03132e,#020b20);border-right:2px solid #1459a5;padding:22px 15px 18px;min-width:0}
+.btv-logo{height:102px;margin:0 4px 16px;display:flex;align-content:center;justify-content:center;align-items:center;flex-wrap:wrap;font-size:40px;font-weight:1000;font-style:italic;letter-spacing:-2px;text-shadow:0 0 14px #138dff}.btv-logo span{color:#fff}.btv-logo b{color:#69ff16;font-size:43px}.btv-logo small{flex-basis:100%;text-align:center;font-size:14px;letter-spacing:0;color:#d6e8ff;font-style:normal;margin-top:-12px}
+.btv-menu{display:grid;gap:5px}.btv-menu a,.btv-menu button{display:flex;align-items:center;gap:15px;min-height:44px;padding:8px 13px;border:1px solid transparent;border-radius:13px;background:transparent;color:#f2f7ff;text-decoration:none;font-size:17px;font-weight:700;text-align:left}.btv-menu a:hover,.btv-menu a.active,.btv-menu button:hover{background:linear-gradient(90deg,#075ce2,#092d82);border-color:#38baff;box-shadow:0 0 15px #087bff99}.btv-menu .ico{width:28px;flex:none;text-align:center;font-size:23px;color:#e9f7ff}.btv-menu .side-arte{color:#72eaff;border-color:#165ba2;margin-top:8px}.btv-side-status{margin-top:20px;padding:13px 14px;border:1px solid #147be1;border-radius:14px;background:#061b40;color:#e6f4ff;font-size:12px;line-height:1.9;box-shadow:0 0 13px #087bff55}.btv-side-status strong{display:block;font-size:14px;margin-bottom:4px}.btv-side-status i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#64ff16;box-shadow:0 0 7px #64ff16;margin-right:7px}
+.btv-content{padding:0 17px 13px;min-width:0}.btv-topbar{height:52px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #123f80;margin:0 -1px 8px;padding:0 12px}.btv-top-title{font-size:19px;white-space:nowrap;color:#fff}.btv-top-title:first-letter{color:#24dfff}.btv-top-title span{font-size:15px;color:#d3e6ff}.btv-search{margin-left:auto;position:relative;width:min(360px,35%)}.btv-search input{border:1px solid #4b8edc!important;border-radius:22px!important;background:#071633!important;padding:9px 36px 9px 15px!important;color:#fff!important}.btv-search span{position:absolute;right:13px;top:5px;font-size:22px}.btv-user{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:14px}.btv-user .bell{font-size:21px}.user-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#087bff;color:white;font-size:17px}
+.btv-hero-reference{height:clamp(245px,22vw,300px);position:relative;border:1px solid #147eff;border-radius:22px;overflow:hidden;box-shadow:0 0 17px #087bff66;background:#071c52}.btv-hero-reference img{width:100%;height:100%;display:block;object-fit:fill;object-position:center}.hero-access{position:absolute;left:4%;bottom:12px;border-radius:24px!important;background:linear-gradient(90deg,#50f000,#a5ff17)!important;color:#06120a!important;font-size:16px!important;padding:11px 25px!important;box-shadow:0 0 16px #68ff19aa}
+.btv-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:13px 0 17px}.btv-feature{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:17px;padding:12px 8px;text-align:center;text-decoration:none;color:white;background:linear-gradient(145deg,#0878f2,#061e68);border:2px solid #27aaff;box-shadow:0 0 13px #087bff77}.btv-feature:nth-child(2){background:linear-gradient(145deg,#8c19e9,#26055f);border-color:#c95cff;box-shadow:0 0 13px #a020ff77}.btv-feature:nth-child(3){background:linear-gradient(145deg,#00a879,#063c39);border-color:#36ffc1;box-shadow:0 0 13px #00d99b66}.btv-feature:nth-child(4){background:linear-gradient(145deg,#9224e5,#30045e);border-color:#df75ff;box-shadow:0 0 13px #a020ff77}.btv-feature>span{font-size:32px;line-height:1.1}.btv-feature strong{font-size:19px;margin:4px 0}.btv-feature small{font-size:12px;color:#e4edff}
+.btv-section{margin:13px 0 15px}.btv-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.btv-section-head h2{font-size:19px;margin:0;color:#f5f9ff}.btv-section-head h2 em{font-style:normal;color:#21eaff}.btv-section-head a{color:#e7f4ff;text-decoration:none;font-size:14px}.btv-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.btv-tile{height:106px;min-height:0;position:relative;display:flex;align-items:end;justify-content:center;text-align:center;padding:10px 7px;border-radius:13px;border:1px solid #3389dc;overflow:hidden;font-size:16px;font-weight:900;color:#fff;text-shadow:0 2px 7px #000;background:linear-gradient(145deg,#d28b39 0%,#263d6c 48%,#07152d 100%);box-shadow:inset 0 -38px 32px #0009}.dubbed .btv-tile:nth-child(2n){background:linear-gradient(145deg,#ad2ad0,#162c6b 60%,#07152d)}.dubbed .btv-tile:nth-child(3n){background:linear-gradient(145deg,#5aa5b9,#182f59 60%,#07152d)}.subtitled .btv-tile:nth-child(1){background:linear-gradient(145deg,#2782a9,#10234e 60%,#050d20)}.subtitled .btv-tile:nth-child(2){background:linear-gradient(145deg,#086b89,#101b3a 60%,#020816)}.subtitled .btv-tile:nth-child(3){background:linear-gradient(145deg,#c68c25,#1c244d 60%,#030817)}.subtitled .btv-tile:nth-child(4){background:linear-gradient(145deg,#8a24d9,#1b1451 60%,#030817)}.subtitled .btv-tile:nth-child(5){background:linear-gradient(145deg,#2c5d93,#101a39 60%,#030817)}.subtitled .btv-tile:nth-child(6){background:linear-gradient(145deg,#5d7eb0,#1c2755 60%,#030817)}
+.btv-bottom-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 0}.btv-bottom-stats div{background:linear-gradient(140deg,#06285c,#06152f);border:1px solid #167be0;border-radius:13px;padding:9px 6px;text-align:center;color:#d8edff;font-size:11px;box-shadow:0 0 10px #087bff55}.btv-bottom-stats b{display:block;color:#53eaff;font-size:21px;margin-top:3px}.btv-bottom-stats .online{border-color:#57e92b;background:linear-gradient(140deg,#063e24,#061a20)}.btv-bottom-stats .online b{color:#72ff23}.btv-foot{text-align:center;color:#7fa9d9;font-size:10px;padding:8px}
+#sessionBar{background:#061a3b!important;border-color:#268cff!important}#sessionBar #adminOpenBtn{background:#064c8c!important;color:#fff!important}
+@media(max-width:1100px){.btv-frame{grid-template-columns:230px minmax(0,1fr)}.btv-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.btv-bottom-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.btv-top-title span{display:none}}
+@media(max-width:720px){#publicHome{padding:0}.btv-frame{border-radius:0;grid-template-columns:1fr}.btv-sidebar{padding:8px;border-right:0;border-bottom:1px solid #1459a5}.btv-logo{height:50px;margin:0 0 7px;font-size:25px}.btv-logo b{font-size:27px}.btv-logo small{font-size:9px;margin-top:-7px}.btv-menu{display:flex;overflow:auto;gap:4px}.btv-menu a,.btv-menu button{white-space:nowrap;font-size:12px;min-height:38px;padding:7px}.btv-menu .ico{font-size:16px;width:18px}.btv-side-status{display:none}.btv-content{padding:0 8px 10px}.btv-topbar{height:auto;min-height:48px;flex-wrap:wrap;padding:7px 3px;gap:7px}.btv-top-title{font-size:15px}.btv-search{order:3;width:100%;margin:0}.btv-user{font-size:11px;margin-left:auto}.btv-hero-reference{height:210px}.hero-access{font-size:12px!important;padding:8px 14px!important}.btv-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.btv-feature{min-height:92px}.btv-feature strong{font-size:15px}.btv-feature small{font-size:10px}.btv-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.btv-tile{height:90px;font-size:12px}.btv-bottom-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Atualização funcional: player público, importação M3U oculta após carregar e painel BIMBO ARTE */
+.bimbo-arte-card{margin-top:22px;padding:16px 12px;border:1px solid #6b55d9;border-radius:16px;background:linear-gradient(145deg,#1b2360,#10143d 60%,#241052);box-shadow:0 0 18px #755cff35;text-align:center;color:#edf1ff}
+.ba-card-mark{font-size:25px;color:#a8ff38;text-shadow:0 0 12px #a8ff38}.ba-card-title{font-size:20px;font-weight:1000;letter-spacing:.5px}.ba-card-title b{color:#a8ff38}.bimbo-arte-card p{font-size:11px;color:#b8c9ff;margin:7px 0 12px}.bimbo-arte-card button{width:100%;font-size:10px;padding:10px 5px;background:linear-gradient(90deg,#713bdb,#087ee8);color:white;border:1px solid #9b8aff}
+.btv-playlist-loader{display:flex;align-items:center;gap:10px;min-width:min(420px,42vw);padding:5px 9px;border:1px solid #398dff;border-radius:999px;background:#061b49;box-shadow:0 0 13px #087bff33}.btv-playlist-loader button{white-space:nowrap;border-radius:999px;padding:9px 14px;background:linear-gradient(90deg,#087bff,#5146d9);color:white;font-size:11px}.btv-playlist-loader span{font-size:10px;color:#a9d7ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btv-playlist-loader.playlist-loaded button{display:inline-flex}.btv-playlist-loader.playlist-loaded{min-width:150px;width:auto;justify-content:center}.btv-playlist-loader.playlist-loaded span{max-width:210px}
+.bimbo-player-section{margin:13px 0 17px;padding:14px;border:1px solid #247bdf;border-radius:20px;background:linear-gradient(145deg,#071b43,#080d29);box-shadow:0 0 22px #087bff28}.bimbo-player-heading,.player-channel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.bimbo-player-heading span{font-weight:900;color:#72dfff;letter-spacing:1px}.bimbo-player-heading small,.player-channel-row span{color:#a8c8ed;font-size:11px}.bimbo-player{position:relative;min-height:260px;aspect-ratio:16/9;max-height:470px;background:radial-gradient(circle at center,#102b68,#020611 68%);border:1px solid #277eea;border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s}.bimbo-player video{width:100%;height:100%;min-height:260px;display:block;background:#02040b;object-fit:contain}.player-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle,#123a80,#020611 70%);pointer-events:none}.player-empty strong{font-size:clamp(20px,3vw,32px);font-style:italic;text-shadow:0 0 18px #168cff}.player-empty span{font-size:12px;color:#b7d7ff}.player-play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#087bff;color:white;font-size:24px;box-shadow:0 0 24px #168cff}.player-expand{position:absolute;right:12px;top:12px;width:40px;height:40px;padding:0;border:1px solid #68caff;background:#071c4ddd;color:white;font-size:22px;z-index:3}.player-channel-row{margin:10px 2px 0}.public-channel-list{display:flex;flex-wrap:wrap;gap:8px;max-height:220px;overflow-y:auto;overflow-x:hidden;padding:9px 3px 4px;border-top:1px solid #174d8d;margin-top:7px;scrollbar-width:thin}.public-channel{flex:0 1 auto;min-width:130px;max-width:240px;cursor:pointer}.public-channel-list:empty{display:none}.public-channel{flex:0 0 auto;max-width:220px;padding:9px 13px;border:1px solid #286dc2;border-radius:10px;background:#0b2454;color:#eaf5ff;text-align:left;font-size:11px}.public-channel.active{border-color:#a8ff38;box-shadow:0 0 12px #a8ff3844}.bimbo-player.expanded{position:fixed;z-index:9999;inset:0;width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0;background:#000;border:0;display:flex;align-items:center;justify-content:center}.bimbo-player.expanded video{height:100%;max-height:100dvh;min-height:0}.bimbo-player.expanded .player-empty{border-radius:0}.bimbo-player.expanded .player-expand{position:fixed;right:18px;top:18px}
+@media(max-width:720px){.btv-playlist-loader{order:3;width:100%;min-width:0}.bimbo-player-section{padding:8px;border-radius:12px}.bimbo-player{min-height:190px}.bimbo-player video{min-height:190px}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+
+<style id="bimbo-reference-layout">
+:root{--bimbo-blue:#078cff;--bimbo-cyan:#00eaff;--bimbo-purple:#bd36ff;--bimbo-green:#7cff00}
+html,body{background:#020817!important;color:#f4f8ff}
+body{font-family:Inter,Arial,Helvetica,sans-serif}
+#publicHome{padding:0!important;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#092b67 0,transparent 40%),#020817}
+.btv-frame{width:100%;max-width:1900px;min-height:100vh;margin:0 auto;display:grid;grid-template-columns:304px minmax(0,1fr);border:0;border-radius:0;overflow:hidden;background:#020817;box-shadow:none}
+.btv-sidebar{position:relative;background:linear-gradient(180deg,#020d25,#020817);border:0;border-right:2px solid #087bff;padding:14px 14px 18px;border-radius:0;box-shadow:8px 0 25px #006bff22}
+.btv-logo{height:108px;margin:0 0 14px;font-size:42px}
+.btv-logo b{font-size:46px}
+.btv-menu{gap:5px}
+.btv-menu a,.btv-menu button{min-height:43px;padding:8px 12px;font-size:17px;border-radius:13px}
+.btv-menu .side-arte{margin-top:10px;border:2px solid #a2ff18;border-radius:999px;color:#9effff;background:linear-gradient(90deg,#073f2a,#061b40);box-shadow:0 0 16px #8cff00aa;text-align:center;justify-content:flex-start}
+.btv-content{min-width:0;padding:0 16px 12px;background:linear-gradient(180deg,#03091b,#020817)}
+.btv-topbar{max-width:none;height:58px;margin:0 -16px 12px;padding:6px 18px;display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,#020817,#07142d);border-bottom:1px solid #1764b5}
+.btv-top-title{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#eaf6ff;font-size:17px}
+.btv-top-title b{font-size:21px}
+.btv-playlist-loader{margin-left:auto;min-width:0;width:min(410px,38vw);justify-content:center;border:2px solid #3cffbd;background:#031b27;box-shadow:0 0 14px #00ffb355}
+.btv-playlist-loader button{padding:8px 12px;background:transparent;color:#fff;font-weight:800}
+.btv-playlist-loader span{font-size:12px;color:#d8fff1}
+.btv-user{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#f5f8ff;font-size:13px}
+.btv-user .bell,.btv-user .user-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0a4c9b;color:white}
+.bimbo-reference-banner{height:clamp(185px,22vw,290px);margin:0 0 12px;border:2px solid #078cff;border-radius:22px;overflow:hidden;box-shadow:0 0 22px #087bff88}
+.bimbo-reference-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.btv-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.btv-feature{min-height:108px;padding:11px 8px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 17px #087bff66}
+.btv-feature .feature-icon{font-size:28px;line-height:1}
+.btv-feature strong{font-size:18px;margin:4px 0}
+.btv-feature span:last-child{font-size:12px;line-height:1.2}
+.btv-main-showcase{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(190px,.62fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.btv-player-column,.btv-channel-column,.btv-library-column{min-width:0}
+.bimbo-player-section{height:100%;margin:0;padding:10px;border:2px solid #5aff00;border-radius:20px;background:linear-gradient(145deg,#03162c,#020817);box-shadow:0 0 18px #60ff0077,inset 0 0 16px #0b8dff22}
+.bimbo-player-heading{margin:0 0 8px;padding:0 4px}
+.bimbo-player-heading span{font-size:19px;color:#d9efff}
+.bimbo-player-heading span:before{content:"▶ ";color:#7cff00}
+.bimbo-player-heading small{font-size:10px}
+.bimbo-player{min-height:210px;max-height:none;aspect-ratio:16/9;border:1px solid #197cff;border-radius:0 0 12px 12px}
+.bimbo-player video{min-height:210px}
+.player-empty{background:linear-gradient(0deg,#02081722,#02081722),url("./assets/bimbo-tv-player-poster.jpg") center/cover no-repeat}
+.player-empty strong{font-size:clamp(19px,2vw,30px);text-shadow:0 2px 10px #000,0 0 18px #168cff}
+.player-empty span{color:#fff;text-shadow:0 2px 6px #000}
+.player-play{background:#7cff00;color:#07120a;box-shadow:0 0 25px #7cff00}
+.player-channel-row{padding:7px 3px 0;font-size:12px}
+.public-channel-list{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px;max-height:clamp(300px,55vh,680px);overflow:auto;padding:4px 2px;scrollbar-width:thin}.btv-live-list{height:100%;min-height:300px}.btv-channel-category{width:100%;margin:0 0 8px;padding:8px;border:1px solid #247bdf;border-radius:9px;background:#061a3c;color:#fff}.btv-channel-filter-label{display:block;color:#a8c8ed;font-size:11px;margin:2px 0 5px}.public-channel{width:100%;min-width:0;max-width:none;flex:0 0 auto;padding:9px 10px;border:1px solid #286dc2;border-radius:8px;background:#0b2454;color:#eaf5ff;text-align:left;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.public-channel.active{border-color:#a8ff38;box-shadow:0 0 12px #a8ff3844}
+.btv-library-column{display:flex;flex-direction:column;gap:10px}
+.btv-section{margin:0;padding:8px 10px 10px;border:1px solid #0e79d5;border-radius:18px;background:linear-gradient(145deg,#061a3c,#030b20);box-shadow:0 0 14px #087bff33}
+.btv-section-head{margin-bottom:7px}
+.btv-section-head h2{font-size:18px}
+.btv-section-head h2 em{color:#7cff00;font-style:normal}
+.btv-section-head a{font-size:11px;color:#b9dfff;text-decoration:none}
+.btv-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.btv-tile{min-height:96px;padding:7px 5px;align-items:end;border-radius:12px;font-size:12px;background-size:cover;background-position:center;box-shadow:inset 0 -45px 35px #020817bb}
+.btv-tiles .btv-tile:nth-child(n+5){display:none}
+.btv-section:nth-of-type(1) .btv-tile:nth-child(1){background-image:url("./assets/bimbo-thumb-aventura.jpg")}
+.btv-section:nth-of-type(1) .btv-tile:nth-child(2){background-image:url("./assets/bimbo-thumb-cidade.jpg")}
+.btv-section:nth-of-type(1) .btv-tile:nth-child(3){background-image:url("./assets/bimbo-thumb-guardiao.jpg")}
+.btv-section:nth-of-type(1) .btv-tile:nth-child(4){background-image:url("./assets/bimbo-thumb-missao.jpg")}
+.btv-section:nth-of-type(2) .btv-tile:nth-child(1){background-image:url("./assets/bimbo-thumb-horizonte.jpg")}
+.btv-section:nth-of-type(2) .btv-tile:nth-child(2){background-image:url("./assets/bimbo-thumb-codigo.jpg")}
+.btv-section:nth-of-type(2) .btv-tile:nth-child(3){background-image:url("./assets/bimbo-thumb-sinal.jpg")}
+.btv-section:nth-of-type(2) .btv-tile:nth-child(4){background-image:url("./assets/bimbo-thumb-dimensao.jpg")}
+.btv-bottom-stats{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.btv-bottom-stats div{padding:9px 6px;font-size:10px;border-color:#168cff;box-shadow:0 0 12px #087bff44}
+.btv-bottom-stats b{font-size:17px;color:#fff}
+.btv-bottom-stats .online{border-color:#76ff00;background:linear-gradient(145deg,#12400b,#061c13)}
+.btv-foot{padding:6px}
+.bimbo-admin-card{border-color:#a4ff19;background:linear-gradient(145deg,#031c32,#082d25);box-shadow:0 0 16px #8dff3966}
+@media(max-width:1100px){
+ .btv-frame{grid-template-columns:235px minmax(0,1fr)}
+ .btv-sidebar{padding:12px 10px}
+ .btv-main-showcase{grid-template-columns:minmax(0,1fr) minmax(180px,.7fr)}
+ .btv-library-column{grid-column:1/-1}
+ .btv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .btv-tiles .btv-tile:nth-child(n+3){display:none}
+ .btv-bottom-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .btv-frame{display:block}
+ .btv-sidebar{border-right:0;border-bottom:2px solid #087bff}
+ .btv-logo{height:72px;font-size:32px}.btv-logo b{font-size:35px}
+ .btv-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .btv-menu a,.btv-menu button{font-size:13px;min-height:38px}
+ .btv-content{padding:0 10px 12px}
+ .btv-topbar{height:auto;min-height:56px;margin:0 -10px 10px;padding:8px;flex-wrap:wrap}
+ .btv-top-title{font-size:13px}.btv-top-title b{font-size:15px}
+ .btv-playlist-loader{order:3;width:100%;min-width:0}
+ .btv-user{font-size:11px}
+ .bimbo-reference-banner{height:170px;border-radius:13px}
+ .btv-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .btv-feature{min-height:90px}
+ .btv-main-showcase{grid-template-columns:1fr}
+ .btv-channel-column{order:2}
+ .btv-library-column{order:3}
+ .public-channel-list{max-height:320px}
+ .btv-player{min-height:190px}.btv-player video{min-height:190px}
+ .btv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .btv-tiles .btv-tile:nth-child(n+3){display:none}
+ .btv-bottom-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+
+<style id="bimbo-reference-final-polish">
+.btv-logo-image{height:112px!important;margin:0 0 14px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.btv-logo-image img{display:block;width:100%;max-width:286px;height:auto;max-height:112px;object-fit:contain}
+.bimbo-reference-banner{height:clamp(230px,21vw,290px)!important}
+.bimbo-reference-banner img{object-fit:fill!important}
+.bimbo-player-heading span{font-size:20px!important;color:#f5faff!important;letter-spacing:.3px!important}
+.bimbo-player-heading span em{font-style:italic;color:#baff20}
+.bimbo-player{aspect-ratio:16/9!important;min-height:220px!important}
+.player-empty{background:linear-gradient(0deg,#02081720,#02081720),url("./assets/bimbo-tv-player-poster.jpg") center/cover no-repeat!important}
+.btv-section .btv-tile{background-size:cover!important;background-position:center!important}
+.btv-tiles.dubbed .btv-tile:nth-child(1){background-image:url("./assets/bimbo-thumb-aventura.jpg")!important}
+.btv-tiles.dubbed .btv-tile:nth-child(2){background-image:url("./assets/bimbo-thumb-cidade.jpg")!important}
+.btv-tiles.dubbed .btv-tile:nth-child(3){background-image:url("./assets/bimbo-thumb-guardiao.jpg")!important}
+.btv-tiles.dubbed .btv-tile:nth-child(4){background-image:url("./assets/bimbo-thumb-missao.jpg")!important}
+.btv-tiles.subtitled .btv-tile:nth-child(1){background-image:url("./assets/bimbo-thumb-horizonte.jpg")!important}
+.btv-tiles.subtitled .btv-tile:nth-child(2){background-image:url("./assets/bimbo-thumb-codigo.jpg")!important}
+.btv-tiles.subtitled .btv-tile:nth-child(3){background-image:url("./assets/bimbo-thumb-sinal.jpg")!important}
+.btv-tiles.subtitled .btv-tile:nth-child(4){background-image:url("./assets/bimbo-thumb-dimensao.jpg")!important}
+.btv-section .btv-tile{box-shadow:inset 0 -45px 34px #020817d9,0 0 8px #087bff44!important}
+.btv-feature{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.btv-feature:hover{transform:translateY(-3px);filter:brightness(1.13);box-shadow:0 0 24px #38caff88}
+@media(max-width:720px){.btv-logo-image{height:62px!important}.btv-logo-image img{max-height:62px;max-width:210px}.bimbo-reference-banner{height:180px!important}}
+</style>
+
+
+<style id="bimbo-client-final-controls">
+.btv-playlist-loader{min-width:min(470px,48vw)!important;gap:12px!important;padding:6px 10px!important;border:1px solid #35f5c1!important;box-shadow:0 0 16px #12e8b966,inset 0 0 12px #087bff22!important}
+.btv-playlist-loader button{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:10px 17px!important;font-size:12px!important;font-weight:900!important;letter-spacing:.25px;background:linear-gradient(100deg,#087bff,#245cff 55%,#00b95e)!important;box-shadow:0 0 13px #13cfff77!important;cursor:pointer}
+.btv-playlist-loader button:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.btv-playlist-loader span{font-size:11px!important;color:#bafde9!important;max-width:230px}
+@media(max-width:900px){.btv-playlist-loader{min-width:0!important;width:100%;order:3}.btv-topbar{flex-wrap:wrap}}
+</style>
+
+<style>.btv-anchor{display:block;position:relative;top:-80px;visibility:hidden;height:0}</style>
+
+<style id="bimbo-url-loader-and-login-fix">
+.btv-playlist-loader{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;min-width:min(760px,60vw)!important}
+.btv-playlist-loader #publicM3UUrl{display:block!important;flex:1 1 260px;min-width:220px;height:40px;padding:0 13px;border:1px solid #31dfff;border-radius:10px;background:#06142d;color:#fff;outline:none}
+.btv-playlist-loader #publicM3UUrl::placeholder{color:#9eb9d8}
+.btv-playlist-loader #publicM3UUrl:focus{border-color:#36ff9b;box-shadow:0 0 12px #21eaa866}
+.btv-playlist-loader button{display:inline-flex!important;min-height:40px;align-items:center;justify-content:center}
+.btv-playlist-loader.playlist-loaded #publicM3UUrl{display:block!important}
+.btv-playlist-loader.playlist-loaded #loadM3UUrl{display:inline-flex!important}
+#authGate .close-login{z-index:80;cursor:pointer;pointer-events:auto}
+@media(max-width:900px){.btv-playlist-loader{min-width:0!important;width:100%}.btv-playlist-loader #publicM3UUrl{flex-basis:100%;min-width:0}}
+</style>
+
+
+<style id="bimbo-m3u-text-input-fix">
+#publicM3UUrl{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;cursor:text!important;position:relative;z-index:3}
+#publicM3UUrl:focus{outline:2px solid #38eaff!important;outline-offset:1px}
+</style>
+
+<style>
+
+/* BIMBO TV — correção de escala e responsividade para notebook/desktop */
+html{width:100%;min-width:0;overflow-x:hidden}
+body{width:100%;min-width:0;overflow-x:hidden}
+#publicHome{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.btv-frame{width:100%;max-width:1800px;min-width:0;grid-template-columns:clamp(205px,19vw,260px) minmax(0,1fr)}
+.btv-sidebar,.btv-content{min-width:0}
+.btv-content{overflow:hidden}
+.btv-topbar{height:auto;min-height:58px;flex-wrap:wrap;gap:8px 14px;padding:8px 10px;margin-bottom:10px}
+.btv-top-title{flex:1 1 auto;min-width:190px}
+.btv-user{flex:0 0 auto;margin-left:auto}
+.btv-playlist-loader{order:3;flex:1 1 100%;width:100%;max-width:100%;min-width:0;margin:0;box-sizing:border-box;border-radius:14px;flex-wrap:wrap}
+.btv-playlist-loader input#publicM3UUrl{flex:1 1 260px;width:auto;min-width:0;max-width:100%;box-sizing:border-box}
+.btv-playlist-loader button{flex:0 0 auto;max-width:100%;font-size:10px;padding:9px 12px}
+.btv-playlist-loader span{flex:1 1 100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.btv-playlist-loader.playlist-loaded{width:100%;min-width:0;justify-content:flex-start}
+.btv-playlist-loader.playlist-loaded span{max-width:100%}
+.btv-frame img{max-width:100%}
+.btv-feature-grid,.btv-tiles,.btv-bottom-stats{min-width:0}
+@media(min-width:721px) and (max-width:1200px){
+ .btv-frame{grid-template-columns:205px minmax(0,1fr)}
+ .btv-sidebar{padding:16px 10px}
+ .btv-menu a,.btv-menu button{font-size:14px;gap:10px;padding:8px}
+ .btv-content{padding-left:12px;padding-right:12px}
+ .btv-feature-grid{gap:8px}
+ .btv-feature strong{font-size:15px}
+ .btv-feature small{font-size:10px}
+}
+@media(max-width:720px){
+ .btv-frame{width:100%;grid-template-columns:minmax(0,1fr)}
+ .btv-topbar{align-items:center}
+ .btv-top-title{min-width:0;flex:1 1 100%;white-space:normal}
+ .btv-user{margin-left:0}
+ .btv-playlist-loader{order:4}
+ .btv-playlist-loader input#publicM3UUrl{flex-basis:100%}
+ .btv-playlist-loader button{flex:1 1 auto}
+}
+
+</style>
+<style id="bimbo-panel-zoom-adjustment">
+/* Ajuste leve do tamanho do painel em telas grandes, sem alterar o layout da TV. */
+@media (min-width: 900px) {
+  #adminArea, #appArea, #clientArea {
+    zoom: 0.94;
+  }
+}
+@media (max-width: 899px) {
+  #adminArea, #appArea, #clientArea {
+    zoom: 1;
+  }
+}
+</style>
+<style id="bimbo-final-playlist-collapse">
+#playlistLoader.playlist-loaded #publicM3UUrl,#playlistLoader.playlist-loaded #loadM3UUrl{display:none!important}
+#playlistLoader.playlist-loaded{min-width:0!important;width:auto!important;justify-content:flex-end}
+#playlistLoader.playlist-loaded #chooseM3U{display:inline-flex!important}
+#playlistLoader.playlist-loaded.is-editing #publicM3UUrl,#playlistLoader.playlist-loaded.is-editing #loadM3UUrl{display:inline-flex!important}
+#playlistLoader.playlist-loaded.is-editing{width:100%!important}
+</style>
+
+<style id="bimbo-approved-interface-v2">
+:root{--bimbo-blue:#087cff;--bimbo-cyan:#00eaff;--bimbo-violet:#9415ff;--bimbo-green:#20ed19}
+html{scroll-behavior:smooth}body{margin:0!important;background:#020611!important;color:#f7fbff!important;font-family:Inter,Arial,sans-serif!important}
+#publicHome{padding:14px 18px 112px!important;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#092b70 0,transparent 50%),#020611!important;box-sizing:border-box}
+.btv-frame{display:block!important;max-width:1700px;margin:0 auto!important}.btv-sidebar{display:none!important}.btv-content{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+.btv-topbar{display:none!important}.bimbo-hero{height:270px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 14px;max-width:1580px;background:radial-gradient(ellipse at 50% 45%,#082b71 0,#020817 58%,#01040b 100%);border:2px solid #087cff;border-radius:20px;box-shadow:0 0 18px #087cffaa,inset 0 0 32px #075dff44}
+.bimbo-hero-center{z-index:2;text-align:center;padding:12px 230px}.bimbo-hero-logo{font-size:clamp(42px,6vw,86px);font-weight:1000;font-style:italic;letter-spacing:-4px;line-height:1;text-shadow:0 0 9px #fff,0 0 22px #087cff}.bimbo-hero-logo span{color:#00dfff;border:4px solid #00cfff;border-radius:18px;padding:0 10px;margin-left:8px;text-shadow:0 0 14px #00dfff}.bimbo-hero-logo i{font-size:.5em;color:#fff;margin-left:8px}.bimbo-hero-center p{font-size:clamp(15px,2vw,27px);font-weight:900;font-style:italic;margin:12px 0 16px;text-shadow:0 2px 8px #000}.bimbo-watch-now{display:inline-block;text-decoration:none;color:#00101a!important;font-size:clamp(17px,2vw,27px);font-weight:1000;background:linear-gradient(90deg,#00eaff,#00ffba);border:2px solid #55faff;border-radius:40px;padding:11px 34px;box-shadow:0 0 18px #00dfff}
+.bimbo-hero-mascot{position:absolute;z-index:1;left:0;bottom:-8px;height:105%;width:23%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 0 12px #087cff66)}.bimbo-hero-popcorn{position:absolute;right:1%;top:0;height:100%;width:21%;object-fit:contain;object-position:center right}
+.btv-feature-grid{max-width:1580px;margin:0 auto 14px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important}.btv-feature{min-height:96px!important;display:flex!important;align-items:center;justify-content:center;gap:5px!important;text-align:center!important;background:linear-gradient(145deg,#061c49,#080d24)!important;border:2px solid #078cff!important;border-radius:20px!important;box-shadow:0 0 13px #087cff99!important;padding:12px!important}.btv-feature:nth-child(2){border-color:#bd22ff!important;box-shadow:0 0 14px #a000ff99!important}.btv-feature:nth-child(3){border-color:#22ef1c!important;box-shadow:0 0 14px #21e91b99!important}.btv-feature:nth-child(4){border-color:#a020ff!important;box-shadow:0 0 14px #a020ff99!important}.btv-feature .feature-icon{font-size:28px!important}.btv-feature strong{font-size:clamp(16px,1.6vw,24px)!important}.btv-feature>span:last-child{font-size:clamp(10px,1vw,14px)!important}
+.btv-main-showcase{max-width:1580px;margin:0 auto 16px!important;display:grid!important;grid-template-columns:minmax(0, .92fr) minmax(0,1.18fr)!important;gap:14px!important;align-items:stretch!important}.btv-player-column,.btv-channel-column{min-width:0!important}.bimbo-player-section,.btv-live-list{height:100%;box-sizing:border-box;background:#020817!important;border:2px solid #087cff!important;border-radius:20px!important;box-shadow:0 0 15px #087cff99!important;padding:12px!important}.bimbo-player-heading{color:#fff!important;font-size:20px!important}.bimbo-player{min-height:300px!important;height:clamp(280px,34vw,420px)!important;border:2px solid #00cfff!important;border-radius:16px!important;background:linear-gradient(135deg,#081a38,#020611)!important}.player-empty{background:radial-gradient(ellipse,#092b65,#020817 70%)!important}.player-play{border:3px solid #00cfff!important;box-shadow:0 0 22px #00cfff!important}.btv-live-list .btv-section-head h2{font-size:24px!important;color:#ffe600!important}.btv-channel-filter-label{display:inline-block!important;margin:8px 8px 8px 0!important}.btv-channel-category{max-width:260px!important}.public-channel-list{max-height:360px!important;overflow:auto!important}.public-channel-list>*{border:1px solid #087cff!important;border-radius:12px!important;margin:4px 0!important;background:#06142d!important}
+.btv-library-column{grid-column:1/-1!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}.btv-section{background:#030b1b!important;border:1px solid #087cff!important;border-radius:16px!important;padding:12px!important}.btv-bottom-stats{display:none!important}.btv-foot{text-align:center;color:#7dbdff;padding:12px}
+.bimbo-bottom-nav{position:fixed;z-index:9999;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(1,5,17,.96);border-top:1px solid #087cff;box-shadow:0 -5px 22px #006cff55;backdrop-filter:blur(12px)}.bimbo-bottom-nav a,.bimbo-bottom-nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:1.5px solid #078cff;border-radius:15px;background:linear-gradient(135deg,#071b45,#020817);color:#fff!important;text-decoration:none;font-weight:900;font-size:15px;white-space:nowrap;box-shadow:0 0 10px #087cff77;cursor:pointer}.bimbo-bottom-nav button:nth-of-type(1){border-color:#28ed20;box-shadow:0 0 12px #28ed2077}.bimbo-bottom-nav button:nth-of-type(3){border-color:#28ed20}.bimbo-bottom-nav a:hover,.bimbo-bottom-nav button:hover{filter:brightness(1.3)}
+/* Existing secure M3U loader is relocated here; the URL field stays collapsed until the owner requests it. */
+#playlistLoader{display:none!important;position:fixed!important;z-index:10001!important;top:50%!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)!important;width:min(92vw,900px)!important;max-height:88vh!important;overflow:auto!important;padding:22px!important;background:linear-gradient(145deg,#061b43,#020817)!important;border:2px solid #00dfff!important;border-radius:18px!important;box-shadow:0 0 30px #00cfff!important;gap:12px!important;flex-wrap:wrap!important;box-sizing:border-box!important}#playlistLoader.bimbo-loader-open{display:flex!important}#playlistLoader input[type=text]{min-width:250px!important;flex:1 1 100%!important;background:#fff!important;color:#111!important;padding:13px!important;border-radius:9px!important}#playlistLoader textarea{display:block!important;flex:1 1 100%!important;width:100%!important;min-height:260px!important;resize:vertical!important;box-sizing:border-box!important;padding:14px!important;border:1px solid #00dfff!important;border-radius:10px!important;background:#fff!important;color:#111!important;font:13px/1.45 Consolas,monospace!important;user-select:text!important}#playlistLoader button{padding:12px 16px!important;border-radius:9px!important}#playlistLoader #playlistLoadStatus{width:100%;color:#fff!important;font-weight:700!important}
+#openLoginBtn,#openPrivateAdmin{display:none!important}body>header{display:none!important}
+@media(max-width:900px){#publicHome{padding:10px 10px 145px!important}.bimbo-hero{height:220px}.bimbo-hero-center{padding:10px 100px}.bimbo-hero-mascot{width:27%;height:90%}.bimbo-hero-popcorn{width:20%;height:75%;top:10%}.btv-main-showcase{grid-template-columns:1fr!important}.btv-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bimbo-bottom-nav{justify-content:flex-start;overflow-x:auto}.bimbo-bottom-nav a,.bimbo-bottom-nav button{padding:0 12px}.bimbo-bottom-nav span{font-size:12px}.btv-library-column{grid-template-columns:1fr!important}}
+@media(max-width:520px){.bimbo-hero{height:190px}.bimbo-hero-center{padding:8px 70px}.bimbo-hero-logo{font-size:35px;letter-spacing:-2px}.bimbo-hero-center p{font-size:13px}.bimbo-watch-now{font-size:15px;padding:9px 17px}.bimbo-hero-mascot{width:30%;height:78%}.bimbo-hero-popcorn{width:22%;height:60%;top:20%}.btv-feature{min-height:82px!important}.btv-feature>span:last-child{display:none}.bimbo-player{height:240px!important;min-height:240px!important}.bimbo-bottom-nav a,.bimbo-bottom-nav button{min-width:82px;flex-direction:column;gap:2px;font-size:18px}.bimbo-bottom-nav span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+
+<style id="bimbo-interface-exata-usuario">
+html,body{background:#020817!important;margin:0!important;min-height:100%;}
+#publicHome{padding:0!important;margin:0!important;min-height:100vh!important;background:#020817!important;display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden}
+#publicHome>.bimbo-exact-interface{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;line-height:0;flex:none;background:#020817;overflow:hidden}
+.bimbo-exact-interface>img{display:block;width:100%;height:100%;object-fit:fill;user-select:none}
+.bimbo-exact-interface .hotspot{position:absolute;z-index:5;border:0!important;border-radius:14px!important;padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;cursor:pointer;min-width:0!important;min-height:0!important;outline-offset:3px}
+.bimbo-exact-interface .hotspot:hover{background:#ffffff0b!important;box-shadow:inset 0 0 0 2px #5deaffaa,0 0 12px #168cff66!important}
+.hs-watch{left:39%;top:24%;width:23%;height:7%}
+.hs-live{left:1%;top:88.8%;width:12%;height:8%}
+.hs-24h{left:13.7%;top:88.8%;width:11.5%;height:8%}
+.hs-movies{left:25.5%;top:88.8%;width:9.5%;height:8%}
+.hs-series{left:35.5%;top:88.8%;width:9.5%;height:8%}
+.hs-admin{left:45%;top:88.8%;width:15%;height:8%}
+.hs-m3u{left:61%;top:88.8%;width:17%;height:8%}
+.hs-profile{left:78.5%;top:88.8%;width:11%;height:8%}
+.hs-exit{left:90%;top:88.8%;width:9%;height:8%}
+@media(max-aspect-ratio:16/9){#publicHome>.bimbo-exact-interface{width:100vw;height:100vh;height:100dvh}}
+/* Mantém os módulos e diálogos originais da aplicação disponíveis, sem alterar o painel de administração. */
+
+/* Hotspots da interface cliente aprovada em 29/11/2026 */
+.bimbo-exact-interface .hs-logo-admin{left:27%;top:1%;width:46%;height:20%}
+.bimbo-exact-interface .hs-watch{left:39%;top:20%;width:22%;height:7%}
+.bimbo-exact-interface .hs-live{left:1%;top:86.5%;width:12.2%;height:10%}
+.bimbo-exact-interface .hs-24h{left:13.8%;top:86.5%;width:12%;height:10%}
+.bimbo-exact-interface .hs-movies{left:26.7%;top:86.5%;width:10.8%;height:10%}
+.bimbo-exact-interface .hs-series{left:39.3%;top:86.5%;width:10.5%;height:10%}
+.bimbo-exact-interface .hs-favorites{left:51.7%;top:86.5%;width:11.2%;height:10%}
+.bimbo-exact-interface .hs-history{left:64.7%;top:86.5%;width:11.7%;height:10%}
+.bimbo-exact-interface .hs-login{left:84.8%;top:86.5%;width:14%;height:10%}
+/* A lista M3U nunca aparece na tela pública do assinante. */
+#playlistLoader,#bimboM3UOpen,.hs-m3u{display:none!important}
+
+/* Correção responsiva: login totalmente contido no painel verde e vídeo centralizado no quadro do player. */
+.bimbo-exact-interface{position:relative!important;isolation:isolate}
+.bimbo-exact-interface .hs-login{left:83.7%!important;top:41.2%!important;width:16%!important;height:34%!important;z-index:12!important}
+.bimbo-exact-interface .hs-download{left:87.2%!important;top:77.5%!important;width:12.2%!important;height:10.5%!important;z-index:13!important}
+#authGate{position:absolute!important;left:83.5%!important;top:41%!important;right:auto!important;bottom:auto!important;width:15.8%!important;height:34%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important;z-index:30!important;display:none!important;align-items:stretch!important;justify-content:center!important;background:transparent!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+#authGate.open{display:flex!important}
+#authGate form{position:relative!important;width:100%!important;height:100%!important;max-width:none!important;max-height:100%!important;min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;padding:clamp(7px,.8vw,13px)!important;background:#063b1b!important;border:2px solid #9aff38!important;border-radius:12px!important;box-shadow:0 0 18px #57ff2877!important;color:#fff!important}
+#authGate h2{font-size:clamp(10px,1.15vw,18px)!important;line-height:1.1!important;margin:0 0 5px!important;color:#d1ff9a!important}
+#authGate p{font-size:clamp(7px,.72vw,11px)!important;line-height:1.2!important;margin:4px 0!important;color:#fff!important}
+#authGate .field{margin:5px 0!important}
+#authGate label{font-size:clamp(7px,.7vw,10px)!important;color:#fff!important}
+#authGate input{width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:clamp(5px,.6vw,9px)!important;font-size:clamp(8px,.8vw,12px)!important;background:#042510!important;border:1px solid #a7e77a!important;color:white!important;border-radius:6px!important}
+#authGate button[type=submit]{width:100%!important;margin:5px 0 0!important;padding:clamp(6px,.7vw,10px)!important;font-size:clamp(8px,.85vw,13px)!important;background:#a5f52e!important;color:#102500!important;border:1px solid #d0ff8b!important;border-radius:8px!important;font-weight:900!important}
+#authGate .close-login{position:absolute!important;top:2px!important;right:2px!important;width:auto!important;margin:0!important;padding:3px 5px!important;font-size:8px!important;background:#102b17!important;color:white!important;z-index:3!important}
+#authMsg{font-size:clamp(7px,.7vw,10px)!important;line-height:1.1!important;color:#ffe28a!important}
+.bimbo-commercial-slot{position:absolute;left:22.1%;top:48.0%;width:30.8%;height:34.2%;z-index:9;overflow:hidden;border:1px solid #39baff;border-radius:2%;background:#020817;box-shadow:0 0 14px #168cffaa;display:flex;align-items:center;justify-content:center}
+.bimbo-commercial-slot video{display:block;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center center!important;margin:auto;background:#020817}
+#bimboCommercialSound{position:absolute;right:7px;bottom:7px;z-index:2;border:1px solid #7eeaff;border-radius:20px;padding:5px 9px;background:#031b36dd;color:#fff;font-size:clamp(8px,.8vw,12px);cursor:pointer}
+#bimboCommercialStatus{position:absolute;inset:auto 0 0;padding:5px 8px;background:#020817cc;color:#c9f4ff;font-size:clamp(8px,.8vw,12px);text-align:center;line-height:1.2}
+.bimbo-commercial-slot:has(video[src]) #bimboCommercialStatus{display:none}
+@media(max-width:700px){#authGate{left:82.5%!important;top:40.5%!important;width:17%!important;height:35%!important}.bimbo-commercial-slot{left:22.1%;top:48%;width:30.8%;height:34.2%}}
+</style>
+
+
+<style id="bimbo-hide-duplicate-home">
+/* Exibe somente a interface exata aprovada no início. A estrutura funcional antiga
+   permanece no DOM para os acionamentos internos, mas não aparece duplicada. */
+#publicHome > .btv-frame{display:none!important}
+</style>
+
+<style id="bimbo-owner-private-m3u-style">
+#bimboM3UPrivateOwnerModal[hidden]{display:none!important}
+#bimboM3UPrivateOwnerModal{position:fixed;inset:0;z-index:1000000;background:rgba(0,5,18,.88);display:grid;place-items:center;padding:16px;box-sizing:border-box}
+#bimboM3UPrivateOwnerModal .owner-m3u-card{width:min(900px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#061a35,#071126);border:2px solid #13cfff;border-radius:18px;padding:20px;box-shadow:0 0 32px #087bff88;color:#fff;box-sizing:border-box}
+#bimboM3UPrivateOwnerModal h2{margin:0 0 8px;color:#63e7ff;font-size:22px}
+#bimboM3UPrivateOwnerModal p{color:#c4d9ef;margin:7px 0 14px}
+#bimboM3UPrivateOwnerText{width:100%;height:min(55vh,520px);min-height:260px;resize:vertical;box-sizing:border-box;background:#020b20;color:#c7ffd4;border:1px solid #168dff;border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre;tab-size:2}
+#bimboM3UPrivateOwnerModal .owner-m3u-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+#bimboM3UPrivateOwnerModal button{border:0;border-radius:9px;padding:11px 15px;background:#087bff;color:white;font-weight:800;cursor:pointer}
+#bimboM3UPrivateOwnerModal button.secondary{background:#263b55}
+#bimboM3UPrivateOwnerStatus{display:block;margin-top:12px;color:#8fe9ff;min-height:20px}
+.bimbo-hero-mascot{cursor:pointer}.bimbo-private-m3u-entry{display:block;margin:10px auto 0;padding:9px 18px;border:1px solid #20ed19;border-radius:24px;background:linear-gradient(90deg,#073b20,#031a14);color:#fff;font-weight:900;box-shadow:0 0 12px #20ed1988;cursor:pointer}.bimbo-private-m3u-entry[hidden]{display:none!important}
+.bimbo-hero-mascot:focus-visible{outline:3px solid #8dff39;outline-offset:5px;border-radius:12px}
+@media(max-width:600px){#bimboM3UPrivateOwnerModal .owner-m3u-card{padding:14px}#bimboM3UPrivateOwnerModal h2{font-size:19px}}
+
+.owner-m3u-import{display:grid;gap:7px;margin:12px 0;padding:12px;border:1px solid #247bdf;border-radius:12px;background:#071b39}.owner-m3u-import label{font-weight:800;color:#8feaff}.owner-m3u-import input{width:100%;color:#fff}.owner-m3u-import small{color:#a8c8ed}.player-empty{pointer-events:auto}.player-play{border:0;cursor:pointer}.player-play:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+
+
+<style id="bimbo-tv-layout-aprovado-2026-12-01">
+/* Interface aprovada: arte full-screen, player real ampliado e controles posicionados sobre a arte. */
+#publicHome>.bimbo-exact-interface{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;isolation:isolate!important;background:#020817!important}
+.bimbo-exact-interface>img{width:100%!important;height:100%!important;object-fit:fill!important}
+.bimbo-exact-interface .hotspot{position:absolute!important;z-index:22!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:16px!important;min-width:0!important;min-height:0!important}
+.bimbo-exact-interface .hs-logo-admin{left:26%!important;top:0!important;width:47%!important;height:22%!important}
+.bimbo-exact-interface .hs-player-play{left:40%!important;top:46%!important;width:13%!important;height:23%!important;z-index:24!important}
+.bimbo-exact-interface .hs-live{left:2%!important;top:87.5%!important;width:14%!important;height:10%!important}
+.bimbo-exact-interface .hs-live-tv{left:17%!important;top:87.5%!important;width:15%!important;height:10%!important}
+.bimbo-exact-interface .hs-movies{left:34%!important;top:87.5%!important;width:14%!important;height:10%!important}
+.bimbo-exact-interface .hs-series{left:50%!important;top:87.5%!important;width:15%!important;height:10%!important}
+.bimbo-exact-interface .hs-favorites{left:66%!important;top:87.5%!important;width:15%!important;height:10%!important}
+.bimbo-exact-interface .hs-history{left:82%!important;top:87.5%!important;width:16%!important;height:10%!important}
+.bimbo-exact-interface .hs-login{left:75%!important;top:41%!important;width:24%!important;height:40%!important;z-index:23!important}
+.bimbo-exact-interface .hs-download{left:75%!important;top:25.5%!important;width:24%!important;height:15%!important;z-index:23!important}
+/* Player funcional real ocupa o quadro grande do layout; controles nativos continuam ativos. */
+#bimboPlayer{position:fixed!important;left:18.1vw!important;top:27.2vh!important;top:27.2dvh!important;width:55.2vw!important;height:52.4vh!important;height:52.4dvh!important;z-index:18!important;margin:0!important;border:0!important;border-radius:10px!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;aspect-ratio:auto!important}
+#bimboPlayer video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#020817!important}
+#bimboPlayer .player-expand{z-index:26!important}
+.bimbo-player-heading,.player-channel-row{display:none!important}
+#bimboPlayer .player-empty{display:none!important}
+/* A caixa de login abre sobre a área verde e não cria faixa preta atravessando os campos. */
+#authGate{position:fixed!important;left:75.5vw!important;top:41.5vh!important;top:41.5dvh!important;width:23.2vw!important;height:39vh!important;height:39dvh!important;max-width:none!important;margin:0!important;padding:0!important;z-index:40!important;display:none!important;align-items:stretch!important;justify-content:center!important;background:transparent!important;backdrop-filter:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important}
+#authGate.open{display:flex!important}
+#authGate form{width:100%!important;height:100%!important;max-width:none!important;max-height:100%!important;box-sizing:border-box!important;overflow:auto!important;padding:clamp(10px,1vw,18px)!important;background:linear-gradient(145deg,rgba(0,18,8,.97),rgba(0,38,12,.97))!important;border:2px solid #39ff18!important;border-radius:18px!important;box-shadow:0 0 22px #39ff18aa!important}
+#authGate h2{font-size:clamp(13px,1.35vw,22px)!important;color:#fff!important;margin:0 0 8px!important}
+#authGate p{font-size:clamp(9px,.82vw,13px)!important;color:#e5ffe0!important;line-height:1.25!important}
+#authGate .field{margin:8px 0!important}
+#authGate label{font-size:clamp(9px,.8vw,13px)!important;color:#fff!important}
+#authGate input{width:100%!important;box-sizing:border-box!important;padding:clamp(8px,.8vw,13px)!important;font-size:clamp(10px,.9vw,15px)!important;background:#06130b!important;border:1px solid #c7ffc0!important;border-radius:10px!important;color:#fff!important}
+#authGate button[type=submit]{width:100%!important;padding:clamp(8px,.9vw,14px)!important;margin:8px 0 0!important;background:#39ef13!important;color:#041000!important;border:1px solid #baff9d!important;border-radius:12px!important;font-weight:900!important}
+#authGate .close-login{top:5px!important;right:5px!important;font-size:10px!important}
+#publicHome>.btv-frame{display:none!important}
+@media(max-aspect-ratio:4/3){#bimboPlayer{left:17vw!important;top:29vh!important;width:57vw!important;height:48vh!important}}
+@media(max-width:700px){#bimboPlayer{left:17vw!important;top:29vh!important;width:57vw!important;height:48vh!important}#authGate{left:74vw!important;top:42vh!important;width:24vw!important;height:38vh!important}}
+</style>
+
+
+<style id="bimbo-tv-three-approved-interfaces-2026-12-03">
+:root{--btv-blue:#087cff;--btv-cyan:#00eaff;--btv-purple:#b52cff;--btv-green:#35f51b}
+#clientArea,#adminArea{max-width:1680px!important;margin:0 auto!important;padding:16px clamp(10px,2vw,28px) 42px!important;color:#f4f9ff!important;background:radial-gradient(ellipse at 50% 0%,#092b68 0%,#020817 58%)!important;min-height:100vh}
+.client-reference-banner{height:clamp(100px,14vw,190px);overflow:hidden;border:2px solid #078cff;border-radius:18px;box-shadow:0 0 20px #087bff88;margin-bottom:12px;background:#020817}
+.client-reference-banner img{width:100%;height:100%;object-fit:cover;object-position:center 5%;display:block}
+.client-quick-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;padding:9px;border:1px solid #087cff;border-radius:16px;background:#030d24;box-shadow:0 0 14px #087bff55}
+.client-quick-nav a,.client-quick-nav button{flex:1 1 110px;display:flex;justify-content:center;align-items:center;min-height:42px;padding:8px 12px;border:1px solid #168cff;border-radius:13px;background:linear-gradient(135deg,#082d78,#030d27);color:#fff!important;text-decoration:none;font-weight:900;white-space:nowrap}
+.client-quick-nav button{border-color:#36f51b;background:linear-gradient(135deg,#1b6512,#06230d);cursor:pointer}
+.client-playback-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr);gap:14px;align-items:stretch;margin-bottom:16px}
+.client-player-mount,.client-channels-mount{min-width:0;padding:12px;border:2px solid #078cff;border-radius:18px;background:linear-gradient(145deg,#061b43,#020817);box-shadow:0 0 16px #087bff66}
+.client-player-mount .bimbo-player-section{margin:0!important;height:100%;border:0!important;box-shadow:none!important;background:transparent!important}
+.client-player-mount .bimbo-player{min-height:250px!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important}
+.client-player-mount .bimbo-player video{min-height:250px!important}
+.client-channels-mount h3{margin:0 0 8px;color:#ffe34c}.client-channels-mount .btv-channel-column{display:block!important}.client-channels-mount .btv-live-list{min-height:0!important;height:auto!important;border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}.client-channels-mount .public-channel-list{max-height:420px!important}
+.client-loading{color:#a9dfff;padding:14px;text-align:center}
+#clientArea .hero,#adminArea .hero{border:1px solid #168cff!important;background:linear-gradient(120deg,#061d4b,#020817 75%)!important;box-shadow:0 0 16px #087bff44!important}
+#clientArea .stat,#clientArea .panel,#adminArea .stat,#adminArea .panel{background:linear-gradient(145deg,#071d43,#030b1e)!important;border:1px solid #176dcc!important;color:#f4f9ff!important;box-shadow:0 0 12px #087bff33!important}
+#clientArea .stat strong,#adminArea .stat strong,#adminArea h3 .accent{color:#47eaff!important}
+.admin-reference-banner{height:clamp(115px,15vw,190px);overflow:hidden;border:2px solid #078cff;border-radius:18px;margin:0 0 16px;box-shadow:0 0 20px #087bff88;background:#020817}
+.admin-reference-banner img{width:100%;height:100%;object-fit:cover;object-position:center 4%;display:block}
+#adminArea .table-wrap{border-color:#168cff!important}#adminArea th{background:#063477!important;color:#fff!important}#adminArea td{color:#eef7ff!important;border-color:#164b83!important}
+#adminArea input,#adminArea select,#clientArea input{background:#04132e!important;border-color:#287ed5!important;color:#fff!important}
+#adminArea button:not(.secondary){background:linear-gradient(90deg,#087cff,#00b8ff)!important;color:#fff!important}
+@media(max-width:850px){.client-playback-layout{grid-template-columns:1fr}.client-reference-banner{height:120px}.client-player-mount .bimbo-player{min-height:190px!important}.client-player-mount .bimbo-player video{min-height:190px!important}}
+</style>
+
+</head>
+<body>
+
+<section id="publicHome">
+  <div class="bimbo-exact-interface" aria-label="Interface oficial BIMBO TV">
+    <img src="assets/bimbo-tv-interface-cliente.png" alt="Interface pública BIMBO TV — acesso e login" draggable="false">
+    <button class="hotspot hs-logo-admin" aria-label="Acesso privado do proprietário" title="Acesso privado do proprietário" data-action="admin-toggle"></button>
+    <button class="hotspot hs-player-play" aria-label="Reproduzir conteúdo" title="Reproduzir conteúdo" data-action="watch"></button>
+    <button class="hotspot hs-live" aria-label="Início" data-action="watch"></button>
+    <button class="hotspot hs-live-tv" aria-label="TV ao Vivo" data-action="live"></button>
+    <button class="hotspot hs-movies" aria-label="Filmes" data-action="movies"></button>
+    <button class="hotspot hs-series" aria-label="Séries" data-action="series"></button>
+    <button class="hotspot hs-favorites" aria-label="Favoritos" data-action="favorites"></button>
+    <button class="hotspot hs-history" aria-label="Histórico" data-action="history"></button>
+    <button class="hotspot hs-login" aria-label="Abrir login" title="Entrar na BIMBO TV" data-action="login"></button>
+    <button class="hotspot hs-download" aria-label="Baixar aplicativo BIMBO TV" title="Baixar aplicativo BIMBO TV" data-action="download"></button>
+  </div>
+  <div class="btv-frame">
+    <aside class="btv-sidebar">
+      <div class="btv-logo btv-logo-image"><img src="./assets/bimbo-tv-logo-ref.jpg" alt="BIMBO TV by Bimbo Arte"></div>
+      <nav class="btv-menu" aria-label="Menu principal">
+        <a class="active" href="#btvInicio"><span class="ico">⌂</span>Início</a>
+        <a href="#btvAoVivo"><span class="ico">▣</span>TV ao Vivo</a>
+        <a href="#btvFilmes"><span class="ico">▤</span>Filmes</a>
+        <a href="#btvSeries"><span class="ico">▱</span>Séries</a>
+        <a href="#btv24h"><span class="ico">◷</span>Canais 24H</a>
+        <a href="#btvLista"><span class="ico">♧</span>Minha Lista</a>
+        <a href="#btvCategorias"><span class="ico">▦</span>Categorias</a>
+        <a href="#btvBiblioteca"><span class="ico">▱</span>Biblioteca</a>
+        <button type="button" id="openLoginBtn" class="side-login"><span class="ico">♙</span>Minha Conta</button>
+        <section class="bimbo-admin-card" id="bimboAdminCard" aria-label="Painel privado do administrador">
+          <div class="bimbo-admin-title">⚙ Painel <b>BIMBO TV</b></div>
+          <div class="bimbo-admin-lock">🔒 ACESSO EXCLUSIVO</div>
+          <div class="bimbo-admin-status"><span></span> Servidor Online</div>
+          <div class="bimbo-admin-status"><span></span> Lista M3U Ativa</div>
+          <div class="bimbo-admin-status"><span></span> VOD Organizado</div>
+          <div class="bimbo-admin-status"><span></span> Assinaturas Ativas</div>
+          <button type="button" id="openPrivateAdmin" class="bimbo-admin-open">ABRIR PAINEL PRIVADO</button>
+        </section>
+      </nav>
+    </aside>
+    <main class="btv-content" id="btvInicio">
+      <header class="btv-topbar">
+        <div class="btv-top-title">☰ <b>BIMBO TV</b><span>| Painel de Controle (Web)</span></div>
+        <div class="btv-search btv-playlist-loader" id="playlistLoader">
+          <strong style="flex:1 1 100%;color:#00eaff;font-size:18px">CARREGAR LISTA M3U</strong>
+          <label for="publicM3UText" style="flex:1 1 100%;color:#fff;font-weight:700">Cole ou escreva o conteúdo completo da sua lista M3U aqui:</label>
+          <textarea id="publicM3UText" spellcheck="false" placeholder="#EXTM3U
+#EXTINF:-1,Nome do canal
+https://endereco-do-stream.m3u8"></textarea>
+          <button type="button" id="loadM3UText">CARREGAR TEXTO M3U</button>
+          <span style="flex:1 1 100%;text-align:center;color:#8fcfff">— OU CARREGUE PELO LINK —</span>
+          <input type="text" id="publicM3UUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="" placeholder="Cole aqui o link da sua lista M3U">
+          <button type="button" id="loadM3UUrl">CARREGAR LINK</button>
+          <button type="button" id="chooseM3U">ESCOLHER ARQUIVO .M3U</button><button type="button" id="editM3UUrl" hidden>ALTERAR LINK</button>
+          <button type="button" id="closeM3ULoader" style="background:#421329;color:white">FECHAR</button>
+          <input type="file" id="publicM3UFile" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" hidden>
+          <span id="playlistLoadStatus" role="status">Lista não carregada</span>
+        </div>
+        <div class="btv-user"><span class="bell">♧</span><span class="user-icon">●</span><b>Minha conta</b></div>
+      </header>
+      <section class="bimbo-hero" aria-label="BIMBO TV — entretenimento completo">
+        <img class="bimbo-hero-mascot" src="./assets/mascote-bimbo.png" alt="Mascote oficial Bimbo">
+        <div class="bimbo-hero-center">
+          <div class="bimbo-hero-logo">BIMBO<span>TV</span><i>▶</i></div>
+          <p>Entretenimento Completo para Toda a Família!</p>
+          <a class="bimbo-watch-now" href="#btvAoVivo">▶&nbsp; Assistir Agora</a>
+          <button type="button" id="bimboPrivateM3UEntry" class="bimbo-private-m3u-entry" hidden>🔗 MINHA LISTA M3U</button>
+        </div>
+        <img class="bimbo-hero-popcorn" src="./assets/pipoca-controle.png" alt="Pipoca e controle BIMBO TV">
+      </section>
+      <section class="btv-feature-grid" aria-label="Categorias principais">
+        <a class="btv-feature" href="#btvAoVivo"><span class="feature-icon">▣</span><strong>TV ao Vivo</strong><span>Canais ao vivo do Brasil e do mundo</span></a>
+        <a class="btv-feature" href="#btv24h"><span class="feature-icon">◷</span><strong>Canais 24H</strong><span>Canais temáticos 24 horas</span></a>
+        <a class="btv-feature" href="#btvFilmes"><span class="feature-icon">▤</span><strong>Filmes</strong><span>Grandes histórias e lançamentos</span></a>
+        <a class="btv-feature" href="#btvSeries"><span class="feature-icon">▱</span><strong>Séries</strong><span>Séries completas e novas temporadas</span></a>
+      </section>
+      <section class="btv-main-showcase">
+        <div class="btv-player-column">
+      <span id="btvAoVivo" class="btv-anchor"></span><div id="clientPlayerHome"></div><section class="bimbo-player-section" aria-label="Player oficial BIMBO TV">
+        <div class="bimbo-player-heading"><span>▶ BIMBO TV <em>PLAY</em></span><small id="playerHint">Carregue sua lista M3U para começar</small></div>
+        <div class="bimbo-player" id="bimboPlayer" tabindex="0" role="button" aria-label="Toque para expandir o player">
+          <video id="bimboVideo" controls playsinline preload="none"></video>
+          <div class="player-empty" id="playerEmpty"><div class="player-play">▶</div><strong>BIMBO TV PLAY</strong><span>Seu entretenimento começa aqui</span></div>
+          <button type="button" class="player-expand" id="playerExpand" aria-label="Expandir ou restaurar player">⛶</button>
+        </div>
+        <div class="player-channel-row"><strong id="playingTitle">Nenhum canal selecionado</strong><span id="playlistCount">0 canais</span></div>
+      </section>
+        </div>
+        <div id="clientChannelsHome"></div><section class="btv-channel-column" id="publicChannelColumn" aria-label="Lista de canais ao vivo">
+          <div class="btv-section btv-live-list">
+            <div class="btv-section-head"><h2>▣ <em>Canais ao Vivo</em></h2></div>
+            <label class="btv-channel-filter-label" for="publicChannelCategory">Categoria</label>
+            <select id="publicChannelCategory" class="btv-channel-category"><option value="">Todas as categorias</option></select>
+            <div class="public-channel-list" id="publicChannelList" aria-live="polite"></div>
+          </div>
+        </section>
+        <div class="btv-library-column">
+      <section class="btv-section" id="btvLista"><span id="btvFilmes" class="btv-anchor"></span><span id="btvSeries" class="btv-anchor"></span><span id="btv24h" class="btv-anchor"></span><span id="btvBiblioteca" class="btv-anchor"></span><div class="btv-section-head"><h2><em>🎙</em> Dublado em Português</h2><a href="#btvLista">Ver Tudo ›</a></div><div class="btv-tiles dubbed"><div class="btv-tile">Aventura<br>na Serra</div><div class="btv-tile">Cidade<br>Digital</div><div class="btv-tile">O Guardião<br>da Ilha</div><div class="btv-tile">Missão<br>Ômega</div><div class="btv-tile">Amigos<br>do Bairro</div><div class="btv-tile">A Liga<br>do Futuro</div></div></section>      <section class="btv-section" id="btvCategorias"><div class="btv-section-head"><h2><em>CC</em> Legendados</h2><a href="#btvCategorias">Ver Tudo ›</a></div><div class="btv-tiles subtitled"><div class="btv-tile">Horizonte<br>Distante</div><div class="btv-tile">Código<br>Alfa</div><div class="btv-tile">O Último<br>Sinal</div><div class="btv-tile">Dimensão<br>Paralela</div><div class="btv-tile">Planeta<br>Nômade</div><div class="btv-tile">Origens<br>do Amanhã</div></div></section>
+        </div>
+      </section>
+      <nav class="bimbo-bottom-nav" id="bimboBottomNav" aria-label="Atalhos BIMBO TV">
+        <a href="#btvAoVivo">▣ <span>TV ao Vivo</span></a>
+        <a href="#btv24h">◉ <span>Canais 24H</span></a>
+        <a href="#btvFilmes">▤ <span>Filmes</span></a>
+        <a href="#btvSeries">▱ <span>Séries</span></a>
+        <button type="button" id="bimboProfileOpen">♙ <span>Login</span></button>
+        <button type="button" id="bimboExit">⏻ <span>Sair</span></button>
+      </nav>
+      <section class="btv-bottom-stats"><div>▣ Canais ao Vivo<b>—</b></div><div>◷ Canais 24H<b>—</b></div><div>▤ Filmes (VOD)<b>—</b></div><div>▱ Séries (VOD)<b>—</b></div><div>♙ Usuários<b>—</b></div><div class="online">✓ Sistema<b>Online</b></div></section>
+      <div class="btv-foot">BIMBO TV • by Bimbo Arte</div>
+    </main>
+  </div>
+</section>
+
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">BTV</div>
+      <div><h1>BIMBO <span>TV</span></h1><p>Painel IPTV Premium</p></div>
+    </div>
+    <div class="status">● GERENCIADOR LOCAL</div>
+  </div>
+</header>
+<section id="authGate">
+  <button type="button" class="close-login" id="closeLoginBtn">FECHAR ✕</button>
+  <form id="loginForm">
+  <h2>ACESSO BIMBO TV</h2>
+  <p>Entre com seu usuário ou e-mail e senha cadastrados para acessar sua conta BIMBO TV.</p>
+    <div class="field"><label for="emailLogin">Usuário ou e-mail</label><input id="emailLogin" type="text" autocomplete="username" required placeholder="Usuário ou e-mail cadastrado"></div>
+    <div class="field"><label for="senhaLogin">Senha</label><input id="senhaLogin" type="password" autocomplete="current-password" required placeholder="Sua senha"></div>
+    <button type="submit">ENTRAR NA BIMBO TV</button>
+  <div id="authMsg" role="status"></div>
+  <p class="smallmuted">Acesso protegido pelo Supabase. O cliente não visualiza os controles administrativos.</p>
+  </form>
+</section>
+<div id="sessionBar"><button id="adminOpenBtn" type="button">🔐 ABRIR PAINEL ADM</button><button class="secondary" id="logoutBtn">SAIR</button></div>
+<section id="adminArea">
+  <div class="admin-reference-banner"><img src="./assets/bimbo-tv-admin-referencia-sem-mascote.png" alt="Interface de referência do painel administrativo BIMBO TV, sem mascote"></div>
+  <p style="margin:0 0 14px"><button type="button" id="openOwnerPrivateM3UFromAdmin" class="secondary">🔒 MINHA LISTA M3U PRIVADA</button></p>
+  <p style="margin:0 0 14px"><a href="/editor-codigo.html" style="display:inline-block;padding:11px 15px;border-radius:10px;background:linear-gradient(100deg,#16864d,#0d9b83);color:#fff;font-weight:900;text-decoration:none">⌨️ EDITAR CÓDIGO E PUBLICAR SITE</a></p>
+  <p class="smallmuted" style="margin:0 0 14px">Painel administrativo único da BIMBO TV — clientes, listas individuais, acessos e aparelhos.</p>
+  <div class="hero"><h2>PAINEL <span>BIMBO TV</span></h2><p>Central de gestão • clientes • assinaturas • listas • aparelhos • biblioteca</p></div>
+  <div class="stats">
+    <div class="stat"><span>CLIENTES CADASTRADOS</span><strong id="adminTotal">—</strong></div>
+    <div class="stat"><span>CLIENTES ATIVOS</span><strong id="adminAtivos">—</strong></div>
+    <div class="stat"><span>ASSINATURAS</span><strong id="adminAssinaturas">—</strong></div>
+  </div>
+  <div class="panel">
+    <h3>＋ <span class="accent">Cadastrar novo cliente</span></h3>
+    <p class="smallmuted">Crie o acesso do cliente diretamente aqui. O sistema gera a conta e vincula o cadastro automaticamente; o UUID não é necessário.</p>
+    <form id="clienteForm" class="grid">
+      <div class="field"><label for="clienteNome">Nome completo</label><input id="clienteNome" maxlength="120" required placeholder="Nome do cliente"></div>
+      <div class="field"><label for="clienteWhatsapp">WhatsApp do cliente</label><input id="clienteWhatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="5521999999999"></div>
+      <div class="field"><label for="clienteNascimento">Data de nascimento</label><input id="clienteNascimento" type="date" required autocomplete="bday"></div>
+      <div class="field full"><label style="display:flex;gap:10px;align-items:flex-start"><input id="clienteAniversarioTv" type="checkbox" style="width:auto;margin-top:3px"> <span>O cliente autoriza que seu nome seja exibido na homenagem de aniversário da BIMBO TV durante o dia do aniversário.</span></label></div>
+      <div class="field"><label for="clienteEmail">E-mail de acesso</label><input id="clienteEmail" type="email" autocomplete="off" required placeholder="cliente@email.com"></div>
+      <div class="field"><label for="clienteSenha">Senha inicial</label><input id="clienteSenha" type="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo de 8 caracteres"></div>
+      <div class="field"><label>Validade do acesso</label><input type="text" value="Inicia após a confirmação do pagamento" disabled></div>
+      <div class="field"><label for="clienteLimite">Limite de dispositivos</label><select id="clienteLimite"><option value="1">1 dispositivo</option><option value="2">2 dispositivos</option><option value="3">3 dispositivos</option><option value="4">4 dispositivos</option><option value="5">5 dispositivos</option></select></div>
+      <div class="field full"><button type="submit" id="clienteSalvar">CRIAR CLIENTE E ACESSO</button></div>
+      <p id="clienteMsg" class="note field full" role="status" aria-live="polite">O cliente receberá acesso próprio à área de cliente da BIMBO TV.</p>
+    </form>
+    <div id="clienteCredenciais" class="panel" style="display:none;margin-top:14px;border:1px solid #20d9ff;background:#061a36" aria-live="polite"></div>
+  </div>
+  <div class="panel"><h3>▣ <span class="accent">Clientes</span></h3><div class="table-wrap"><table><thead><tr><th>NOME</th><th>WHATSAPP</th><th>STATUS</th><th>VALIDADE</th><th>DISPOSITIVOS</th><th>LISTA M3U</th><th>LISTA INDIVIDUAL</th><th>ACESSO XTREAM</th><th>AÇÕES DO ADMIN</th></tr></thead><tbody id="adminClientes"></tbody></table></div></div>
+  <div class="panel" id="devicesPanel"><h3>▣ <span class="accent">Aparelhos autorizados</span></h3><p class="smallmuted">Identificação por ID exclusivo da instalação. O endereço MAC será exibido somente quando o sistema operacional da TV permitir acesso a ele.</p><div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>APARELHO</th><th>ID DO APARELHO</th><th>MAC</th><th>STATUS</th><th>ÚLTIMO ACESSO</th><th>AÇÕES</th></tr></thead><tbody id="adminDevices"><tr><td colspan="7">Carregando aparelhos…</td></tr></tbody></table></div><p id="devicesMsg" class="note" role="status"></p></div>
+  <div class="panel" id="adsPanel">
+    <h3>▶ <span class="accent">Publicidade BIMBO TV</span></h3>
+    <p class="smallmuted">Central BIMBO ADS: somente você e o Bimbo administram campanhas. Defina anunciante, categoria, posição e intervalo individual de cada campanha. A inserção automática depende de o conteúdo ser reproduzido pelo player BIMBO TV.</p>
+    <form id="adForm" class="grid">
+      <div class="field"><label for="adNome">Nome do comercial</label><input id="adNome" value="BIMBO TV — Comercial oficial" maxlength="120" required></div>
+      <div class="field"><label for="adArquivo">Vídeo (MP4 ou WebM, até 100 MB)</label><input id="adArquivo" type="file" accept="video/mp4,video/webm" required></div>
+      <div class="field"><label for="adAnunciante">Anunciante</label><input id="adAnunciante" maxlength="120" placeholder="Nome da empresa ou cliente"></div>
+      <div class="field"><label for="adCategoria">Onde exibir</label><select id="adCategoria"><option value="ao_vivo">Canais ao vivo</option><option value="filmes">Filmes</option><option value="series">Séries</option><option value="todas">Todas as categorias BIMBO TV</option></select></div>
+      <div class="field"><label for="adPosicao">Posição</label><select id="adPosicao"><option value="intervalo">Intervalo durante a reprodução</option><option value="antes">Antes do conteúdo</option><option value="depois">Depois do conteúdo</option></select></div>
+      <div class="field"><label for="adIntervalo">Repetir a cada (minutos)</label><input id="adIntervalo" type="number" min="1" max="240" value="15" required></div>
+      <div class="field"><label for="adInicio">Início da campanha</label><input id="adInicio" type="datetime-local"></div>
+      <div class="field"><label for="adFim">Fim da campanha</label><input id="adFim" type="datetime-local"></div>
+      <div class="field"><label for="adAtivo">Status</label><select id="adAtivo"><option value="true">Ativo</option><option value="false">Pausado</option></select></div>
+      <div class="field"><button type="submit" id="adEnviar">ENVIAR E PROGRAMAR COMERCIAL</button></div>
+    </form>
+    <p id="adStatus" class="note" role="status" aria-live="polite">Nenhum comercial carregado nesta sessão.</p>
+    <div class="table-wrap"><table><thead><tr><th>COMERCIAL / ANUNCIANTE</th><th>DURAÇÃO</th><th>CATEGORIA</th><th>INTERVALO</th><th>STATUS</th><th>VÍDEO / AÇÕES</th></tr></thead><tbody id="adsLista"></tbody></table></div>
+  </div>
+</section>
+<section id="clientArea">
+  <div class="client-reference-banner" aria-label="Interface aprovada da área do cliente"><img src="./assets/bimbo-tv-interface-aprovada.png" alt="Interface aprovada do cliente BIMBO TV"></div>
+  <nav class="client-quick-nav" aria-label="Navegação do cliente">
+    <a href="#clientPlayback">⌂ Início</a><a href="#clientPlayback">▣ TV ao Vivo</a><a href="#clientPlayback">◉ Canais 24H</a><a href="#clientPlayback">▤ Filmes</a><a href="#clientPlayback">▱ Séries</a><button type="button" id="clientLogoutQuick">Sair</button>
+  </nav>
+  <section class="client-playback-layout" id="clientPlayback">
+    <div class="client-player-mount" id="clientPlayerMount"><p class="client-loading">Preparando seu player BIMBO TV…</p></div>
+    <div class="client-channels-mount" id="clientChannelsMount"><h3>Canais disponíveis</h3><p class="client-loading">Carregando sua lista individual…</p></div>
+  </section>
+  <div class="hero"><h2>Minha <span>BIMBO TV</span></h2><p>Seu acesso, plano e validade.</p></div>
+  <div class="stats">
+    <div class="stat"><span>STATUS</span><strong id="clientStatus" style="font-size:20px">—</strong></div>
+    <div class="stat"><span>VALIDADE</span><strong id="clientValidade" style="font-size:20px">—</strong></div>
+    <div class="stat"><span>DISPOSITIVOS</span><strong id="clientLimite">—</strong></div>
+  </div>
+  <div class="panel"><h3>Este aparelho</h3><p id="clientDeviceStatus" class="smallmuted">Verificando autorização deste aparelho…</p></div>
+  <div class="panel"><h3>Minha assinatura</h3><div id="clientAssinatura" class="smallmuted">Carregando informações…</div></div>
+  <div class="panel"><h3>Meus dados de acesso</h3><div id="clientAccessDetails" class="smallmuted">Carregando seus dados de acesso…</div></div>
+</section>
+<div id="appArea">
+<main>
+  <section class="hero">
+    <h2>Sua programação, <span>organizada.</span></h2>
+    <p>Gerencie canais autorizados, organize categorias e gere sua lista M3U em uma interface premium inspirada na identidade visual da BIMBO TV.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>CANAIS CADASTRADOS</span><strong id="total">0</strong></div>
+    <div class="stat"><span>CATEGORIAS</span><strong id="categorias">0</strong></div>
+    <div class="stat"><span>ARMAZENAMENTO</span><strong id="storageStatus" style="font-size:20px">CONECTANDO À NUVEM</strong></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h3>＋ <span class="accent">Cadastrar canal</span></h3>
+      <form id="formCanal">
+        <div class="field"><label for="nome">Nome do canal</label><input id="nome" maxlength="120" placeholder="Ex.: Canal de notícias" required></div>
+        <div class="field"><label for="categoria">Categoria</label><input id="categoria" list="categorias-lista" maxlength="80" placeholder="Ex.: Notícias" required><datalist id="categorias-lista"></datalist></div>
+        <div class="field"><label for="url">URL autorizada do stream</label><input id="url" type="url" placeholder="https://..." required></div>
+        <div class="field"><label for="logo">URL da logo (opcional)</label><input id="logo" type="url" placeholder="https://..."></div>
+        <div class="actions"><button type="submit">ADICIONAR CANAL</button><button type="reset" class="secondary">LIMPAR</button></div>
+      </form>
+      <p class="note" id="storageNote">Os canais são sincronizados com o Supabase e também mantidos neste navegador como cópia local.</p>
+    </section>
+
+    <section class="panel">
+      <h3>▣ <span class="accent">Minha lista de canais</span></h3>
+      <div class="toolbar">
+        <input id="busca" placeholder="Pesquisar por canal ou categoria..." aria-label="Pesquisar canais">
+        <select id="filtroCategoria" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+        <button id="btnExportar" type="button">EXPORTAR M3U</button>
+        <button id="btnImportar" type="button" class="secondary">IMPORTAR CSV</button>
+        <button id="btnImportarM3U" type="button" class="secondary">IMPORTAR LISTA M3U</button>
+        <button id="btnLimparTodos" type="button" class="danger">APAGAR TODOS OS CANAIS</button>
+        <input type="file" id="arquivoCSV" accept=".csv,text/csv" hidden>
+        <input type="file" id="arquivoM3U" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" hidden>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CANAL</th><th>CATEGORIA</th><th>ENDEREÇO</th><th>AÇÃO</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+        <div id="vazio" class="empty">Nenhum canal cadastrado ainda.</div>
+        <div id="importProgress" class="note" role="status" aria-live="polite" style="display:none;margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<footer>BIMBO TV • Painel independente de gerenciamento M3U</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<style id="bimbo-birthday-overlay-style">
+.bimbo-birthday-overlay{position:absolute;z-index:24;left:3%;right:3%;bottom:5%;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 18px;text-align:center;border:1px solid #55dfff;border-radius:14px;background:linear-gradient(110deg,rgba(2,15,43,.97),rgba(3,49,91,.96));box-shadow:0 0 22px #00aaff88;color:#fff;pointer-events:none;animation:bimboBirthdayIn .35s ease-out}
+.bimbo-birthday-overlay[hidden]{display:none!important}.bimbo-birthday-kicker{font-size:clamp(10px,1.5vw,15px);font-weight:900;letter-spacing:1px;color:#a8ff38}.bimbo-birthday-name{font-size:clamp(17px,3vw,30px);font-weight:1000;color:#fff;text-shadow:0 0 12px #00bfff}.bimbo-birthday-message{font-size:clamp(11px,1.8vw,17px);font-weight:700}.bimbo-birthday-overlay small{font-size:10px;color:#9ce8ff}@keyframes bimboBirthdayIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bimbo-birthday-overlay{animation:none}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SUPABASE_URL='https://ifhmnznfdfupimlrbfid.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_mb7f89_PecpkEBihWWkfCQ_WmGE68rz';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const el=id=>document.getElementById(id);
+
+// BIMBO ALERTA — homenagem de aniversário no player (somente clientes logados).
+// Exibe uma faixa visual por 12 segundos a cada 15 minutos de reprodução.
+const BIMBO_BDAY_INTERVAL_MS=15*60*1000;
+const BIMBO_BDAY_VISIBLE_MS=12*1000;
+let bimboBirthdayNames=[];
+let bimboBirthdayCursor=0;
+let bimboBirthdayLastShown=0;
+let bimboBirthdayLoop=null;
+let bimboBirthdayHideTimer=null;
+let bimboBirthdayRefreshTimer=null;
+function bimboBirthdayOverlay(){
+  const player=el('bimboPlayer'); if(!player)return null;
+  let node=el('bimboBirthdayOverlay');
+  if(!node){
+    node=document.createElement('div');node.id='bimboBirthdayOverlay';node.className='bimbo-birthday-overlay';
+    node.setAttribute('role','status');node.setAttribute('aria-live','polite');node.hidden=true;
+    node.innerHTML='<span class="bimbo-birthday-kicker">🎉 HOJE É DIA DE FESTA NA BIMBO TV</span><strong class="bimbo-birthday-name"></strong><span class="bimbo-birthday-message"></span><small>Uma homenagem especial da BIMBO TV 💙</small>';
+    player.appendChild(node);
+  }
+  return node;
+}
+async function bimboBirthdayFetch(){
+  const {data,error}=await sb.rpc('bimbo_aniversariantes_hoje');
+  if(error){console.warn('[BIMBO ALERTA] Consulta de aniversários indisponível:',error.message);return;}
+  bimboBirthdayNames=Array.isArray(data)?data.filter(x=>x&&typeof x.nome==='string'&&x.nome.trim()):[];
+  if(bimboBirthdayCursor>=bimboBirthdayNames.length)bimboBirthdayCursor=0;
+}
+function bimboBirthdayShow(){
+  if(!bimboBirthdayNames.length)return;
+  const video=el('bimboVideo');if(!video||video.paused||video.ended)return;
+  const node=bimboBirthdayOverlay();if(!node)return;
+  const person=bimboBirthdayNames[bimboBirthdayCursor%bimboBirthdayNames.length];
+  bimboBirthdayCursor=(bimboBirthdayCursor+1)%bimboBirthdayNames.length;
+  node.querySelector('.bimbo-birthday-name').textContent='Feliz aniversário, '+person.nome+'!';
+  node.querySelector('.bimbo-birthday-message').textContent=person.mensagem||('Que seu dia seja cheio de alegria e realizações, '+person.nome+'!');
+  node.hidden=false;bimboBirthdayLastShown=Date.now();
+  clearTimeout(bimboBirthdayHideTimer);
+  bimboBirthdayHideTimer=setTimeout(()=>{node.hidden=true;},BIMBO_BDAY_VISIBLE_MS);
+}
+function bimboBirthdayStart(){
+  if(bimboBirthdayLoop)return;
+  bimboBirthdayLastShown=Date.now();
+  bimboBirthdayFetch();
+  bimboBirthdayRefreshTimer=setInterval(bimboBirthdayFetch,30*60*1000);
+  bimboBirthdayLoop=setInterval(()=>{
+    const video=el('bimboVideo');
+    if(video&&!video.paused&&!video.ended&&Date.now()-bimboBirthdayLastShown>=BIMBO_BDAY_INTERVAL_MS)bimboBirthdayShow();
+  },5000);
+}
+function bimboBirthdayStop(){
+  clearInterval(bimboBirthdayLoop);bimboBirthdayLoop=null;
+  clearInterval(bimboBirthdayRefreshTimer);bimboBirthdayRefreshTimer=null;
+  clearTimeout(bimboBirthdayHideTimer);bimboBirthdayHideTimer=null;
+  const node=el('bimboBirthdayOverlay');if(node)node.hidden=true;
+}
+
+function authMessage(msg){el('authMsg').textContent=msg;}
+function showOnly(role){
+  el('authGate').classList.remove('open');
+  if(role==='client'){
+    const player=document.querySelector('.bimbo-player-section');const channels=el('publicChannelColumn');
+    if(player&&el('clientPlayerMount'))el('clientPlayerMount').appendChild(player);
+    if(channels&&el('clientChannelsMount'))el('clientChannelsMount').appendChild(channels);
+  }else{
+    const player=document.querySelector('.bimbo-player-section');const channels=el('publicChannelColumn');
+    if(player&&el('clientPlayerHome'))el('clientPlayerHome').after(player);
+    if(channels&&el('clientChannelsHome'))el('clientChannelsHome').after(channels);
+  }
+  // A interface da TV é a visão do assinante; controles administrativos ficam fora dela.
+  el('publicHome').style.display='block';
+  el('sessionBar').style.display=role==='admin'?'flex':'none';
+  el('adminArea').style.display='none';
+  el('clientArea').style.display='none';
+  el('appArea').style.display='none';
+  el('adminOpenBtn').style.display=role==='admin'?'inline-flex':'none';
+  el('bimboAdminCard')?.classList.toggle('is-visible',role==='admin');
+  const label=el('sessionLabel');if(label)label.textContent='';
+  document.querySelectorAll('[data-action="admin"]').forEach(b=>b.style.display=role==='admin'?'block':'none');
+}
+function showLogin(){const player=document.querySelector('.bimbo-player-section');const channels=el('publicChannelColumn');if(player&&el('clientPlayerHome'))el('clientPlayerHome').after(player);if(channels&&el('clientChannelsHome'))el('clientChannelsHome').after(channels);el('bimboAdminCard')?.classList.remove('is-visible');el('publicHome').style.display='block';el('sessionBar').style.display='none';el('adminArea').style.display='none';el('clientArea').style.display='none';el('appArea').style.display='none';el('authGate').classList.add('open');}
+function toggleAdminPanel(forceOpen){
+  const abertoAtual=el('adminArea').style.display==='block' && el('appArea').style.display==='block';
+  const abrir=typeof forceOpen==='boolean'?forceOpen:!abertoAtual;
+  el('authGate').classList.remove('open');
+  el('publicHome').style.display=abrir?'none':'block';
+  el('clientArea').style.display='none';
+  el('adminArea').style.display=abrir?'block':'none';
+  el('appArea').style.display=abrir?'block':'none';
+  el('sessionBar').style.display='flex';
+  el('adminOpenBtn').textContent=abrir?'⌂ VOLTAR À BIMBO TV':'🔐 ABRIR PAINEL ADM';
+  if(abrir)window.scrollTo({top:0,behavior:'smooth'});
+}
+async function enterSession(user){
+  const {data:admin,error:adminErr}=await sb.from('administradores').select('id,ativo').eq('id',user.id).maybeSingle();
+  if(adminErr)throw new Error('Erro ao validar administrador: '+adminErr.message);
+  if(admin&&admin.ativo===true){
+    showOnly('admin');
+    await loadAdmin();
+    try{
+      const privateList=await sb.functions.invoke('listas-admin',{body:{action:'list_admin_private'}});
+      if(privateList.error)throw privateList.error;
+      if(!privateList.data?.ok)throw new Error(privateList.data?.error||'Falha ao carregar sua lista privada.');
+      const items=privateList.data.items||[];
+      if(items.length){
+        const m3u=['#EXTM3U'];
+        for(const c of items){
+          const nm=String(c.nome||'Canal').replace(/[\\r\\n,]/g,' ');
+          const cat=String(c.categoria||'Geral').replace(/[\\r\\n"]/g,' ');
+          const logo=c.logo?' tvg-logo="'+String(c.logo).replace(/[\\r\\n"]/g,'')+'"':'';
+          m3u.push('#EXTINF:-1 group-title="'+cat+'"'+logo+','+nm,String(c.url||''));
+        }
+        parseAndLoadM3U(m3u.join('\n'));
+        $('playerHint').textContent='Sua lista privada está carregada. Escolha qualquer canal para assistir.';
+      }else{
+        publicChannels=[];renderPublicChannels();
+        $('playerHint').textContent='Sua lista privada está vazia. Toque no mascote para importar sua M3U.';
+      }
+    }catch(privateError){
+      console.warn('[BIMBO TV OWNER PLAYLIST]',privateError);
+      $('playerHint').textContent='Não foi possível carregar sua lista privada: '+(privateError.message||privateError);
+    }
+    return;
+  }
+  const {data:cliente,error:clienteErr}=await sb.from('clientes').select('id,auth_user_id,nome,status,validade,limite_dispositivos,playlist_token,xtream_username').eq('auth_user_id',user.id).maybeSingle();
+  if(clienteErr)throw new Error('Erro ao carregar cadastro do cliente: '+clienteErr.message);
+  if(!cliente)throw new Error('Conta autenticada, mas sem cadastro de cliente vinculado. Fale com o administrador.');
+  if((cliente.status||'').toLowerCase()!=='ativo'){
+    const status=(cliente.status||'pendente').toLowerCase();
+    if(status==='bloqueado')throw new Error('Seu acesso à BIMBO TV está bloqueado. Entre em contato com o administrador.');
+    throw new Error('Seu cadastro está PENDENTE. O acesso será liberado após a confirmação do pagamento.');
+  }
+  if(cliente.validade && new Date(cliente.validade)<=new Date())
+    throw new Error('Sua assinatura expirou. Entre em contato com o administrador para renovar.');
+  showOnly('client');bimboBirthdayStart();await registrarAparelho();el('clientStatus').textContent=cliente.status||'—';
+  el('clientValidade').textContent=cliente.validade?new Date(cliente.validade).toLocaleDateString('pt-BR'):'—';
+  el('clientLimite').textContent=cliente.limite_dispositivos??'—';
+  const {data:assinaturas,error}=await sb.from('assinaturas').select('*').eq('cliente_id',user.id).order('criado_em',{ascending:false}).limit(1);
+  el('clientAssinatura').textContent=error?'Não foi possível consultar a assinatura.':(assinaturas&&assinaturas.length?('Plano: '+(assinaturas[0].plano||'—')+' • Valor: R$ '+(assinaturas[0].valor??'—')+' • Vencimento: '+(assinaturas[0].data_vencimento?new Date(assinaturas[0].data_vencimento).toLocaleDateString('pt-BR'):'—')):'Nenhuma assinatura cadastrada.');
+  const details=el('clientAccessDetails');details.replaceChildren();
+  const addLine=(label,value)=>{const row=document.createElement('p');row.style.margin='8px 0';const strong=document.createElement('strong');strong.textContent=label+': ';row.append(strong,document.createTextNode(value));details.appendChild(row);};
+  addLine('Usuário BIMBO TV',cliente.email||user.email||'—');
+  // Carrega exclusivamente a playlist vinculada ao token deste cliente.
+  try{
+    const playlistResponse=await fetch(SUPABASE_URL+'/functions/v1/playlist-m3u?token='+encodeURIComponent(cliente.playlist_token||''),{
+      method:'GET',headers:{'apikey':SUPABASE_ANON_KEY}
+    });
+    if(!playlistResponse.ok)throw new Error(await playlistResponse.text()||'Não foi possível carregar sua lista.');
+    const playlistText=await playlistResponse.text();
+    parseAndLoadM3U(playlistText);
+    $('playerHint').textContent='Sua lista pessoal está pronta. Escolha um canal para assistir.';
+  }catch(playlistError){
+    $('playerHint').textContent='Sua lista ainda não está disponível: '+(playlistError.message||playlistError);
+    console.warn('[BIMBO TV CLIENT PLAYLIST]',playlistError);
+  }
+  addLine('Login Xtream',cliente.xtream_username||'Ainda não gerado pelo administrador');
+  if(cliente.playlist_token){const link='https://ifhmnznfdfupimlrbfid.supabase.co/functions/v1/playlist-m3u?token='+encodeURIComponent(cliente.playlist_token);const row=document.createElement('p');const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Abrir / copiar minha lista M3U';a.style.color='#50dcff';a.style.fontWeight='800';row.appendChild(a);details.appendChild(row);}else addLine('Lista M3U','Aguardando o administrador ativar sua lista individual.');
+  addLine('Senha','Por segurança, a senha não pode ser consultada depois do cadastro. Solicite redefinição se esqueceu.');
+}
+const BIMBO_DEVICE_KEY='bimbo_tv_device_id_v1';
+function bimboDeviceId(){let id=localStorage.getItem(BIMBO_DEVICE_KEY);if(!id){id=crypto.randomUUID();localStorage.setItem(BIMBO_DEVICE_KEY,id);}return id;}
+async function deviceRequest(payload){const {data:{session}}=await sb.auth.getSession();if(!session?.access_token)throw new Error('Entre novamente para validar o aparelho.');const response=await fetch(SUPABASE_URL+'/functions/v1/device-auth',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok)throw new Error(result.error||'Falha ao consultar autorização do aparelho.');return result;}
+async function registrarAparelho(){const status=el('clientDeviceStatus');if(!status)return;status.textContent='Validando aparelho…';try{const result=await deviceRequest({action:'register',device_id:bimboDeviceId(),device_name:(navigator.userAgent.includes('Tizen')?'Samsung Smart TV':navigator.userAgent.includes('Web0S')?'LG Smart TV':'Navegador / Dispositivo')});status.textContent='✓ Aparelho autorizado nesta conta. ID: '+result.device_id;}catch(e){status.textContent='Acesso deste aparelho não autorizado: '+e.message;throw e;}}
+async function carregarAparelhosAdmin(){const tbody=el('adminDevices');if(!tbody)return;tbody.replaceChildren();try{const {devices}=await deviceRequest({action:'list'});if(!devices.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Nenhum aparelho registrado ainda.';tr.appendChild(td);tbody.appendChild(tr);return;}devices.forEach(d=>{const tr=document.createElement('tr');const cliente=d.clientes?.nome||d.cliente_auth_user_id;const values=[cliente,d.nome||'Aparelho',d.device_id,d.mac_address||'Não disponibilizado pelo sistema',d.status,d.last_seen_at?new Date(d.last_seen_at).toLocaleString('pt-BR'):'—'];values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});const td=document.createElement('td');const b=document.createElement('button');b.type='button';b.className=d.status==='ativo'?'danger':'secondary';b.textContent=d.status==='ativo'?'BLOQUEAR':'LIBERAR';b.addEventListener('click',async()=>{if(!confirm('Deseja '+(d.status==='ativo'?'bloquear':'liberar')+' este aparelho?'))return;try{await deviceRequest({action:'set_status',id:d.id,status:d.status==='ativo'?'bloqueado':'ativo'});await carregarAparelhosAdmin();}catch(e){alert(e.message);}});td.appendChild(b);tr.appendChild(td);tbody.appendChild(tr);});el('devicesMsg').textContent=devices.length+' aparelho(s) registrado(s).';}catch(e){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Não foi possível carregar aparelhos: '+e.message;tr.appendChild(td);tbody.appendChild(tr);}}
+function formatarDuracao(seg){if(!Number.isFinite(Number(seg))||Number(seg)<=0)return 'Não identificada';const n=Math.floor(Number(seg));return String(Math.floor(n/3600)).padStart(2,'0')+':'+String(Math.floor(n%3600/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+async function carregarAnuncios(){
+  const status=el('adStatus');
+  try{
+    const {data,error}=await sb.from('bimbo_anuncios').select('id,nome,anunciante,arquivo_url,duracao_segundos,categoria,posicao,intervalo_minutos,inicio_em,fim_em,ativo,criado_em').order('criado_em',{ascending:false});
+    if(error)throw error;
+    const tbody=el('adsLista');tbody.replaceChildren();
+    (data||[]).forEach(ad=>{const tr=document.createElement('tr');
+      const name=document.createElement('td');name.textContent=ad.nome+(ad.anunciante?' • '+ad.anunciante:'');tr.appendChild(name);
+      const duration=document.createElement('td');duration.textContent=formatarDuracao(ad.duracao_segundos);tr.appendChild(duration);
+      const category=document.createElement('td');category.textContent=({ao_vivo:'Ao vivo',filmes:'Filmes',series:'Séries',todas:'Todas'}[ad.categoria]||ad.categoria||'—');tr.appendChild(category);
+      const interval=document.createElement('td');interval.textContent=(ad.posicao||'intervalo')+' • '+(ad.intervalo_minutos||'—')+' min';tr.appendChild(interval);
+      const st=document.createElement('td');st.textContent=ad.ativo?'Ativo':'Pausado';tr.appendChild(st);
+      const td=document.createElement('td');const link=document.createElement('a');link.href=ad.arquivo_url;link.target='_blank';link.rel='noopener';link.textContent='Abrir vídeo';td.appendChild(link);
+      const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary';toggle.style.marginLeft='8px';toggle.textContent=ad.ativo?'PAUSAR':'ATIVAR';toggle.addEventListener('click',async()=>{toggle.disabled=true;try{const {error}=await sb.from('bimbo_anuncios').update({ativo:!ad.ativo}).eq('id',ad.id);if(error)throw error;await carregarAnuncios();}catch(e){status.textContent='Não foi possível alterar campanha: '+e.message;toggle.disabled=false;}});td.appendChild(toggle);tr.appendChild(td);tbody.appendChild(tr);
+    });
+    status.textContent=(data||[]).length+' campanha(s) cadastrada(s). A duração é obtida do arquivo enviado.';
+  }catch(e){status.textContent='Área BIMBO ADS não configurada ou sem permissão: '+(e.message||e)+'. Execute a migração SQL BIMBO_ADS.';}
+}
+el('adForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();const file=el('adArquivo').files[0];if(!file)return;
+  const status=el('adStatus'),btn=el('adEnviar');
+  if(file.size>100*1024*1024){alert('O vídeo ultrapassa o limite de 100 MB.');return;}
+  if(!['video/mp4','video/webm'].includes(file.type)){alert('Envie um vídeo MP4 ou WebM.');return;}
+  btn.disabled=true;let etapa='validação da sessão';
+  status.textContent='Verificando sua sessão de administrador…';
+  try{
+    const {data:userData,error:authErr}=await sb.auth.getUser();
+    if(authErr)throw new Error('Não foi possível verificar o login: '+authErr.message);
+    if(!userData?.user)throw new Error('Sua sessão expirou. Saia e entre novamente como administrador.');
+    const {data:adminOk,error:adminErr}=await sb.rpc('is_admin');
+    if(adminErr)throw new Error('Falha ao validar a função is_admin(): '+adminErr.message);
+    if(adminOk!==true)throw new Error('O Supabase não reconheceu esta sessão como administrador ativo. Saia e entre novamente.');
+
+    etapa='envio do arquivo ao Storage (bucket bimbo-anuncios)';
+    status.textContent='Administrador confirmado. Enviando vídeo ao Storage…';
+    const ext=file.name.toLowerCase().endsWith('.webm')?'webm':'mp4';
+    const path='comerciais/'+crypto.randomUUID()+'.'+ext;
+    const durationProbe=document.createElement('video');durationProbe.preload='metadata';const durationUrl=URL.createObjectURL(file);const durationSeconds=await new Promise(resolve=>{const done=()=>{const d=Number.isFinite(durationProbe.duration)?Math.round(durationProbe.duration):null;URL.revokeObjectURL(durationUrl);resolve(d);};durationProbe.onloadedmetadata=done;durationProbe.onerror=()=>{URL.revokeObjectURL(durationUrl);resolve(null);};durationProbe.src=durationUrl;});
+    const {error:upErr}=await sb.storage.from('bimbo-anuncios').upload(path,file,{contentType:file.type,upsert:false});
+    if(upErr)throw new Error('O Storage recusou o arquivo: '+upErr.message);
+
+    etapa='cadastro do anúncio na tabela bimbo_anuncios';
+    status.textContent='Vídeo enviado. Registrando o comercial no painel…';
+    const {data:pub}=sb.storage.from('bimbo-anuncios').getPublicUrl(path);
+    const {error:dbErr}=await sb.from('bimbo_anuncios').insert({nome:el('adNome').value.trim(),anunciante:el('adAnunciante').value.trim()||null,arquivo_path:path,arquivo_url:pub.publicUrl,duracao_segundos:durationSeconds,categoria:el('adCategoria').value,posicao:el('adPosicao').value,intervalo_minutos:Number(el('adIntervalo').value),inicio_em:el('adInicio').value?new Date(el('adInicio').value).toISOString():null,fim_em:el('adFim').value?new Date(el('adFim').value).toISOString():null,ativo:el('adAtivo').value==='true'});
+    if(dbErr)throw new Error('O vídeo já foi enviado ao Storage, mas a tabela recusou o cadastro: '+dbErr.message+' Caminho do arquivo: '+path);
+    status.textContent='Campanha enviada e cadastrada. Duração detectada: '+formatarDuracao(durationSeconds)+'. O agendamento foi salvo; a execução automática depende da integração do tipo de conteúdo ao player BIMBO TV.';
+    el('adForm').reset();el('adNome').value='BIMBO TV — Comercial oficial';await carregarAnuncios();
+  }catch(e){status.textContent='Falha na etapa '+etapa+': '+(e.message||e);}
+  finally{btn.disabled=false;}
+});
+async function loadAdmin(){
+  const [{data:clientes,error:e1},{data:assinaturas,error:e2}]=await Promise.all([
+    sb.from('clientes').select('id,auth_user_id,nome,whatsapp,status,validade,limite_dispositivos,playlist_token,xtream_username,criado_em').order('criado_em',{ascending:false}),
+    sb.from('assinaturas').select('id,status')
+  ]);
+  if(e1)throw new Error('Falha ao carregar clientes: '+e1.message);
+  if(e2)throw new Error('Falha ao carregar assinaturas: '+e2.message);
+  try { await carregarCanaisNuvem(); } catch (e) {
+    $('storageStatus').textContent='FALHA AO SINCRONIZAR CANAIS';
+    $('storageNote').textContent='O painel administrativo foi aberto, mas a lista M3U não pôde ser carregada: '+(e.message||e)+'. Tente atualizar os canais depois.';
+    $('importProgress').style.display='block';
+    $('importProgress').textContent='Acesso administrativo liberado. A sincronização dos canais falhou; seus clientes e assinaturas continuam disponíveis.';
+  }
+  await carregarAnuncios();
+  await carregarAparelhosAdmin();
+  el('adminTotal').textContent=clientes.length;
+  el('adminAtivos').textContent=clientes.filter(c=>(c.status||'').toLowerCase()==='ativo').length;
+  el('adminAssinaturas').textContent=assinaturas.length;
+  const tbody=el('adminClientes');tbody.replaceChildren();
+  clientes.forEach(c=>{
+    const tr=document.createElement('tr');
+    [c.nome||'—',c.whatsapp||'—',c.status||'—',c.validade?new Date(c.validade).toLocaleDateString('pt-BR'):'—',c.limite_dispositivos??'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+    const playlistCell=document.createElement('td');
+    if(c.playlist_token){
+      const playlistUrl='https://ifhmnznfdfupimlrbfid.supabase.co/functions/v1/playlist-m3u?token='+encodeURIComponent(c.playlist_token);
+      const copyPlaylist=document.createElement('button');copyPlaylist.type='button';copyPlaylist.textContent='COPIAR LINK M3U';
+      copyPlaylist.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(playlistUrl);alert('Link M3U copiado. Envie somente ao cliente correspondente.');}catch(e){window.prompt('Copie o link M3U:',playlistUrl);}});
+      playlistCell.appendChild(copyPlaylist);
+    } else { playlistCell.textContent='Token pendente — execute o SQL de configuração.'; }
+    tr.appendChild(playlistCell);
+    const listCell=document.createElement('td');
+    const manageList=document.createElement('button');manageList.type='button';manageList.textContent='GERENCIAR LISTA';manageList.className='secondary';
+    manageList.addEventListener('click',()=>gerenciarListaCliente(c));listCell.appendChild(manageList);tr.appendChild(listCell);
+    const xtreamCell=document.createElement('td');
+    if(c.xtream_username){
+      const userLabel=document.createElement('div');userLabel.textContent='Login: '+c.xtream_username;userLabel.style.marginBottom='7px';userLabel.style.color='#a8ff19';
+      const copyUser=document.createElement('button');copyUser.type='button';copyUser.textContent='COPIAR LOGIN';copyUser.className='secondary';
+      copyUser.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(c.xtream_username);alert('Login Xtream copiado.');}catch(e){window.prompt('Copie o login:',c.xtream_username);}});
+      const resetPass=document.createElement('button');resetPass.type='button';resetPass.textContent='GERAR NOVA SENHA';resetPass.style.marginLeft='5px';
+      resetPass.addEventListener('click',()=>gerarAcessoXtream(c.auth_user_id,c.nome,true));
+      xtreamCell.append(userLabel,copyUser,resetPass);
+    } else {
+      const createXtream=document.createElement('button');createXtream.type='button';createXtream.textContent='GERAR ACESSO XTREAM';
+      createXtream.addEventListener('click',()=>gerarAcessoXtream(c.auth_user_id,c.nome,false));xtreamCell.appendChild(createXtream);
+    }
+    tr.appendChild(xtreamCell);
+    const actions=document.createElement('td');
+    const paid=document.createElement('button');paid.type='button';paid.textContent='CONFIRMAR PAGAMENTO E LIBERAR';paid.className='';paid.addEventListener('click',()=>confirmarPagamento(c.auth_user_id,c.nome,c.validade));
+    const block=document.createElement('button');block.type='button';block.textContent='BLOQUEAR';block.className='secondary';block.style.marginLeft='6px';block.addEventListener('click',()=>alterarBloqueio(c.auth_user_id,c.nome,'bloqueado'));
+    const unblock=document.createElement('button');unblock.type='button';unblock.textContent='LIBERAR';unblock.className='secondary';unblock.style.marginLeft='6px';unblock.addEventListener('click',()=>alterarBloqueio(c.auth_user_id,c.nome,'ativo'));
+    actions.append(paid,block,unblock);tr.appendChild(actions);tbody.appendChild(tr);
+  });
+}
+// Gerenciador individual M3U — aparece somente dentro da área administrativa.
+let clienteListaAtual=null, catalogoListaAdmin=[];
+function criarModalListas(){
+  let modal=document.getElementById('modalListasCliente');if(modal)return modal;
+  modal=document.createElement('div');modal.id='modalListasCliente';
+  Object.assign(modal.style,{position:'fixed',inset:'0',zIndex:'99999',background:'rgba(0,0,0,.88)',display:'none',padding:'20px',overflowY:'auto'});
+  const box=document.createElement('section');Object.assign(box.style,{maxWidth:'900px',margin:'3vh auto',padding:'22px',borderRadius:'16px',background:'#101820',border:'1px solid #a8ff19',color:'#fff'});
+  box.innerHTML='<h2 style="color:#a8ff19;margin-top:0">LISTA M3U DO CLIENTE</h2><p id="listaClienteNome"></p><input id="listaClienteBusca" placeholder="Buscar canal..." style="width:100%;padding:12px;margin:8px 0"><div id="listaClienteItens" style="max-height:48vh;overflow:auto;border:1px solid #344;padding:10px"></div><p id="listaClienteStatus" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="listaClienteSalvar" type="button">SALVAR LISTA DO CLIENTE</button><button id="listaClienteFechar" type="button" class="secondary">FECHAR</button></div>';
+  modal.appendChild(box);document.body.appendChild(modal);
+  box.querySelector('#listaClienteFechar').onclick=()=>modal.style.display='none';
+  box.querySelector('#listaClienteBusca').addEventListener('input',renderizarSelecaoListaCliente);
+  box.querySelector('#listaClienteSalvar').onclick=salvarListaCliente;
+  return modal;
+}
+function renderizarSelecaoListaCliente(){
+  const area=document.getElementById('listaClienteItens'),q=(document.getElementById('listaClienteBusca').value||'').toLocaleLowerCase('pt-BR');
+  area.replaceChildren();
+  catalogoListaAdmin.filter(c=>(c.nome+' '+c.categoria).toLocaleLowerCase('pt-BR').includes(q)).forEach(c=>{
+    const label=document.createElement('label');Object.assign(label.style,{display:'flex',gap:'10px',padding:'7px',borderBottom:'1px solid #26343d',alignItems:'center'});
+    const input=document.createElement('input');input.type='checkbox';input.value=c.url;input.checked=!!c.selecionado;
+    const span=document.createElement('span');span.textContent=c.nome+' — '+(c.categoria||'Geral');label.append(input,span);area.appendChild(label);
+  });
+  if(!area.children.length)area.textContent='Nenhum canal encontrado no catálogo.';
+}
+async function gerenciarListaCliente(cliente){
+  if(!cliente?.id){alert('Não foi possível identificar o ID deste cliente.');return;}
+  try{
+    const modal=criarModalListas(),status=document.getElementById('listaClienteStatus');
+    clienteListaAtual=cliente;status.textContent='Carregando catálogo e lista individual…';modal.style.display='block';
+    document.getElementById('listaClienteNome').textContent='Cliente: '+(cliente.nome||'Sem nome');
+    const [{data:catalogo,error:e1},{data:atribuidos,error:e2}]=await Promise.all([
+      sb.from('m3u_canais').select('nome,categoria,url,logo').order('criado_em',{ascending:true}).limit(10000),
+      sb.functions.invoke('listas-admin',{body:{action:'list_client',cliente_id:cliente.id}})
+    ]);
+    if(e1)throw e1;if(e2)throw e2;if(!atribuidos.data?.ok)throw new Error(atribuidos.data?.error||'Falha ao consultar lista individual.');
+    const urls=new Set((atribuidos.data.items||[]).map(x=>x.url));
+    catalogoListaAdmin=(catalogo||[]).map(c=>({...c,selecionado:urls.has(c.url)}));
+    renderizarSelecaoListaCliente();status.textContent=catalogoListaAdmin.filter(c=>c.selecionado).length+' canal(is) liberado(s) para este cliente.';
+  }catch(e){document.getElementById('listaClienteStatus').textContent='Não foi possível abrir a lista: '+(e.message||e);}
+}
+async function salvarListaCliente(){
+  if(!clienteListaAtual)return;
+  const status=document.getElementById('listaClienteStatus'),btn=document.getElementById('listaClienteSalvar');btn.disabled=true;
+  try{
+    const marcados=new Set([...document.querySelectorAll('#listaClienteItens input[type=checkbox]:checked')].map(x=>x.value));
+    const items=catalogoListaAdmin.filter(c=>marcados.has(c.url)).map(({nome,categoria,url,logo})=>({nome,categoria,url,logo}));
+    const {data,error}=await sb.functions.invoke('listas-admin',{body:{action:'replace_client',cliente_id:clienteListaAtual.id,items}});
+    if(error)throw error;if(!data?.ok)throw new Error(data?.error||'O servidor não confirmou a gravação.');
+    status.textContent='Lista salva! '+data.count+' canal(is) associado(s) somente a '+(clienteListaAtual.nome||'este cliente')+'.';
+  }catch(e){status.textContent='Falha ao salvar. A lista anterior deve permanecer ativa: '+(e.message||e);}
+  finally{btn.disabled=false;}
+}
+
+async function gerarAcessoXtream(clienteId,nome,renovar){
+  if(!clienteId){alert('Cliente sem vínculo Auth.');return;}
+  const acao=renovar?'substituir a senha Xtream atual':'gerar o acesso Xtream';
+  if(!confirm('Deseja '+acao+' para '+(nome||'este cliente')+'? A senha será exibida uma única vez.'))return;
+  try{
+    const {data,error}=await sb.functions.invoke('xtream-admin',{body:{cliente_id:clienteId}});
+    if(error){let detalhe=error.message||'Falha ao chamar a função.';try{const j=await error.context.json();detalhe=j.error||j.message||detalhe;}catch(_){}throw new Error(detalhe);}
+    if(!data||!data.ok)throw new Error(data?.error||'O servidor não confirmou a geração.');
+    const base='https://ifhmnznfdfupimlrbfid.supabase.co/functions/v1/xtream-api';
+    const resumo='BIMBO TV — ACESSO IPTV SMARTERS\nServidor: '+base+'\nUsuário: '+data.username+'\nSenha: '+data.password+'\n\nNo IPTV Smarters, escolha Xtream Codes API e informe servidor, usuário e senha.';
+    window.prompt('ACESSO XTREAM GERADO — copie e envie ao cliente. A senha não será mostrada novamente:',resumo);
+    await loadAdmin();
+  }catch(e){alert('Não foi possível gerar o acesso Xtream: '+(e.message||e));}
+}
+
+async function confirmarPagamento(userId,nome,validadeAtual){
+  if(!userId){alert('Este cliente não está vinculado a uma conta Auth.');return;}
+  if(!confirm('Confirma que recebeu o pagamento de '+(nome||'este cliente')+'? A validade começará agora e será de 30 dias.'))return;
+  try{
+    const {data,error}=await sb.functions.invoke('super-endpoint',{body:{action:'confirm_payment',auth_user_id:userId}});
+    if(error){
+      let detalhe=error.message||'Falha ao chamar a função.';
+      try{const j=await error.context.json();detalhe=j.error||j.message||detalhe;}catch(_){}
+      throw new Error(detalhe);
+    }
+    if(!data?.ok)throw new Error(data?.error||'O servidor não confirmou o pagamento.');
+    const validadeNova=new Date(data.cliente.validade);
+    alert('Pagamento confirmado. Acesso liberado até '+validadeNova.toLocaleDateString('pt-BR')+'.');
+    await loadAdmin();
+  }catch(err){alert('Não foi possível confirmar o pagamento: '+(err.message||err));}
+}
+async function alterarBloqueio(userId,nome,status){
+  if(!userId){alert('Este cliente não está vinculado a uma conta Auth.');return;}
+  const acao=status==='ativo'?'liberar':'bloquear';
+  if(!confirm('Deseja '+acao+' o acesso de '+(nome||'este cliente')+'?'))return;
+  try{
+    const {data,error}=await sb.functions.invoke('super-endpoint',{body:{action:'set_client_status',auth_user_id:userId,status}});
+    if(error){let detalhe=error.message||'Falha ao chamar a função.';try{const j=await error.context.json();detalhe=j.error||j.message||detalhe;}catch(_){}throw new Error(detalhe);}
+    if(!data?.ok)throw new Error(data?.error||'O servidor não confirmou a alteração.');
+    alert(data.mensagem||(status==='ativo'?'Acesso liberado.':'Acesso bloqueado.'));
+    await loadAdmin();
+  }catch(err){alert('Não foi possível atualizar o acesso: '+(err.message||err));}
+}
+el('loginForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();authMessage('Entrando…');
+  if(SUPABASE_ANON_KEY.includes('COLE_AQUI')){authMessage('Configure a nova chave publicável do Supabase no código antes de entrar.');return;}
+  const loginValue=el('emailLogin').value.trim();
+  const password=el('senhaLogin').value;
+  let data,error;
+  if(loginValue.toLowerCase()==='bimbo320@'){
+    const result=await sb.functions.invoke('admin-login',{body:{username:loginValue,password}});
+    if(result.error){authMessage('Acesso do administrador ainda não configurado no servidor. Configure a função admin-login no Supabase.');return;}
+    if(!result.data?.session){authMessage(result.data?.error||'Não foi possível validar o acesso do administrador.');return;}
+    const sessionResult=await sb.auth.setSession({access_token:result.data.session.access_token,refresh_token:result.data.session.refresh_token});
+    data=sessionResult.data;error=sessionResult.error;
+  }else{
+    const result=await sb.auth.signInWithPassword({email:loginValue,password});
+    data=result.data;error=result.error;
+  }
+  if(error){authMessage('Não foi possível entrar: '+error.message);return;}
+  try{await enterSession(data.user);authMessage('');}catch(err){await sb.auth.signOut();showLogin();authMessage(err.message);}
+});
+el('logoutBtn').addEventListener('click',async()=>{bimboBirthdayStop();await sb.auth.signOut();showLogin();});
+el('openLoginBtn')?.addEventListener('click',showLogin);el('heroLoginBtn')?.addEventListener('click',showLogin);el('closeLoginBtn').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();el('authGate').classList.remove('open');});
+el('authGate').addEventListener('click',ev=>{if(ev.target===el('authGate'))el('authGate').classList.remove('open');});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&el('authGate').classList.contains('open'))el('authGate').classList.remove('open');});
+async function abrirPainelAdmin(){
+  const {data,error}=await sb.auth.getUser();
+  if(error||!data?.user){showLogin();authMessage('Entre com sua conta de administrador para abrir o painel.');return;}
+  const {data:admin,error:adminError}=await sb.from('administradores').select('id,ativo').eq('id',data.user.id).maybeSingle();
+  if(adminError){alert('Não foi possível validar o administrador: '+adminError.message);return;}
+  if(!admin||admin.ativo!==true){alert('Esta conta não possui permissão de administrador ativa.');return;}
+  toggleAdminPanel(true);
+  try{await loadAdmin();}catch(err){console.error('Falha ao carregar módulos administrativos:',err);const msg='Painel aberto. Alguns dados não carregaram: '+(err.message||err);el('storageNote').textContent=msg;el('importProgress').style.display='block';el('importProgress').textContent=msg;}
+}
+el('adminOpenBtn').addEventListener('click',()=>{if(el('adminArea').style.display==='block')toggleAdminPanel(false);else abrirPainelAdmin();});
+el('openPrivateAdmin')?.addEventListener('click',()=>{showLogin();authMessage('Entre com sua conta de administrador para abrir o Painel BIMBO TV.');});
+const BIMBO_ARTE_URL='';el('bimboArteBtn')?.addEventListener('click',()=>{if(BIMBO_ARTE_URL){window.open(BIMBO_ARTE_URL,'_blank','noopener');}else{alert('O atalho BIMBO ARTE já está reservado na interface. Para ativá-lo, precisamos inserir o endereço oficial do seu estúdio.');}});
+el('clienteForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const btn=el('clienteSalvar'),msg=el('clienteMsg');
+  const payload={
+    nome:el('clienteNome').value.trim(),
+    whatsapp:el('clienteWhatsapp').value.replace(/\D/g,''),
+    data_nascimento:el('clienteNascimento').value,
+    aniversario_tv_autorizado:el('clienteAniversarioTv').checked,
+    email:el('clienteEmail').value.trim().toLowerCase(),
+    senha:el('clienteSenha').value,
+    limite_dispositivos:Number(el('clienteLimite').value)
+  };
+  if(payload.whatsapp.length<10||payload.whatsapp.length>15){msg.textContent='Informe o WhatsApp com DDI e DDD, somente números. Ex.: 5521999999999';return;}
+  btn.disabled=true;btn.textContent='CRIANDO ACESSO…';msg.textContent='Criando conta e vinculando o cliente…';
+  try{
+    const {data,error}=await sb.functions.invoke('super-endpoint',{body:payload});
+    if(error){let detalhe=error.message||'Falha ao chamar a função.';try{const j=await error.context.json();detalhe=j.error||j.message||detalhe;}catch(_){}throw new Error(detalhe);}
+    if(!data||!data.ok)throw new Error(data?.error||'O servidor não confirmou o cadastro.');
+    const card=el('clienteCredenciais');card.style.display='block';card.replaceChildren();
+    const title=document.createElement('h3');title.textContent='✓ CLIENTE CADASTRADO — PAGAMENTO PENDENTE';title.style.color='#50dcff';card.appendChild(title);
+    const addCredential=(label,value)=>{const line=document.createElement('p');line.style.margin='8px 0';const b=document.createElement('strong');b.textContent=label+': ';line.append(b,document.createTextNode(value));card.appendChild(line);};
+    addCredential('Nome',payload.nome);addCredential('Login BIMBO TV (e-mail)',payload.email);addCredential('Senha inicial',payload.senha);addCredential('WhatsApp',payload.whatsapp);addCredential('Data de nascimento',new Date(payload.data_nascimento+'T12:00:00').toLocaleDateString('pt-BR'));
+    const note=document.createElement('p');note.className='smallmuted';note.textContent='Status inicial: PENDENTE. O cliente só terá acesso após a confirmação manual do pagamento. A validade de 30 dias começa no momento da confirmação.';card.appendChild(note);
+    msg.textContent='Cadastro concluído como PENDENTE. Confirme o pagamento para iniciar os 30 dias de acesso.';
+    el('clienteForm').reset();
+    await loadAdmin();
+  }catch(err){msg.textContent='Não foi possível criar o cliente: '+(err.message||err);}
+  finally{btn.disabled=false;btn.textContent='CRIAR CLIENTE E ACESSO';}
+});
+(async()=>{el('publicHome').style.display='block';if(SUPABASE_ANON_KEY.includes('COLE_AQUI'))return;const {data}=await sb.auth.getSession();if(data.session){try{await enterSession(data.session.user);}catch(err){showLogin();authMessage(err.message);}}})();
+</script>
+
+<script>
+'use strict';
+const chave='bimbo_m3u_canais_v1';
+const $=id=>document.getElementById(id);
+let canais=[];
+try {
+  const dados=JSON.parse(localStorage.getItem(chave)||'[]');
+  canais=Array.isArray(dados)?dados.filter(c=>c&&typeof c==='object').map(c=>({
+    id:c.id||crypto.randomUUID(),nome:String(c.nome||''),categoria:String(c.categoria||''),url:String(c.url||''),logo:String(c.logo||'')
+  })): [];
+} catch(e) { alert('Não foi possível ler os canais salvos. Os dados originais não foram apagados.'); }
+
+async function carregarCanaisNuvem(){
+  // Busca em páginas pequenas para evitar statement timeout no Supabase.
+  const pagina=400, maxPaginas=25, todos=[];
+  for(let inicio=0;inicio<pagina*maxPaginas;inicio+=pagina){
+    const {data,error}=await sb.from('m3u_canais')
+      .select('id,nome,categoria,url,logo')
+      .order('criado_em',{ascending:true})
+      .range(inicio,inicio+pagina-1);
+    if(error) throw new Error('Falha ao carregar canais M3U: '+error.message);
+    const lote=data||[]; todos.push(...lote);
+    if(lote.length<pagina) break;
+  }
+  $('storageStatus').textContent='NUVEM CONECTADA';
+  $('storageNote').textContent=todos.length>=pagina*maxPaginas
+    ? 'Foram carregados os primeiros '+todos.length.toLocaleString('pt-BR')+' canais. A lista é muito grande; use a busca para localizar os canais carregados.'
+    : 'Sincronização com o Supabase ativa. Os canais também ficam em cópia local neste navegador.';
+  if(todos.length){
+    canais=todos.map(c=>({id:c.id,nome:c.nome||'',categoria:c.categoria||'',url:c.url||'',logo:c.logo||''}));
+    localStorage.setItem(chave,JSON.stringify(canais));
+    renderizar();return;
+  }
+  // Primeira sincronização: preserva e migra os canais locais somente se a nuvem estiver vazia.
+  if(canais.length){
+    const {error:insertError}=await sb.from('m3u_canais').insert(canais.map(c=>({nome:c.nome,categoria:c.categoria,url:c.url,logo:c.logo||null})));
+    if(insertError) throw new Error('Não foi possível migrar os canais locais: '+insertError.message);
+    const {data:novos,error:reloadError}=await sb.from('m3u_canais').select('id,nome,categoria,url,logo').order('criado_em',{ascending:true}).range(0,pagina-1);
+    if(reloadError) throw new Error('Canais migrados, mas não foi possível recarregar: '+reloadError.message);
+    canais=(novos||[]).map(c=>({id:c.id,nome:c.nome||'',categoria:c.categoria||'',url:c.url||'',logo:c.logo||''}));
+    localStorage.setItem(chave,JSON.stringify(canais));renderizar();
+  } else { canais=[]; renderizar(); }
+}
+async function salvar(){
+  try {
+    localStorage.setItem(chave,JSON.stringify(canais));renderizar();
+    const linhas=canais.map(c=>({id:c.id||crypto.randomUUID(),nome:c.nome,categoria:c.categoria,url:c.url,logo:c.logo||null}));
+    canais=linhas.map(c=>({...c,logo:c.logo||''}));
+    localStorage.setItem(chave,JSON.stringify(canais));
+    if(linhas.length){const {error}=await sb.from('m3u_canais').upsert(linhas,{onConflict:'id'});if(error)throw error;}
+  } catch(e){alert('Os canais foram mantidos neste navegador, mas a sincronização com a nuvem falhou: '+(e.message||e));}
+}
+function urlValida(valor){
+  try { const u=new URL(valor); return u.protocol==='http:'||u.protocol==='https:'; }
+  catch(e){ return false; }
+}
+async function adicionar(event){
+  event.preventDefault();
+  const nome=$('nome').value.trim(), categoria=$('categoria').value.trim();
+  const url=$('url').value.trim(), logo=$('logo').value.trim();
+  if(!nome||!categoria||!url){alert('Preencha nome, categoria e endereço.');return;}
+  if(!urlValida(url)){alert('O endereço do canal precisa usar http:// ou https://');return;}
+  if(logo&&!urlValida(logo)){alert('A URL da logo precisa usar http:// ou https://');return;}
+  if(canais.some(c=>c.nome.toLowerCase()===nome.toLowerCase()&&c.url===url)){
+    alert('Este canal já está cadastrado.');return;
+  }
+  canais.push({id:crypto.randomUUID(),nome,categoria,url,logo}); await salvar(); $('formCanal').reset();
+}
+
+async function apagarTodosOsCanais(){
+  if(!canais.length){
+    alert('A lista já está vazia neste navegador.');
+    return;
+  }
+  const ok = confirm('ATENÇÃO: isso apagará TODOS os canais cadastrados no Supabase e nesta cópia local. Clientes, assinaturas e anúncios NÃO serão apagados. Deseja continuar?');
+  if(!ok) return;
+
+  const btn = $('btnLimparTodos');
+  btn.disabled = true;
+  btn.textContent = 'APAGANDO...';
+  try {
+    const {data:userData,error:authErr} = await sb.auth.getUser();
+    if(authErr || !userData?.user) throw new Error('Entre novamente como administrador para apagar os canais.');
+
+    const {data:admin,error:adminErr} = await sb.from('administradores')
+      .select('id,ativo').eq('id',userData.user.id).maybeSingle();
+    if(adminErr) throw new Error('Não foi possível validar o administrador: '+adminErr.message);
+    if(!admin || admin.ativo !== true) throw new Error('Somente o administrador ativo pode apagar todos os canais.');
+
+    const {error} = await sb.from('m3u_canais').delete().not('id','is',null);
+    if(error) throw new Error('O Supabase não permitiu apagar os canais: '+error.message);
+
+    canais = [];
+    localStorage.removeItem(chave);
+    $('busca').value = '';
+    $('filtroCategoria').value = '';
+    renderizar();
+    $('storageStatus').textContent = 'NUVEM CONECTADA';
+    $('importProgress').style.display = 'block';
+    $('importProgress').textContent = 'Lista antiga apagada da nuvem e deste navegador. Agora importe a nova lista M3U.';
+    alert('Todos os canais antigos foram apagados. Agora clique em IMPORTAR LISTA M3U e selecione a lista nova que você baixou.');
+  } catch(e) {
+    alert(e.message || 'Não foi possível apagar os canais. Nenhum dado local foi removido.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'APAGAR TODOS OS CANAIS';
+  }
+}
+
+function excluir(i){
+  if(!Number.isInteger(i)||i<0||i>=canais.length)return;
+  if(confirm('Deseja excluir o canal "'+canais[i].nome+'"?')){const removido=canais[i];canais.splice(i,1);salvar().then(async()=>{if(removido.id){const {error}=await sb.from('m3u_canais').delete().eq('id',removido.id);if(error)alert('Não foi possível excluir o canal da nuvem: '+error.message);}});}
+}
+function criarCelula(texto,classe){
+  const td=document.createElement('td'); td.textContent=texto;
+  if(classe)td.className=classe; return td;
+}
+function renderizar(){
+  const termo=$('busca').value.trim().toLocaleLowerCase('pt-BR');
+  const categoriaSelecionada=$('filtroCategoria').value;
+  const categorias=[...new Set(canais.map(c=>c.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $('total').textContent=canais.length;
+  $('categorias').textContent=categorias.length;
+  const filtroAtual=$('filtroCategoria').value;
+  $('categorias-lista').replaceChildren();
+  $('filtroCategoria').replaceChildren(new Option('Todas as categorias',''));
+  categorias.forEach(cat=>{
+    $('categorias-lista').appendChild(new Option(cat,cat));
+    $('filtroCategoria').appendChild(new Option(cat,cat));
+  });
+  $('filtroCategoria').value=categorias.includes(filtroAtual)?filtroAtual:'';
+  const filtrados=canais.map((c,i)=>({...c,indice:i})).filter(c=>
+    (c.nome+' '+c.categoria).toLocaleLowerCase('pt-BR').includes(termo)&&
+    (!categoriaSelecionada||c.categoria===categoriaSelecionada)
+  );
+  const tbody=$('lista'); tbody.replaceChildren();
+  filtrados.forEach(c=>{
+    const tr=document.createElement('tr');
+    const tdCanal=document.createElement('td');
+    const wrap=document.createElement('div');wrap.className='channel';
+    if(c.logo&&urlValida(c.logo)){
+      const img=document.createElement('img');img.src=c.logo;img.alt='';img.loading='lazy';
+      img.onerror=()=>{img.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder',textContent:'TV'}));};
+      wrap.appendChild(img);
+    }else{
+      const ph=document.createElement('span');ph.className='placeholder';ph.textContent='TV';wrap.appendChild(ph);
+    }
+    const nome=document.createElement('strong');nome.textContent=c.nome;wrap.appendChild(nome);
+    tdCanal.appendChild(wrap);tr.appendChild(tdCanal);
+    const tdCat=criarCelula('');const pill=document.createElement('span');pill.className='pill';pill.textContent=c.categoria;tdCat.appendChild(pill);tr.appendChild(tdCat);
+    const tdUrl=criarCelula(c.url,'url');tdUrl.title=c.url;tr.appendChild(tdUrl);
+    const tdAcao=document.createElement('td');const btn=document.createElement('button');btn.className='danger';btn.type='button';btn.textContent='Excluir';btn.addEventListener('click',()=>excluir(c.indice));tdAcao.appendChild(btn);tr.appendChild(tdAcao);
+    tbody.appendChild(tr);
+  });
+  $('vazio').style.display=filtrados.length?'none':'block';
+  if(canais.length===0)$('vazio').textContent='Nenhum canal cadastrado ainda.';
+  else if(filtrados.length===0)$('vazio').textContent='Nenhum canal encontrado com esse filtro.';
+}
+function atributoM3U(s){return String(s||'').replace(/[\r\n"]/g,ch=>ch==='"'?"'":' ');}
+function exportar(){
+  let conteudo='#EXTM3U\n';
+  canais.forEach(c=>{
+    const logo=c.logo&&urlValida(c.logo)?' tvg-logo="'+atributoM3U(c.logo)+'"':'';
+    conteudo+='#EXTINF:-1 tvg-name="'+atributoM3U(c.nome)+'" group-title="'+atributoM3U(c.categoria)+'"'+logo+','+atributoM3U(c.nome)+'\n'+c.url+'\n';
+  });
+  const blob=new Blob([conteudo],{type:'audio/x-mpegurl;charset=utf-8'});
+  const link=document.createElement('a'),obj=URL.createObjectURL(blob);
+  link.href=obj;link.download='bimbo_tv_lista.m3u';document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(obj),1000);
+}
+function analisarCSV(texto){
+  const linhas=[];let linha=[],campo='',dentro=false;
+  for(let i=0;i<texto.length;i++){
+    const ch=texto[i],prox=texto[i+1];
+    if(ch==='"'&&dentro&&prox==='"'){campo+='"';i++;}
+    else if(ch==='"'){dentro=!dentro;}
+    else if(ch===','&&!dentro){linha.push(campo);campo='';}
+    else if((ch==='\n'||ch==='\r')&&!dentro){
+      if(ch==='\r'&&prox==='\n')i++;
+      linha.push(campo);if(linha.some(v=>v.trim()))linhas.push(linha);
+      linha=[];campo='';
+    }else campo+=ch;
+  }
+  linha.push(campo);if(linha.some(v=>v.trim()))linhas.push(linha);
+  return linhas;
+}
+async function importarCSV(event){
+  const arquivo=event.target.files&&event.target.files[0];if(!arquivo)return;
+  const leitor=new FileReader();
+  leitor.onload=async()=>{
+    try{
+      const linhas=analisarCSV(String(leitor.result||'').replace(/^\uFEFF/,''));
+      if(linhas.length<2){alert('O CSV não contém linhas de canais.');return;}
+      const cab=linhas[0].map(v=>v.trim().toLowerCase());
+      const idx=(nomes,padrao)=>{const n=cab.findIndex(v=>nomes.includes(v));return n<0?padrao:n;};
+      const iNome=idx(['nome','canal','name'],0),iCat=idx(['categoria','category','grupo'],1),iUrl=idx(['url','endereco','endereço','link'],2),iLogo=idx(['logo','tvg-logo'],3);
+      let adicionados=0,ignorados=0;
+      linhas.slice(1).forEach(p=>{
+        const nome=(p[iNome]||'').trim(),categoria=(p[iCat]||'').trim(),url=(p[iUrl]||'').trim(),logo=(p[iLogo]||'').trim();
+        if(!nome||!categoria||!urlValida(url)||(logo&&!urlValida(logo))){ignorados++;return;}
+        if(canais.some(c=>c.nome.toLowerCase()===nome.toLowerCase()&&c.url===url)){ignorados++;return;}
+        canais.push({id:crypto.randomUUID(),nome,categoria,url,logo});adicionados++;
+      });
+      await salvar();alert(adicionados+' canal(is) importado(s). '+ignorados+' linha(s) ignorada(s).');
+    }catch(e){alert('Não foi possível interpretar esse CSV. Confira o formato do arquivo.');}
+    finally{event.target.value='';}
+  };
+  leitor.onerror=()=>{alert('Erro ao ler o arquivo CSV.');event.target.value='';};
+  leitor.readAsText(arquivo,'UTF-8');
+}
+async function importarM3U(event){
+  const arquivo=event.target.files&&event.target.files[0];if(!arquivo)return;
+  const status=$('importProgress');status.style.display='block';
+  const botao=$('btnImportarM3U');botao.disabled=true;
+  try{
+    status.textContent='Lendo a lista M3U…';
+    const texto=await arquivo.text();
+    const linhas=texto.replace(/^\uFEFF/,'').split(/\r?\n/);
+    const registros=[];let meta=null;const vistos=new Set(canais.map(c=>c.url));
+    for(let i=0;i<linhas.length;i++){
+      const linha=linhas[i].trim();if(!linha)continue;
+      if(linha.startsWith('#EXTINF:')){
+        const virgula=linha.lastIndexOf(',');
+        const cab=virgula>=0?linha.slice(0,virgula):linha;
+        const nome=(virgula>=0?linha.slice(virgula+1):'').trim();
+        const attr=(key)=>{const re=new RegExp('(?:^|\\s)'+key+'="([^"]*)"','i');const m=cab.match(re);return m?m[1].trim():'';};
+        meta={nome:attr('tvg-name')||nome,categoria:attr('group-title')||'Sem categoria',logo:attr('tvg-logo')};
+      }else if(!linha.startsWith('#')&&meta){
+        const url=linha;
+        if(meta.nome&&urlValida(url)&&!vistos.has(url)){
+          vistos.add(url);registros.push({nome:meta.nome.slice(0,120),categoria:(meta.categoria||'Sem categoria').slice(0,80),url,logo:urlValida(meta.logo)?meta.logo:null});
+        }
+        meta=null;
+      }
+    }
+    if(!registros.length)throw new Error('Nenhuma entrada válida foi encontrada no arquivo M3U.');
+    const lote=500,total=registros.length;let enviados=0;
+    for(let i=0;i<total;i+=lote){
+      const parte=registros.slice(i,i+lote);
+      const {error}=await sb.from('m3u_canais').insert(parte);
+      if(error)throw new Error('Falha no lote '+(Math.floor(i/lote)+1)+': '+error.message+' ('+enviados+' de '+total+' já enviados).');
+      enviados+=parte.length;
+      status.textContent='Importando para a nuvem: '+enviados.toLocaleString('pt-BR')+' de '+total.toLocaleString('pt-BR')+' registros ('+Math.round(enviados/total*100)+'%). Não feche esta página.';
+    }
+    status.textContent='Importação enviada. Atualizando a lista da nuvem…';
+    await carregarCanaisNuvem();
+    status.textContent='Importação concluída! '+enviados.toLocaleString('pt-BR')+' canais enviados e sincronizados com o Supabase.';
+    $('storageStatus').textContent='NUVEM CONECTADA';
+    alert('Importação concluída: '+enviados.toLocaleString('pt-BR')+' canais enviados e sincronizados com o Supabase.');
+  }catch(err){status.textContent='Importação interrompida: '+(err.message||err);alert(status.textContent);}
+  finally{botao.disabled=false;event.target.value='';}
+}
+$('formCanal').addEventListener('submit',adicionar);
+$('busca').addEventListener('input',renderizar);
+$('filtroCategoria').addEventListener('change',renderizar);
+$('btnExportar').addEventListener('click',exportar);
+$('btnImportar').addEventListener('click',()=>$('arquivoCSV').click());
+$('btnImportarM3U').addEventListener('click',()=>$('arquivoM3U').click());
+$('btnLimparTodos').addEventListener('click',apagarTodosOsCanais);
+$('arquivoM3U').addEventListener('change',importarM3U);
+// M3U público: fica somente na memória desta sessão; o arquivo e a URL da lista não são exibidos na interface.
+let publicChannels=[];
+const publicFile=$('publicM3UFile'), publicStatus=$('playlistLoadStatus'), player=$('bimboPlayer'), video=$('bimboVideo');
+function parseAndLoadM3U(raw){
+  const parsed=[];let meta=null;
+  for(const line0 of String(raw||'').replace(/^\uFEFF/,'').split(/\r?\n/)){
+    const line=line0.trim();if(!line)continue;
+    if(line.startsWith('#EXTINF:')){
+      const comma=line.lastIndexOf(',');const head=comma>=0?line.slice(0,comma):line;
+      const name=comma>=0?line.slice(comma+1).trim():'';
+      const attr=k=>{const m=head.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'));return m?m[1]:'';};
+      meta={name:attr('tvg-name')||name,group:attr('group-title')||'Canais',logo:attr('tvg-logo')};
+    }else if(!line.startsWith('#')&&meta){
+      try{const u=new URL(line);if(['http:','https:'].includes(u.protocol)&&meta.name)parsed.push({name:meta.name,url:line,group:meta.group,logo:meta.logo});}catch(_){}
+      meta=null;
+    }
+  }
+  if(!parsed.length)throw new Error('Não encontrei canais válidos nessa lista M3U.');
+  publicChannels=parsed;renderPublicChannels();
+  publicStatus.textContent='LISTA CARREGADA • '+parsed.length.toLocaleString('pt-BR')+' canais disponíveis';
+  $('playerHint').textContent='Lista carregada. Escolha um canal abaixo.';
+  $('playlistCount').textContent=parsed.length.toLocaleString('pt-BR')+' canais';
+  $('playlistLoader').classList.add('playlist-loaded');
+  $('chooseM3U').textContent='TROCAR ARQUIVO';$('editM3UUrl').hidden=false;
+  $('loadM3UUrl').textContent='ATUALIZAR LINK';$('publicM3UUrl').readOnly=false;
+}
+$('chooseM3U').addEventListener('click',()=>publicFile.click());
+$('editM3UUrl').addEventListener('click',()=>{$('playlistLoader').classList.toggle('is-editing');if($('playlistLoader').classList.contains('is-editing'))$('publicM3UUrl').focus();});
+publicFile.addEventListener('change',async()=>{
+  const file=publicFile.files&&publicFile.files[0];if(!file)return;
+  publicStatus.textContent='Lendo arquivo M3U…';
+  try{parseAndLoadM3U(await file.text());}
+  catch(err){publicStatus.textContent='Falha ao carregar';alert(err.message||'Não foi possível ler a lista M3U.');}
+  finally{publicFile.value='';}
+});
+$('loadM3UText').addEventListener('click',()=>{
+  const raw=$('publicM3UText').value.trim();
+  if(!raw){$('publicM3UText').focus();publicStatus.textContent='Cole o conteúdo da lista M3U no campo acima.';return;}
+  try{parseAndLoadM3U(raw);publicStatus.textContent+=' • Conteúdo carregado nesta sessão.';}
+  catch(err){publicStatus.textContent='Falha ao interpretar o texto M3U.';alert(err.message||'Texto M3U inválido. Confira se começa com #EXTM3U e contém os endereços dos canais.');}
+});
+$('closeM3ULoader').addEventListener('click',()=>$('playlistLoader').classList.remove('bimbo-loader-open'));
+$('loadM3UUrl').addEventListener('click',async()=>{
+  const field=$('publicM3UUrl');const url=field.value.trim();
+  if(!url){field.focus();publicStatus.textContent='Cole o link M3U para carregar.';return;}
+  let parsedUrl;try{parsedUrl=new URL(url);}catch(_){publicStatus.textContent='Link inválido.';field.focus();return;}
+  if(!['http:','https:'].includes(parsedUrl.protocol)){publicStatus.textContent='Use um link HTTP ou HTTPS.';return;}
+  publicStatus.textContent='Baixando lista M3U…';
+  $('loadM3UUrl').disabled=true;
+  try{
+    const response=await fetch(parsedUrl.href,{method:'GET',mode:'cors',cache:'no-store'});
+    if(!response.ok)throw new Error('O servidor da lista respondeu HTTP '+response.status+'.');
+    const raw=await response.text();
+    if(!raw.trim().startsWith('#EXTM3U'))throw new Error('O endereço não retornou um arquivo M3U válido.');
+    parseAndLoadM3U(raw);
+  }catch(err){
+    publicStatus.textContent='Não foi possível acessar o link.';
+    alert((err.message||'Falha ao baixar a lista.')+' Verifique o link e se o servidor permite acesso CORS ao BIMBO TV.');
+  }finally{$('loadM3UUrl').disabled=false;}
+});
+function renderPublicChannels(){
+  const list=$('publicChannelList'),select=$('publicChannelCategory');if(!list)return;
+  const selected=select?.value||'';const groups=[...new Set(publicChannels.map(c=>c.group||'Canais'))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  if(select){const keep=selected;select.replaceChildren(new Option('Todas as categorias',''));groups.forEach(g=>select.add(new Option(g,g)));select.value=groups.includes(keep)?keep:'';}
+  list.replaceChildren();publicChannels.forEach((c,i)=>{if(selected&&(c.group||'Canais')!==selected)return;const b=document.createElement('button');b.type='button';b.className='public-channel';b.textContent=c.name;b.title=c.name;b.addEventListener('click',()=>playPublicChannel(i));list.appendChild(b);});
+  if(!list.childElementCount){const empty=document.createElement('p');empty.className='smallmuted';empty.textContent='Nenhum canal nesta categoria.';list.appendChild(empty);}
+}
+$('publicChannelCategory')?.addEventListener('change',renderPublicChannels);
+let publicHls=null;
+async function playPublicChannel(index){
+ const c=publicChannels[index];if(!c){$('playerHint').textContent='Carregue uma lista M3U e escolha um canal.';return;}
+ if(publicHls){try{publicHls.destroy();}catch(_){}publicHls=null;}
+ video.pause();video.removeAttribute('src');video.load();
+ $('playerEmpty').style.display='none';$('playingTitle').textContent=c.name;$('playerHint').textContent='Conectando: '+c.name;
+ document.querySelectorAll('.public-channel').forEach((b)=>b.classList.remove('active'));
+ const selected=[...document.querySelectorAll('.public-channel')].find(b=>b.textContent===c.name);if(selected)selected.classList.add('active');
+ try{
+  if(/\.m3u8(?:$|[?#])/i.test(c.url)&&window.Hls&&Hls.isSupported()){
+   publicHls=new Hls({enableWorker:true,lowLatencyMode:true});
+   publicHls.on(Hls.Events.ERROR,(_event,data)=>{if(data?.fatal){$('playerHint').textContent='Falha no streaming: '+(data.details||data.type||'erro HLS');}});
+   publicHls.loadSource(c.url);publicHls.attachMedia(video);
+   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Tempo esgotado ao carregar o canal.')),20000);publicHls.once(Hls.Events.MANIFEST_PARSED,()=>{clearTimeout(timer);resolve();});publicHls.once(Hls.Events.ERROR,(_e,d)=>{if(d?.fatal){clearTimeout(timer);reject(new Error(d.details||'Falha ao abrir transmissão HLS.'));}});});
+  }else{
+   video.src=c.url;video.load();
+   if(/\.m3u8(?:$|[?#])/i.test(c.url)&&video.canPlayType('application/vnd.apple.mpegurl')){}
+  }
+  await video.play();$('playerHint').textContent='Reproduzindo: '+c.name;
+ }catch(err){
+  $('playerHint').textContent='Não foi possível reproduzir: '+(err.message||'verifique a transmissão');
+  $('playerEmpty').style.display='flex';
+  console.warn('[BIMBO TV PLAY]',c.name,c.url,err);
+ }
+}
+function playFirstPublicChannel(){if(!publicChannels.length){$('playlistLoader').classList.add('bimbo-loader-open');$('publicM3UText')?.focus();$('playerHint').textContent='Carregue sua lista M3U para começar.';return;}playPublicChannel(0);}
+$('playerEmpty')?.addEventListener('click',playFirstPublicChannel);
+video.addEventListener('error',()=>{const e=video.error;$('playerHint').textContent='Erro de mídia '+(e?.code||'')+'. O canal pode estar offline, bloqueado por CORS ou em formato incompatível.';});
+
+function togglePlayerSize(){player.classList.toggle('expanded');$('playerExpand').textContent=player.classList.contains('expanded')?'⊗':'⛶';}
+$('playerExpand').addEventListener('click',ev=>{ev.stopPropagation();togglePlayerSize();});
+player.addEventListener('click',ev=>{if(ev.target===video||ev.target.closest('button')||ev.target.closest('#playerEmpty'))return;togglePlayerSize();});
+video.addEventListener('click',togglePlayerSize);
+player.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();togglePlayerSize();}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&player.classList.contains('expanded')){player.classList.remove('expanded');$('playerExpand').textContent='⛶';}});
+$('arquivoCSV').addEventListener('change',importarCSV);
+renderizar();
+</script>
+<script id="bimbo-interface-controls-v2">
+(()=>{
+ const ready=()=>{
+  const nav=document.getElementById('bimboBottomNav'); if(!nav)return;
+  const loader=document.getElementById('playlistLoader'); if(loader){document.body.appendChild(loader);}
+  const login=document.getElementById('openLoginBtn'); const profile=document.getElementById('bimboProfileOpen');
+  if(login&&profile)profile.addEventListener('click',()=>login.click());
+  const admin=document.getElementById('openPrivateAdmin'); const adminBtn=document.getElementById('bimboAdminOpen');
+  if(admin&&adminBtn)adminBtn.addEventListener('click',()=>admin.click());
+  const m3u=document.getElementById('bimboM3UOpen');
+  if(m3u)m3u.addEventListener('click',()=>{if(!loader)return;loader.classList.toggle('bimbo-loader-open');const choose=document.getElementById('chooseM3U');if(loader.classList.contains('bimbo-loader-open')&&choose)choose.focus();});
+  const clientExit=document.getElementById('clientLogoutQuick');if(clientExit)clientExit.addEventListener('click',()=>document.getElementById('logoutBtn')?.click());
+  const exit=document.getElementById('bimboExit'); if(exit)exit.addEventListener('click',()=>{const logout=document.getElementById('logoutBtn');if(logout)logout.click();else{const gate=document.getElementById('authGate');if(gate)gate.scrollIntoView({behavior:'smooth'});}});
+ }; if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+})();
+</script>
+
+
+<script id="bimbo-interface-exata-actions">
+(()=>{const root=document.querySelector('.bimbo-exact-interface');if(!root)return;const click=id=>{const el=document.getElementById(id);if(el)el.click()};root.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;switch(b.dataset.action){case'watch':case'live':document.getElementById('btvInicio')?.scrollIntoView({behavior:'smooth'});break;case'24h':case'movies':case'series':document.getElementById('publicChannels')?.scrollIntoView({behavior:'smooth'});break;case'admin-toggle':break;case'admin':click('openPrivateAdmin');break;case'profile':case'login':click('openLoginBtn');break;case'favorites':document.getElementById('btvLista')?.scrollIntoView({behavior:'smooth'});break;case'history':document.getElementById('btvCategorias')?.scrollIntoView({behavior:'smooth'});break;case'exit':click('logoutBtn');break;}});})();
+</script>
+
+<style id="bimbo-install-help-style">
+#bimboInstallHelp[hidden]{display:none!important}#bimboInstallHelp{position:fixed;inset:0;z-index:999999;background:#010817eF;display:grid;place-items:center;padding:18px;font-family:Arial,sans-serif;color:#fff}
+#bimboInstallHelp .install-card{width:min(560px,100%);background:linear-gradient(145deg,#071b3b,#020817);border:2px solid #078cff;border-radius:20px;box-shadow:0 0 30px #078cff66;padding:24px;max-height:90vh;overflow:auto}
+#bimboInstallHelp h2{margin:0 0 12px;color:#55dfff;font-size:clamp(21px,4vw,30px)}#bimboInstallHelp p,#bimboInstallHelp li{line-height:1.5;font-size:16px}#bimboInstallHelp .install-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#bimboInstallHelp button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;background:#00df75;color:#041526}#bimboInstallHelp button.secondary{background:#12345b;color:#fff;border:1px solid #258cff}
+</style>
+<div id="bimboInstallHelp" hidden role="dialog" aria-modal="true" aria-labelledby="bimboInstallTitle">
+ <section class="install-card">
+  <h2 id="bimboInstallTitle">INSTALAR BIMBO TV</h2>
+  <p id="bimboInstallMessage">Escolha a forma de instalar disponível neste aparelho.</p>
+  <ul id="bimboInstallSteps"><li>Se aparecer a opção de instalação do navegador, confirme para adicionar a BIMBO TV à tela inicial.</li><li>Em televisões sem suporte a aplicativos web instaláveis, use a BIMBO TV pelo navegador da TV.</li></ul>
+  <p><strong>Importante:</strong> o instalador APK para TV Box/Android TV ainda precisa ser gerado e publicado. Não há um arquivo APK disponível neste pacote.</p>
+  <div class="install-actions"><button type="button" id="bimboInstallTry">TENTAR INSTALAR</button><button type="button" class="secondary" id="bimboInstallClose">FECHAR</button></div>
+ </section>
+</div>
+<script id="bimbo-tv-pwa-download">
+(()=>{
+ let installPrompt=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+ const root=document.querySelector('.bimbo-exact-interface');
+ const modal=document.getElementById('bimboInstallHelp');
+ const close=()=>{if(modal)modal.hidden=true;};
+ const show=()=>{if(!modal)return;modal.hidden=false;document.getElementById('bimboInstallClose')?.focus();};
+ const attemptInstall=async()=>{
+  if(installPrompt){
+   const promptEvent=installPrompt;installPrompt=null;
+   try{await promptEvent.prompt();const result=await promptEvent.userChoice;if(result?.outcome==='accepted')close();else show();}
+   catch(err){show();}
+   return;
+  }
+  if(window.matchMedia?.('(display-mode: standalone)').matches){
+   const msg=document.getElementById('bimboInstallMessage');if(msg)msg.textContent='A BIMBO TV já está instalada neste aparelho.';
+   show();return;
+  }
+  show();
+ };
+ if(root)root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action="download"]');if(!b)return;
+  e.preventDefault();e.stopPropagation();attemptInstall();
+ });
+ document.getElementById('bimboInstallTry')?.addEventListener('click',attemptInstall);
+ document.getElementById('bimboInstallClose')?.addEventListener('click',close);
+ modal?.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&!modal.hidden)close();});
+})();
+</script>
+
+
+<div id="bimboM3UPrivateOwnerModal" hidden role="dialog" aria-modal="true" aria-labelledby="bimboM3UPrivateOwnerTitle">
+ <section class="owner-m3u-card">
+  <h2 id="bimboM3UPrivateOwnerTitle">🔗 MINHA LISTA M3U PRIVADA</h2>
+  <p>Área exclusiva do proprietário. Sua lista particular fica vinculada à sua conta e alimenta o player da sua TV. Os clientes recebem somente as listas vinculadas aos próprios cadastros.</p>
+  <div class="owner-m3u-import"><label for="bimboOwnerFile">Importar arquivo M3U/M3U8</label><input id="bimboOwnerFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"><small>Ou cole o conteúdo da lista no campo abaixo.</small></div>
+  <textarea id="bimboM3UPrivateOwnerText" spellcheck="false" placeholder="#EXTM3U&#10;#EXTINF:-1 group-title=&quot;Canais&quot;,Nome do canal&#10;https://endereco-autorizado-do-stream.m3u8"></textarea>
+  <div class="owner-m3u-actions">
+   <button type="button" id="bimboM3UPrivateOwnerSave">💾 SALVAR NA NUVEM</button>
+   <button type="button" id="bimboM3UPrivateOwnerCopy">📋 COPIAR LISTA</button>
+   <button type="button" class="secondary" id="bimboM3UPrivateOwnerClose">FECHAR</button>
+  </div>
+  <small id="bimboM3UPrivateOwnerStatus" role="status" aria-live="polite"></small>
+ </section>
+</div>
+
+<script id="bimbo-owner-private-m3u">
+(()=>{
+ const mascot=document.querySelector('.bimbo-hero-mascot'),modal=document.getElementById('bimboM3UPrivateOwnerModal');
+ if(!modal)return;
+ const field=document.getElementById('bimboM3UPrivateOwnerText'),status=document.getElementById('bimboM3UPrivateOwnerStatus'),save=document.getElementById('bimboM3UPrivateOwnerSave'),file=document.getElementById('bimboOwnerFile');
+ const setStatus=s=>{status.textContent=s;};
+ const close=()=>{modal.hidden=true;};
+ function toM3U(items){let out='#EXTM3U';for(const c of items||[]){const name=String(c.nome||'Canal').replace(/[\r\n,]/g,' ').trim(),cat=String(c.categoria||'Geral').replace(/[\r\n"]/g,' ').trim(),logo=c.logo?' tvg-logo="'+String(c.logo).replace(/[\r\n"]/g,'')+'"':'';out+='\n#EXTINF:-1 group-title="'+cat+'"'+logo+','+name+'\n'+c.url;}return out+'\n';}
+ function parseM3U(raw){const lines=String(raw||'').replace(/^\uFEFF/,'').split(/\r?\n/),rows=[];let meta=null;for(const line0 of lines){const line=line0.trim();if(!line)continue;if(line.startsWith('#EXTINF:')){meta=line;continue;}if(line.startsWith('#'))continue;if(!/^https?:\/\//i.test(line))continue;const comma=meta?meta.lastIndexOf(','):-1,name=(comma>=0?meta.slice(comma+1).trim():'Canal '+(rows.length+1))||('Canal '+(rows.length+1)),group=meta?.match(/group-title="([^"]*)"/i),logo=meta?.match(/tvg-logo="([^"]*)"/i);rows.push({nome:name.slice(0,120),categoria:(group?.[1]||'Geral').slice(0,80),url:line,logo:logo?.[1]||null});meta=null;}if(!rows.length)throw new Error('Não encontrei canais válidos na lista.');if(rows.length>10000)throw new Error('O limite é de 10.000 canais.');return rows;}
+ async function invoke(action,extra={}){const {data,error}=await sb.functions.invoke('listas-admin',{body:{action,...extra}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||'O Supabase não confirmou a operação.');return data;}
+ async function abrir(){try{const {data:{session}}=await sb.auth.getSession();if(!session){setStatus('Faça login com sua conta de proprietário para abrir a lista privada.');if(typeof showLogin==='function')showLogin();return;}setStatus('Verificando acesso de administrador…');const result=await invoke('list_admin_private');field.value=toM3U(result.items||[]);modal.hidden=false;setStatus((result.items||[]).length+' canal(is) carregado(s) da sua lista privada.');field.focus();}catch(e){modal.hidden=true;alert(e.message||'Acesso administrativo não autorizado.');}}
+ window.openOwnerPrivateM3U=abrir;
+ document.getElementById('openOwnerPrivateM3UFromAdmin')?.addEventListener('click',abrir);
+ // O mascote não concede acesso ao painel. Somente o formulário administrativo autenticado pode fazê-lo.
+ if(mascot){mascot.removeAttribute('role');mascot.removeAttribute('tabindex');mascot.removeAttribute('title');mascot.style.cursor='default';}
+// Login administrativo separado: o logo abre/fecha somente esta janela.
+// O modal fica no fim do HTML; aguardar DOMContentLoaded evita tentar encontrá-lo antes de existir.
+document.addEventListener('DOMContentLoaded',function configurarLoginAdminPeloLogo(){
+ const gate=document.getElementById('adminLoginGate');
+ const form=document.getElementById('adminLoginForm');
+ const close=document.getElementById('closeAdminLogin');
+ const msg=document.getElementById('adminLoginMsg');
+ const logo=document.querySelector('.hs-logo-admin');
+ if(!gate||!form||!logo)return;
+ const abrir=()=>{gate.classList.add('open');gate.setAttribute('aria-hidden','false');msg.textContent='';document.getElementById('adminLoginUser').focus();};
+ const fechar=()=>{gate.classList.remove('open');gate.setAttribute('aria-hidden','true');};
+ // Sempre exigir usuário e senha no logo, inclusive se houver sessão antiga salva no navegador.
+ // O painel só é aberto depois que a Edge Function admin-login autenticar a senha e confirmar o proprietário.
+ logo.addEventListener('click',()=>{
+   if(gate.classList.contains('open')){fechar();return;}
+   abrir();
+ });
+ close.addEventListener('click',fechar);
+ gate.addEventListener('click',e=>{if(e.target===gate)fechar();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gate.classList.contains('open'))fechar();});
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();const btn=document.getElementById('adminLoginSubmit');btn.disabled=true;btn.textContent='VALIDANDO ACESSO…';msg.textContent='Conferindo credenciais administrativas…';
+   try{
+     const username=document.getElementById('adminLoginUser').value.trim();
+     const password=document.getElementById('adminLoginPassword').value;
+     if(username.toLowerCase()!=='bimbo320@')throw new Error('Use o usuário administrativo autorizado.');
+     const result=await sb.functions.invoke('admin-login',{body:{username,password}});
+     if(result.error)throw new Error('A função admin-login não respondeu. Verifique o deploy no Supabase.');
+     if(!result.data?.session)throw new Error(result.data?.error||'Usuário ou senha inválidos, ou administrador não autorizado.');
+     const sessionResult=await sb.auth.setSession({access_token:result.data.session.access_token,refresh_token:result.data.session.refresh_token});
+     if(sessionResult.error)throw sessionResult.error;
+     const user=sessionResult.data?.user||sessionResult.data?.session?.user;
+     if(!user)throw new Error('A sessão foi criada, mas não retornou o usuário.');
+     await enterSession(user);
+     const {data:verifiedAdmin,error:verifyError}=await sb.from('administradores').select('id,ativo').eq('id',user.id).maybeSingle();
+     if(verifyError)throw verifyError;
+     if(!verifiedAdmin||verifiedAdmin.ativo!==true)throw new Error('Esta conta não tem autorização administrativa ativa.');
+     fechar();document.getElementById('adminLoginPassword').value='';toggleAdminPanel(true);msg.textContent='';
+   }catch(err){msg.textContent=err.message||'Não foi possível entrar no painel.';try{await sb.auth.signOut();}catch(_){}}
+   finally{btn.disabled=false;btn.textContent='ENTRAR NO PAINEL';}
+ });
+});
+ file?.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{field.value=await f.text();const n=parseM3U(field.value).length;setStatus('Arquivo carregado: '+f.name+' • '+n+' canais. Clique em SALVAR NA NUVEM para gravar.');}catch(e){setStatus('Arquivo inválido: '+e.message);}finally{file.value='';}});
+ save.addEventListener('click',async()=>{save.disabled=true;try{setStatus('Validando e salvando a lista privada…');const items=parseM3U(field.value),result=await invoke('replace_admin_private',{items});setStatus('Lista privada salva! '+result.count+' canal(is).');
+      const m3u=['#EXTM3U'];
+      for(const c of items){const nm=String(c.nome||'Canal').replace(/[\\r\\n,]/g,' '),cat=String(c.categoria||'Geral').replace(/[\\r\\n"]/g,' '),logo=c.logo?' tvg-logo="'+String(c.logo).replace(/[\\r\\n"]/g,'')+'"':'';m3u.push('#EXTINF:-1 group-title="'+cat+'"'+logo+','+nm,String(c.url||''));}
+      parseAndLoadM3U(m3u.join('\n'));
+      setStatus('Lista privada salva e carregada no player! '+result.count+' canal(is). Toque em um canal para assistir.');}catch(e){setStatus('Falha ao salvar: '+(e.message||e));}finally{save.disabled=false;}});
+ document.getElementById('bimboM3UPrivateOwnerCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(field.value);setStatus('Lista copiada.');}catch(_){field.focus();field.select();setStatus('Selecione e copie com Ctrl+C.');}});
+ document.getElementById('bimboM3UPrivateOwnerClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+})();
+</script>
+
+
+
+<style id="bimbo-tv-admin-background-replacement">
+/* Substituição solicitada: a arte enviada passa a ser a interface visual do painel ADM. */
+#sessionBar{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#sessionBar #adminOpenBtn,#sessionBar #logoutBtn{display:none!important}
+#adminArea{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
+  width:min(100%,1600px)!important;max-width:1600px!important;min-height:100vh!important;
+  margin:0 auto!important;padding:clamp(18px,3vw,42px)!important;
+  background-color:#02072c!important;
+  background-image:url('./assets/bimbo-tv-admin-header.png')!important;
+  background-position:center top!important;background-repeat:no-repeat!important;
+  background-size:100% auto!important;border:0!important;border-radius:0!important;
+  overflow:visible!important;color:#f5f8ff!important;
+}
+#adminArea::before{content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(180deg,rgba(1,5,35,.08) 0%,rgba(1,5,35,.22) 26%,rgba(1,5,35,.78) 58%,rgba(1,5,35,.96) 100%);
+  pointer-events:none}
+#adminArea>*{position:relative;z-index:1}
+#adminArea>p:first-child{display:flex;justify-content:flex-end;margin:clamp(205px,16vw,270px) 0 14px!important}
+#adminArea>p:first-child button{background:linear-gradient(110deg,#007bff,#00d9ff)!important;color:#00102b!important;border:1px solid #7deaff!important;border-radius:12px!important;font-weight:900!important;box-shadow:0 0 20px #00aaff66}
+#adminArea>.smallmuted{color:#d5e8ff!important;text-shadow:0 2px 5px #000}
+#adminArea .hero{background:linear-gradient(100deg,rgba(0,28,87,.88),rgba(2,8,42,.72))!important;border:1px solid #18aaff!important;border-radius:16px!important;padding:18px 22px!important;box-shadow:0 0 24px #007dff38!important;backdrop-filter:blur(7px)}
+#adminArea .hero h2{color:#fff!important;letter-spacing:.04em;text-shadow:0 0 16px #008cff}
+#adminArea .hero h2 span{color:#41dfff!important}
+#adminArea .stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:14px 0 18px!important}
+#adminArea .stat,#adminArea .panel{background:linear-gradient(145deg,rgba(4,25,75,.94),rgba(2,8,38,.94))!important;border:1px solid #168de9!important;border-radius:15px!important;box-shadow:0 8px 26px #0008,0 0 14px #087dff22!important;backdrop-filter:blur(8px)}
+#adminArea .stat{padding:18px!important;min-height:86px}
+#adminArea .stat span{color:#9edcff!important;font-weight:800;letter-spacing:.06em}
+#adminArea .stat strong{color:#fff!important;text-shadow:0 0 12px #008cff}
+#adminArea .panel{padding:18px!important;margin:0 0 16px!important}
+#adminArea .panel h3,#adminArea h3{color:#fff!important}
+#adminArea .accent{color:#48dfff!important}
+#adminArea label,#adminArea .smallmuted,#adminArea p{color:#d5e5ff}
+#adminArea input,#adminArea select,#adminArea textarea{background:rgba(1,10,38,.95)!important;color:#fff!important;border-color:#237dcc!important}
+#adminArea table{color:#f4f8ff!important}
+#adminArea th{color:#7fe4ff!important}
+#adminArea td{color:#e7f2ff!important}
+#adminArea .table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+ #adminArea{padding:12px!important;background-size:auto 210px!important}
+ #adminArea>p:first-child{margin-top:165px!important}
+ #adminArea .stats{grid-template-columns:1fr!important}
+ #adminArea .panel{padding:13px!important}
+}
+</style>
+
+<script id="bimbo-tv-playback-guard">
+/* Mantém a tela ativa apenas durante a reprodução do BIMBO TV. */
+(() => {
+  const video = document.getElementById('bimboVideo');
+  if (!video || window.__bimboPlaybackGuardInstalled) return;
+  window.__bimboPlaybackGuardInstalled = true;
+  let wakeLock = null;
+  async function keepAwake() {
+    if (document.visibilityState !== 'visible' || video.paused || video.ended) return;
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      }
+    } catch (error) { console.warn('[BIMBO TV] Screen Wake Lock indisponível:', error); }
+  }
+  async function releaseAwake() {
+    if (!wakeLock) return;
+    try { await wakeLock.release(); } catch (_) {}
+    wakeLock = null;
+  }
+  video.addEventListener('playing', keepAwake);
+  video.addEventListener('pause', releaseAwake);
+  video.addEventListener('ended', releaseAwake);
+  video.addEventListener('emptied', releaseAwake);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !video.paused && !video.ended) keepAwake();
+    else if (document.visibilityState !== 'visible') releaseAwake();
+  });
+  window.addEventListener('pagehide', releaseAwake);
+  const lockLandscape = () => {
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (_) {}
+  };
+  lockLandscape();
+  document.addEventListener('DOMContentLoaded', lockLandscape, { once: true });
+})();
+</script>
+
+<section id="adminLoginGate" aria-label="Login administrativo BIMBO TV" aria-hidden="true">
+  <div class="admin-login-card" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <button type="button" id="closeAdminLogin" class="admin-login-close" aria-label="Fechar">✕</button>
+    <div class="admin-login-kicker">🔐 ÁREA RESTRITA</div>
+    <h2 id="adminLoginTitle">ADMINISTRADOR <span>BIMBO TV</span></h2>
+    <p>Entre com seu usuário exclusivo para abrir o painel de controle.</p>
+    <form id="adminLoginForm">
+      <label for="adminLoginUser">Usuário administrativo</label>
+      <input id="adminLoginUser" type="text" autocomplete="username" value="bimbo320@" required>
+      <label for="adminLoginPassword">Senha</label>
+      <input id="adminLoginPassword" type="password" autocomplete="current-password" placeholder="Sua senha administrativa" required>
+      <button type="submit" id="adminLoginSubmit">ENTRAR NO PAINEL</button>
+      <div id="adminLoginMsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+<style id="bimbo-admin-logo-login-style">
+#adminLoginGate{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px;background:rgba(1,6,20,.88);backdrop-filter:blur(10px)}
+#adminLoginGate.open{display:flex}
+#adminLoginGate .admin-login-card{position:relative;width:min(440px,100%);padding:30px 26px 24px;border:1px solid #20cfff;border-radius:22px;background:linear-gradient(145deg,#061d48,#020b20 72%);box-shadow:0 0 18px #078cff99,0 0 55px #073d9b77;color:#f4f9ff;font-family:Inter,Arial,sans-serif}
+#adminLoginGate .admin-login-kicker{color:#7df5ff;font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:12px}
+#adminLoginGate h2{margin:0 30px 9px 0;font-size:clamp(20px,4vw,27px);font-weight:1000}#adminLoginGate h2 span{color:#00dfff}
+#adminLoginGate p{color:#c4d9f7;font-size:13px;line-height:1.5;margin:0 0 18px}
+#adminLoginGate label{display:block;color:#d8edff;font-size:12px;font-weight:800;margin:12px 0 6px}
+#adminLoginGate input{width:100%;padding:13px 14px;border:1px solid #347fc4;border-radius:10px;background:#03132f;color:white;font-size:15px;outline:none}
+#adminLoginGate input:focus{border-color:#00eaff;box-shadow:0 0 0 3px #00dfff22}
+#adminLoginGate #adminLoginSubmit{width:100%;margin-top:18px;padding:13px;border:1px solid #68ff9c;border-radius:11px;background:linear-gradient(90deg,#00dfff,#13df8a);color:#00182b;font-weight:1000;font-size:14px;cursor:pointer}
+#adminLoginGate #adminLoginSubmit:disabled{opacity:.6;cursor:wait}
+#adminLoginGate .admin-login-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid #3679b7;border-radius:9px;background:#0b2b54;color:white;font-size:17px;cursor:pointer}
+#adminLoginMsg{min-height:18px;margin-top:12px;color:#ffe18b;font-size:12px;line-height:1.4}
+.bimbo-exact-interface .hs-logo-admin{cursor:pointer}
+</style>
+
+
+<style id="bimbo-tv-approved-interfaces-final-2026-12-03">
+/* Correção final: cada arte aprovada é associada à sua área correta e exibida inteira. */
+#publicHome .bimbo-exact-interface > img{object-fit:fill!important}
+.client-reference-banner{height:auto!important;aspect-ratio:1648/912!important;max-height:none!important;overflow:hidden!important;border:2px solid #078cff!important;border-radius:18px!important;background:#020817!important;box-shadow:0 0 20px #087bff88!important;margin:0 0 16px!important}
+.client-reference-banner img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.admin-reference-banner{height:auto!important;aspect-ratio:1648/912!important;max-height:none!important;overflow:hidden!important;border:2px solid #078cff!important;border-radius:18px!important;background:#020817!important;box-shadow:0 0 20px #087bff88!important;margin:0 0 18px!important}
+.admin-reference-banner img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+#adminArea{background-image:none!important;padding:16px clamp(10px,2vw,28px) 42px!important}
+#adminArea::before{display:none!important}
+#adminArea>p:first-child{margin:0 0 14px!important}
+@media(max-width:760px){.client-reference-banner,.admin-reference-banner{height:auto!important;aspect-ratio:1648/912!important}#adminArea{padding:12px!important}#adminArea>p:first-child{margin:0 0 12px!important}}
+</style>
+
+
+<style id="bimbo-tv-identidade-cromatica-final-2026-12-05">
+/* Identidade cromática unificada: azul elétrico como base, verde neon para ações e dourado nos detalhes. */
+:root{
+  --bg:#020817;--panel:#06152f;--panel2:#09234a;--line:#147bd1;
+  --lime:#7cff00;--lime2:#42d900;--text:#f4f8ff;--muted:#a8c8ed;
+  --bimbo-blue:#078cff;--bimbo-cyan:#00eaff;--bimbo-gold:#ffc928;
+  --red:#ff4b62;--shadow:0 12px 35px rgba(0,0,0,.42)
+}
+html,body{background:#020817!important;color:#f4f8ff}
+body{background:radial-gradient(ellipse at 50% -15%,#0b3679 0%,#04122e 42%,#020817 78%)!important}
+header{border-bottom-color:#126fc0;background:rgba(2,8,23,.94)}
+header:after{background:linear-gradient(90deg,transparent,#078cff,#00eaff,transparent);opacity:.28}
+.logo{border-color:#00dfff;color:#00eaff;box-shadow:0 0 18px #078cff66,inset 0 0 14px #00eaff25}
+.brand h1 span,.hero h2 span{color:#00eaff}
+.brand h1,.btv-logo b,.btv-top-title b{text-shadow:0 0 14px #078cff88}
+.status{border-color:#087bff;color:#8feaff;background:#061b3d}
+.hero{border-color:#087bff;background:linear-gradient(115deg,rgba(5,38,91,.96),rgba(3,12,34,.98) 62%)}
+.hero:after{color:#00aaff12}
+.hero p{color:#c6dcf7}
+.stat,.panel{background:linear-gradient(145deg,#0a2852,#04132d);border-color:#176fc1}
+.stat span,label{color:#a8d5f5}
+.stat strong{color:#7cff00;text-shadow:0 0 12px #7cff0055}
+input,select,textarea{background:#03132e;border-color:#1a68aa;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:#00eaff;box-shadow:0 0 0 3px #00dfff22}
+input::placeholder{color:#88a9ca}
+button{background:linear-gradient(135deg,#7cff00,#36d900);color:#07130a}
+button.secondary{background:linear-gradient(135deg,#0b4d91,#092b57);color:#eff8ff;border:1px solid #168de9}
+.table-wrap{border-color:#145da2}
+th,td{border-bottom-color:#123b68}
+th{color:#9edcff;background:#061a39}
+tbody tr:hover{background:#0a2850}
+.channel .placeholder{background:#0b2c57;color:#7cff00}
+.pill{background:#073c31;border-color:#1a9e76;color:#aaffdc}
+.empty,.note,footer{color:#9bb9d8}
+#authGate form{background:linear-gradient(145deg,#061d48,#020b20)!important;border:2px solid #00dfff!important;box-shadow:0 0 18px #078cff77!important}
+#authGate h2{color:#8feaff!important}
+#authGate input{background:#03132f!important;border-color:#347fc4!important}
+#authGate button[type=submit]{background:linear-gradient(90deg,#7cff00,#35db00)!important;color:#07130a!important;border-color:#c7ff70!important}
+#authGate .close-login{background:#0b2b54!important;border-color:#3679b7!important}
+#bimboM3UPrivateOwnerModal .owner-m3u-card{background:linear-gradient(145deg,#061a35,#071126)!important;border-color:#13cfff!important}
+.bimbo-private-m3u-entry{border-color:#00eaff!important;background:linear-gradient(90deg,#073b70,#031a38)!important;box-shadow:0 0 12px #078cff88!important}
+.bimbo-private-m3u-entry:focus-visible{outline-color:#00eaff!important}
+/* Verde permanece reservado para ações positivas; azul/ciano identificam navegação e áreas de conteúdo. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+</body>
+</html>

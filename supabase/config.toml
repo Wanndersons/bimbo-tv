@@ -1,0 +1,17 @@
+[functions.playlist-m3u]
+verify_jwt = false
+
+[functions.xtream-api]
+verify_jwt = false
+
+[functions.xtream-admin]
+verify_jwt = false
+
+[functions.device-auth]
+verify_jwt = false
+
+[functions.listas-admin]
+verify_jwt = true
+
+[functions.super-endpoint]
+verify_jwt = false

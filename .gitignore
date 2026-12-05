@@ -19,3 +19,6 @@ android/app/build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Android gerado automaticamente pelo GitHub Actions
+/android/

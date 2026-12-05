@@ -7,8 +7,8 @@ REFERÊNCIAS VISUAIS OFICIAIS RECEBIDAS DO PROPRIETÁRIO
 3. Interface 3 — Painel administrativo: gestão de clientes, assinaturas, pagamentos, dispositivos, listas M3U, comerciais e relatórios.
 
 IMPLEMENTAÇÃO NO SITE WEB
-- web/assets/bimbo-tv-interface-aprovada.png é a Interface 1 pública e é usada na tela de entrada/login.
-- web/assets/bimbo-tv-interface-cliente.png é a Interface 2 do cliente e é usada como referência visual na área do cliente.
+- web/assets/bimbo-tv-interface-cliente.png recebe a Interface 1 aprovada e é usada na tela pública.
+- web/assets/bimbo-tv-interface-aprovada.png recebe a Interface 2 aprovada e é usada como referência visual na área do cliente.
 - web/assets/bimbo-tv-admin-referencia-sem-mascote.png recebe a Interface 3 aprovada e é usada como referência visual no painel administrativo.
 - As três imagens originais também estão em /referencias com nomes numerados.
 - O HTML mantém os controles reais, formulários, autenticação e áreas funcionais existentes; as imagens são referências visuais e não substituem a lógica do sistema.
