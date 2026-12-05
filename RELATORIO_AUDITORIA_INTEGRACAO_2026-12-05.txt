@@ -1,0 +1,34 @@
+BIMBO TV — AUDITORIA LOCAL DE INTEGRACAO
+Data: 2026-12-05
+
+RESULTADOS CONFIRMADOS NO PACOTE
+- netlify.toml publica a pasta web e declara netlify/functions.
+- O frontend web/index.html e web/editor-codigo.html apontam para o mesmo projeto Supabase: ifhmnznfdfupimlrbfid.supabase.co.
+- O frontend usa uma chave publicável Supabase; não foi encontrada SUPABASE_SERVICE_ROLE_KEY no HTML.
+- A função netlify/functions/publish-code.mjs exige no ambiente Netlify: SUPABASE_URL, SUPABASE_ANON_KEY, NETLIFY_AUTH_TOKEN e NETLIFY_SITE_ID. EDITOR_ALLOWED_ORIGIN é opcional e tem padrão https://bimbotv.com.br.
+- As Edge Functions usam secrets do Supabase, incluindo SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY, conforme cada função.
+- Há workflow GitHub Actions para gerar APK sob acionamento manual.
+
+CORRECAO LOCAL APLICADA
+- Removida a configuração `cache: npm` do workflow Android porque o pacote não contém package-lock.json. A configuração anterior poderia fazer a etapa setup-node falhar por ausência do lockfile.
+
+VALIDACOES LOCAIS
+- ZIP original íntegro antes da edição.
+- Oito blocos JavaScript inline de web/index.html passaram em node --check.
+- Não foi possível testar conectividade externa neste ambiente (falha de rede).
+
+NAO FOI POSSIVEL CONFIRMAR
+- Se este diretório pertence ao repositório GitHub ativo: o ZIP não contém a pasta .git nem remote configurado.
+- Se o repositório GitHub está conectado ao site Netlify.
+- Se bimbotv.com.br está publicado com este mesmo código.
+- Se as variáveis e secrets existem nas contas Netlify e Supabase.
+- Se as migrations SQL e Edge Functions já foram aplicadas/publicadas no projeto remoto.
+
+PROXIMOS PASSOS PARA HOMOLOGAR
+1. Confirmar repositório GitHub e branch de produção.
+2. Conferir em Netlify o vínculo ao repositório, branch, publish directory `web` e variáveis necessárias.
+3. Conferir no Supabase o project ref, migrations, Edge Functions e secrets.
+4. Executar o roteiro TESTAR_BIMBO_TV_REAL.mjs com acesso de rede e depois validar fluxos com conta de teste.
+
+SEGURANCA
+Não enviar service role key, token pessoal Netlify, senha administrativa ou access token em mensagens ou commits.

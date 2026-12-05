@@ -1,0 +1,18 @@
+BIMBO ADS — configuração inicial
+
+Decisões aplicadas:
+- Gestão exclusiva do proprietário e do Bimbo; não existe painel de anunciante.
+- Intervalo configurado individualmente em cada campanha.
+- Cadastro de anunciante, categoria (ao vivo/filmes/séries/todas), posição (antes/intervalo/depois), intervalo em minutos e período da campanha.
+- Duração do vídeo detectada no navegador a partir dos metadados do arquivo.
+- Listagem com duração, categoria, intervalo e ação de ativar/pausar.
+- Migração Supabase: supabase/sql/BIMBO_ADS_20261205.sql.
+
+IMPORTANTE — não publicar como se a inserção automática estivesse concluída:
+- Esta etapa implementa a gestão e o agendamento dos anúncios no painel.
+- O player de TV ao vivo atual ainda não foi integrado ao mecanismo de interrupção/retomada de anúncios.
+- O projeto atual não possui players/catalogação funcionais de filmes e séries; a programação dessas categorias fica registrada, mas não dispara nesses conteúdos ainda.
+- Não é possível inserir anúncios dentro de aplicativos externos de terceiros. A veiculação depende de conteúdo reproduzido pelo player BIMBO TV e dos direitos/autorizações correspondentes.
+- Aplicar a migração SQL no Supabase antes de testar o painel. Nenhuma alteração remota ou publicação foi realizada.
+
+Validação local: scripts JavaScript embutidos em web/index.html passaram em node --check.

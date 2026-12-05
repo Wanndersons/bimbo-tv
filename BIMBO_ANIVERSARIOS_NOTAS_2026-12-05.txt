@@ -1,0 +1,26 @@
+BIMBO TV + BIMBO ALERTA — cadastro de aniversários
+
+ALTERAÇÕES INCLUÍDAS
+- Formulário administrativo: campo obrigatório Data de nascimento.
+- Consentimento separado e opcional para exibir o nome na homenagem de aniversário da BIMBO TV.
+- super-endpoint valida a data e grava data_nascimento e aniversario_tv_autorizado na tabela public.clientes.
+- Nova migração SQL: supabase/sql/BIMBO_ANIVERSARIOS_20261205.sql.
+- Função RPC bimbo_aniversariantes_hoje() retorna somente nome e mensagem dos clientes ativos que fazem aniversário hoje (fuso America/Sao_Paulo) e autorizaram a exibição. Não retorna WhatsApp nem data de nascimento.
+
+IMPORTANTE — ETAPA AINDA NÃO CONCLUÍDA
+A mensagem ainda NÃO está conectada à reprodução dos intervalos no player. Esta entrega prepara o cadastro e a consulta segura dos aniversariantes. Para exibir a homenagem durante todo o dia nos intervalos, falta integrar a consulta RPC ao agendador/overlay do player BIMBO TV e testar em TV e navegador.
+
+PUBLICAÇÃO
+1. Fazer backup do projeto Supabase.
+2. Executar supabase/sql/BIMBO_ANIVERSARIOS_20261205.sql no projeto correto.
+3. Publicar a pasta web atualizada e a função supabase/functions/super-endpoint/index.ts.
+4. Testar o cadastro de um cliente fictício, com consentimento marcado e desmarcado.
+
+A data de nascimento é dado pessoal. O nome só será disponibilizado para a homenagem quando houver autorização explícita no cadastro.
+
+
+TESTES LOCAIS DESTA ENTREGA
+- Scripts JavaScript embutidos em web/index.html: verificação sintática concluída sem erros.
+- Service worker atualizado para invalidar o cache anterior e carregar a nova interface.
+- O pacote ainda precisa ser publicado no Netlify e a migração SQL aplicada no Supabase correto.
+- Teste final obrigatório: cadastrar cliente fictício com autorização marcada, confirmar pagamento/ativação, entrar como cliente, reproduzir canal e aguardar o intervalo programado; repetir com autorização desmarcada para confirmar que o nome não aparece.

@@ -7,8 +7,8 @@ Foram aplicadas as três imagens EXATAS reenviadas e aprovadas pelo proprietári
 3. Interface 3 — Painel Administrativo: clientes, assinaturas, pagamentos, dispositivos, gerenciamento M3U, comerciais e relatórios.
 
 Mapeamento no código:
-- web/assets/bimbo-tv-interface-aprovada.png = Interface 1 pública.
-- web/assets/bimbo-tv-interface-cliente.png = Interface 2 do cliente.
+- web/assets/bimbo-tv-interface-cliente.png = Interface 1 pública.
+- web/assets/bimbo-tv-interface-aprovada.png = Interface 2 do cliente.
 - web/assets/bimbo-tv-admin-referencia-sem-mascote.png = Interface 3 administrativa.
 As imagens originais também foram guardadas na pasta /referencias com nomes numerados.
 
